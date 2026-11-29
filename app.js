@@ -1,3 +1,5 @@
+// Set to true to show the "Designs by us" section and its menu entry.
+const SHOW_DESIGNS = false;
 const LISTINGS = [
   {
     num: 1,
@@ -975,3 +977,5 @@ window.addEventListener('load', updateAllCarButtons);
 window.addEventListener('resize', updateAllCarButtons);
 
 render();
+
+if (!SHOW_DESIGNS) { document.querySelectorAll('[data-view="designs"], #view-designs').forEach(e => e.remove()); }

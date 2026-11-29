@@ -1,5 +1,5 @@
 // Set to true to show the "Designs by us" section and its menu entry.
-const SHOW_DESIGNS = false;
+const SHOW_DESIGNS = true;
 const LISTINGS = [
   {
     num: 1,

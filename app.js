@@ -63,7 +63,7 @@ const SALE_SHEET = [
   { hood: 'Egaleo', price: 138000, slug: 'sale05', size: 37, floor: '1', beds: 'studio', outdoor: 'balcony', renovated: 1 },
   { hood: 'Kypseli', price: 145000, size: 70, floor: '3', beds: '2', outdoor: 'balcony', renovated: 0 },
   { hood: 'Kypseli', price: 149000, slug: 'sale06', size: 66, floor: '3', beds: '1', outdoor: 'balcony', renovated: 0 },
-  { hood: 'Pagrati', price: 149000, slug: 'sale07', size: 30, floor: '2', beds: 'studio', outdoor: 'balcony', estRent: 650, renovated: 1 },
+  { hood: 'Pagrati', price: 149000, slug: 'sale07', size: 30, floor: '2', beds: 'studio', outdoor: 'balcony', furnished: 'yes', estRent: 650, renovated: 1 },
   { hood: 'Zografou', price: 180000, size: 97, floor: '3', beds: '3', outdoor: 'balcony', renovated: 0 },
   { hood: 'Exarchia', price: 250000, slug: 'sale09', size: 48, floor: '2', beds: '1', renovated: 1 },
 ];

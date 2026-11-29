@@ -168,6 +168,7 @@ h3.cat { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-
   border: 1px solid var(--hairline); background: var(--field); color: var(--ink);
   font-size: 15px; font-weight: 600;
 }
+.menupanel[hidden] { display: none; }
 .menupanel { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 20px; }
 .menupanel button {
   font: inherit; cursor: pointer; text-align: start;

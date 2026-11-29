@@ -364,7 +364,7 @@ const T = {
       'Backyard seating corner with two rattan chairs',
     ],
     l2floor: 'Ground', l2size: '55 m²', l2price: '€150,000',
-    l2note: 'Very close to the metro. Whole building renovated inside and out, all infrastructure new Fully furnished, with a fully private backyard, storage inside the apartment and 2 air conditioners. Currently rented at €600 per month.',
+    l2note: 'Very close to the metro. The whole building has been renovated, inside and out. Fully furnished, with a fully private backyard, storage inside the apartment and 2 air conditioners. Currently rented at €600 per month.',
     l3eyebrow: 'Apartment in Kallithea',
     l3alts: [
       'Living room with sofa and balcony door',
@@ -477,7 +477,7 @@ const T = {
       'פינת ישיבה בחצר עם שתי כורסאות קש',
     ],
     l2floor: 'קרקע', l2size: '55 מ״ר', l2price: '€150,000',
-    l2note: 'קרוב מאוד לתחנת המטרו. הבניין כולו שופץ מבית ומחוץ, כל התשתיות חדשות מרוהטת לחלוטין, עם חצר אחורית פרטית לחלוטין, מחסן בתוך הדירה ו-2 מזגנים. מושכרת כרגע ב-€600 לחודש.',
+    l2note: 'קרוב מאוד לתחנת המטרו. הבניין כולו שופץ, מבית ומחוץ. מרוהטת לחלוטין, עם חצר אחורית פרטית לחלוטין, מחסן בתוך הדירה ו-2 מזגנים. מושכרת כרגע ב-€600 לחודש.',
     l3eyebrow: 'דירה בקליטאה',
     l3alts: [
       'סלון עם ספה ודלת מרפסת',
@@ -590,7 +590,7 @@ const T = {
       'Γωνιά καθιστικού στην αυλή με δύο πολυθρόνες',
     ],
     l2floor: 'Ισόγειο', l2size: '55 τ.μ.', l2price: '150.000 €',
-    l2note: 'Πολύ κοντά στο μετρό. Ολόκληρο το κτίριο ανακαινισμένο εσωτερικά και εξωτερικά, όλες οι υποδομές καινούριες Πλήρως επιπλωμένο, με πλήρως ιδιωτική πίσω αυλή, αποθήκη μέσα στο διαμέρισμα και 2 κλιματιστικά. Ενοικιάζεται ήδη έναντι 600 € τον μήνα.',
+    l2note: 'Πολύ κοντά στο μετρό. Ολόκληρο το κτίριο έχει ανακαινιστεί, εσωτερικά και εξωτερικά. Πλήρως επιπλωμένο, με πλήρως ιδιωτική πίσω αυλή, αποθήκη μέσα στο διαμέρισμα και 2 κλιματιστικά. Ενοικιάζεται ήδη έναντι 600 € τον μήνα.',
     l3eyebrow: 'Διαμέρισμα στην Καλλιθέα',
     l3alts: [
       'Σαλόνι με καναπέ και μπαλκονόπορτα',
@@ -703,7 +703,7 @@ const T = {
       'Coin salon de la cour avec deux fauteuils en rotin',
     ],
     l2floor: 'Rez-de-chaussée', l2size: '55 m²', l2price: '150 000 €',
-    l2note: 'Très proche du métro. Immeuble entièrement rénové, intérieur et extérieur, toutes les infrastructures neuves Entièrement meublé, avec une cour arrière entièrement privative, un rangement dans l’appartement et 2 climatiseurs. Actuellement loué 600 € par mois.',
+    l2note: 'Très proche du métro. L’immeuble entier a été rénové, intérieur et extérieur. Entièrement meublé, avec une cour arrière entièrement privative, un rangement dans l’appartement et 2 climatiseurs. Actuellement loué 600 € par mois.',
     l3eyebrow: 'Appartement à Kallithea',
     l3alts: [
       'Séjour avec canapé et porte-fenêtre',

@@ -269,6 +269,20 @@ const DONE5 = {
   ],
 };
 
+const DONE6 = {
+  title: 'Ano Petralona',
+  dir: 'done6',
+  photos: ['p1','p2','p3','p4','p5','p6'],
+  altsKey: 'done6alts',
+  eyebrowKey: 'done1eyebrow',
+  noteKey: 'done6body',
+  facts: l => [
+    [l.fNeigh, 'Ano Petralona'],
+    [l.fType, l.done3type],
+    [l.fSize, '50 m²'],
+  ],
+};
+
 const SECTIONS = [
   {
     headingKey: 'listingsHeading',
@@ -384,6 +398,8 @@ const T = {
     done5type: 'Hosting apartment (Airbnb)',
     done5body: 'Near the Acropolis.',
     done5alts: ['Bathroom with round backlit mirror and walk-in shower', 'Bedroom with rattan headboard and pendant lights', 'Kitchen with blue tiled backsplash and coffee corner', 'Living room with decorative wall baskets and ceiling fan', 'Living room with corner sofa and open kitchen'],
+    done6body: 'Renovation of a 50 m² apartment. We turned the kitchen into a bedroom and created two bedrooms instead of one.',
+    done6alts: ['Kitchen with white cabinets and view to the living area', 'Kitchen and entrance hallway', 'Bathroom with backlit mirror and wall-hung toilet', 'Walk-in shower with glass panel', 'Bedroom with balcony door and parquet floor', 'Bedroom with built-in wardrobe and parquet floor'],
     done2alts: ['Bedroom with double bed', 'Private terrace with lounge chairs and umbrella', 'Kitchen counter and oven', 'Studio living area', 'Rain shower in the bathroom'],
     done1body: 'A 60 m² penthouse in Kallithea. It was a one-bedroom apartment, and we created two bedrooms.',
     done1alts: ['Backlit round mirror over the bathroom vanity', 'Galley kitchen with white cabinetry', 'Bathroom with walk-in shower', 'Bedroom with new bed frame', 'Bedroom with air conditioning', 'Hallway toward the living area', 'Built-in wardrobes in the bedroom', 'Cabinet-integrated refrigerator'],
@@ -491,6 +507,8 @@ const T = {
     done5type: 'דירת אירוח (Airbnb)',
     done5body: 'ליד האקרופוליס.',
     done5alts: ['חדר רחצה עם מראה עגולה עם תאורה אחורית ומקלחון', 'חדר שינה עם משענת ראש מקש וגופי תאורה תלויים', 'מטבח עם קיר אריחים כחולים ופינת קפה', 'סלון עם סלי קיר דקורטיביים ומאוורר תקרה', 'סלון עם ספה פינתית ומטבח פתוח'],
+    done6body: 'שיפוץ דירה בשטח 50 מ״ר. הפכנו את המטבח לחדר שינה ויצרנו שני חדרי שינה במקום אחד.',
+    done6alts: ['מטבח עם ארונות לבנים ומבט אל אזור המגורים', 'מטבח ופרוזדור כניסה', 'חדר רחצה עם מראה עם תאורה אחורית ואסלה תלויה', 'מקלחון עם מחיצת זכוכית', 'חדר שינה עם דלת מרפסת ורצפת פרקט', 'חדר שינה עם ארון קיר ורצפת פרקט'],
     done2alts: ['חדר שינה עם מיטה זוגית', 'מרפסת פרטית עם כורסאות ושמשייה', 'דלפק מטבח ותנור', 'אזור מגורים בסטודיו', 'מקלחת גשם בחדר הרחצה'],
     done1body: 'פנטהאוז בשטח 60 מ״ר בקליתאה. הדירה הייתה דירת חדר שינה אחד, ויצרנו בה שני חדרי שינה.',
     done1alts: ['מראה עגולה עם תאורה אחורית מעל כיור האמבטיה', 'מטבח מקביל עם ארונות לבנים', 'חדר רחצה עם מקלחון', 'חדר שינה עם מסגרת מיטה חדשה', 'חדר שינה עם מזגן', 'מסדרון לכיוון אזור המגורים', 'ארונות מובנים בחדר השינה', 'מקרר משולב בארון'],
@@ -598,6 +616,8 @@ const T = {
     done5type: 'Διαμέρισμα φιλοξενίας (Airbnb)',
     done5body: 'Κοντά στην Ακρόπολη.',
     done5alts: ['Μπάνιο με στρογγυλό καθρέφτη με οπίσθιο φωτισμό και ντουζιέρα', 'Υπνοδωμάτιο με κεφαλάρι από ρατάν και κρεμαστά φωτιστικά', 'Κουζίνα με μπλε πλακάκια και γωνιά καφέ', 'Σαλόνι με διακοσμητικά καλάθια τοίχου και ανεμιστήρα οροφής', 'Σαλόνι με γωνιακό καναπέ και ενιαία κουζίνα'],
+    done6body: 'Ανακαίνιση διαμερίσματος 50 τ.μ. Μετατρέψαμε την κουζίνα σε υπνοδωμάτιο και δημιουργήσαμε δύο υπνοδωμάτια αντί για ένα.',
+    done6alts: ['Κουζίνα με λευκά ντουλάπια και θέα προς το καθιστικό', 'Κουζίνα και χωλ εισόδου', 'Μπάνιο με καθρέφτη με οπίσθιο φωτισμό και κρεμαστή λεκάνη', 'Ντουζιέρα με τζάμι', 'Υπνοδωμάτιο με πόρτα μπαλκονιού και παρκέ', 'Υπνοδωμάτιο με εντοιχισμένη ντουλάπα και παρκέ'],
     done2alts: ['Υπνοδωμάτιο με διπλό κρεβάτι', 'Ιδιωτική βεράντα με ξαπλώστρες και ομπρέλα', 'Πάγκος κουζίνας και φούρνος', 'Καθιστικό στούντιο', 'Ντους βροχής στο μπάνιο'],
     done1body: 'Ρετιρέ 60 τ.μ. στην Καλλιθέα. Ήταν διαμέρισμα ενός υπνοδωματίου και δημιουργήσαμε δύο υπνοδωμάτια.',
     done1alts: ['Στρογγυλός καθρέφτης με οπίσθιο φωτισμό πάνω από τον νιπτήρα', 'Κουζίνα με λευκά ντουλάπια', 'Μπάνιο με ντουζιέρα', 'Υπνοδωμάτιο με νέο κρεβάτι', 'Υπνοδωμάτιο με κλιματιστικό', 'Διάδρομος προς το καθιστικό', 'Εντοιχισμένες ντουλάπες στο υπνοδωμάτιο', 'Ψυγείο ενσωματωμένο σε ντουλάπι'],
@@ -705,6 +725,8 @@ const T = {
     done5type: 'Location saisonnière (Airbnb)',
     done5body: 'Près de l\'Acropole.',
     done5alts: ['Salle de bain avec miroir rond rétroéclairé et douche', 'Chambre avec tête de lit en rotin et suspensions', 'Cuisine avec crédence en carreaux bleus et coin café', 'Salon avec paniers muraux et ventilateur de plafond', 'Salon avec canapé d\'angle et cuisine ouverte'],
+    done6body: 'Rénovation d\'un appartement de 50 m². Nous avons transformé la cuisine en chambre et créé deux chambres au lieu d\'une.',
+    done6alts: ['Cuisine avec placards blancs et vue sur le séjour', 'Cuisine et entrée', 'Salle de bain avec miroir rétroéclairé et WC suspendu', 'Douche avec paroi vitrée', 'Chambre avec porte-fenêtre et parquet', 'Chambre avec placard intégré et parquet'],
     done2alts: ['Chambre avec lit double', 'Terrasse privée avec transats et parasol', 'Plan de travail et four', 'Séjour du studio', 'Douche à effet pluie dans la salle de bain'],
     done1body: 'Un penthouse de 60 m² à Kallithea. C’était un appartement d’une chambre, et nous y avons créé deux chambres.',
     done1alts: ['Miroir rond rétroéclairé au-dessus du lavabo', 'Cuisine avec placards blancs', 'Salle de bain avec douche à l’italienne', 'Chambre avec nouveau lit', 'Chambre avec climatisation', 'Couloir vers le séjour', 'Placards intégrés dans la chambre', 'Réfrigérateur intégré au placard'],
@@ -853,7 +875,7 @@ function render() {
 
   const dwrap = document.getElementById('done');
   dwrap.innerHTML = '';
-  [DONE1, DONE2, DONE3, DONE4, DONE5].forEach((item, idx) => { dwrap.appendChild(buildCard(item, idx)); });
+  [DONE1, DONE2, DONE3, DONE4, DONE5, DONE6].forEach((item, idx) => { dwrap.appendChild(buildCard(item, idx)); });
 
   document.querySelectorAll('.devgallery img').forEach(img => {
     if (!img.dataset.lb) { img.dataset.lb = '1'; img.addEventListener('click', () => openLightbox(img.src, img.alt)); }

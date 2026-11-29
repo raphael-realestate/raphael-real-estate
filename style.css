@@ -178,4 +178,4 @@ h3.cat { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-
 .menupanel button.active { border-color: var(--teal); color: var(--teal); }
 
 .social { margin: 8px 0 24px; font-size: 13px; }
-.social a { color: var(--ink2); text-decoration: underline; }
+.social a { color: var(--ink2); text-decoration: underline; display: inline-flex; align-items: center; gap: 6px; }

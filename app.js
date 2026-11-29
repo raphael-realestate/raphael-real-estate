@@ -241,6 +241,34 @@ const DONE3 = {
   ],
 };
 
+const DONE4 = {
+  title: 'Neos Kosmos',
+  dir: 'done4',
+  photos: ['p1','p2','p3','p4','p5'],
+  altsKey: 'done4alts',
+  eyebrowKey: 'done1eyebrow',
+  noteKey: 'done4body',
+  facts: l => [
+    [l.fNeigh, 'Neos Kosmos'],
+    [l.fType, l.done3type],
+    [l.fSize, '55 m²'],
+  ],
+};
+
+const DONE5 = {
+  title: 'Koukaki',
+  dir: 'done5',
+  photos: ['p1','p2','p3','p4','p5'],
+  altsKey: 'done5alts',
+  eyebrowKey: 'done1eyebrow',
+  noteKey: 'done5body',
+  facts: l => [
+    [l.fNeigh, 'Koukaki'],
+    [l.fType, l.done5type],
+    [l.fSize, '40 m²'],
+  ],
+};
+
 const SECTIONS = [
   {
     headingKey: 'listingsHeading',
@@ -351,6 +379,11 @@ const T = {
     done3layout: '2 bedrooms',
     done3alts: ['Modern kitchen with built-in oven and glass cooktop', 'Kitchen island with pendant lighting', 'Bedroom with ceiling fan and balcony door', 'Second bedroom with ceiling fan', 'Vessel sink with brass faucet', 'Living room with balcony doors'],
     done3body: 'A 70 m² apartment in Psyri, with two bedrooms and a modern kitchen and bathroom.',
+    done4body: 'Renovation of a 55 m² apartment.',
+    done4alts: ['Renovated kitchen with sage-green cabinets', 'Kitchen cabinets and induction cooktop', 'Room with new herringbone parquet floor', 'Renovated bathroom with backlit mirror and walk-in shower', 'Walk-in shower with dark green tiles'],
+    done5type: 'Hosting apartment (Airbnb)',
+    done5body: 'Near the Acropolis.',
+    done5alts: ['Living room with corner sofa and open kitchen', 'Living room with decorative wall baskets and ceiling fan', 'Kitchen with blue tiled backsplash and coffee corner', 'Bedroom with rattan headboard and pendant lights', 'Bathroom with round backlit mirror and walk-in shower'],
     done2alts: ['Bedroom with double bed', 'Private terrace with lounge chairs and umbrella', 'Kitchen counter and oven', 'Studio living area', 'Rain shower in the bathroom'],
     done1body: 'A 60 m² penthouse in Kallithea. It was a one-bedroom apartment, and we created two bedrooms.',
     done1alts: ['Backlit round mirror over the bathroom vanity', 'Galley kitchen with white cabinetry', 'Bathroom with walk-in shower', 'Bedroom with new bed frame', 'Bedroom with air conditioning', 'Hallway toward the living area', 'Built-in wardrobes in the bedroom', 'Cabinet-integrated refrigerator'],
@@ -453,6 +486,11 @@ const T = {
     done3layout: '2 חדרי שינה',
     done3alts: ['מטבח מודרני עם תנור אינטגרלי וכירי זכוכית', 'אי מטבח עם תאורת תלייה', 'חדר שינה עם מאוורר תקרה ודלת מרפסת', 'חדר שינה שני עם מאוורר תקרה', 'כיור מונח עם ברז פליז', 'סלון עם דלתות מרפסת'],
     done3body: 'דירה בשטח 70 מ״ר בפסירי, עם שני חדרי שינה ומטבח וחדר רחצה מודרניים.',
+    done4body: 'שיפוץ דירה בשטח 55 מ״ר.',
+    done4alts: ['מטבח משופץ עם ארונות בגוון ירוק מרווה', 'ארונות מטבח וכיריים אינדוקציה', 'חדר עם רצפת פרקט חדשה בדוגמת הירינגבון', 'חדר רחצה משופץ עם מראה עם תאורה אחורית ומקלחון', 'מקלחון עם אריחים ירוקים כהים'],
+    done5type: 'דירת אירוח (Airbnb)',
+    done5body: 'ליד האקרופוליס.',
+    done5alts: ['סלון עם ספה פינתית ומטבח פתוח', 'סלון עם סלי קיר דקורטיביים ומאוורר תקרה', 'מטבח עם קיר אריחים כחולים ופינת קפה', 'חדר שינה עם משענת ראש מקש וגופי תאורה תלויים', 'חדר רחצה עם מראה עגולה עם תאורה אחורית ומקלחון'],
     done2alts: ['חדר שינה עם מיטה זוגית', 'מרפסת פרטית עם כורסאות ושמשייה', 'דלפק מטבח ותנור', 'אזור מגורים בסטודיו', 'מקלחת גשם בחדר הרחצה'],
     done1body: 'פנטהאוז בשטח 60 מ״ר בקליתאה. הדירה הייתה דירת חדר שינה אחד, ויצרנו בה שני חדרי שינה.',
     done1alts: ['מראה עגולה עם תאורה אחורית מעל כיור האמבטיה', 'מטבח מקביל עם ארונות לבנים', 'חדר רחצה עם מקלחון', 'חדר שינה עם מסגרת מיטה חדשה', 'חדר שינה עם מזגן', 'מסדרון לכיוון אזור המגורים', 'ארונות מובנים בחדר השינה', 'מקרר משולב בארון'],
@@ -555,6 +593,11 @@ const T = {
     done3layout: '2 υπνοδωμάτια',
     done3alts: ['Μοντέρνα κουζίνα με εντοιχισμένο φούρνο και γυάλινες εστίες', 'Νησίδα κουζίνας με κρεμαστό φωτιστικό', 'Υπνοδωμάτιο με ανεμιστήρα οροφής και μπαλκονόπορτα', 'Δεύτερο υπνοδωμάτιο με ανεμιστήρα οροφής', 'Επιτραπέζιος νιπτήρας με ορειχάλκινη βρύση', 'Σαλόνι με μπαλκονόπορτες'],
     done3body: 'Διαμέρισμα 70 τ.μ. στον Ψυρρή, με δύο υπνοδωμάτια και μοντέρνα κουζίνα και μπάνιο.',
+    done4body: 'Ανακαίνιση διαμερίσματος 55 τ.μ.',
+    done4alts: ['Ανακαινισμένη κουζίνα με ντουλάπια σε απόχρωση φασκόμηλου', 'Ντουλάπια κουζίνας και επαγωγικές εστίες', 'Δωμάτιο με νέο παρκέ ψαροκόκαλο', 'Ανακαινισμένο μπάνιο με καθρέφτη με οπίσθιο φωτισμό και ντουζιέρα', 'Ντουζιέρα με σκούρα πράσινα πλακάκια'],
+    done5type: 'Διαμέρισμα φιλοξενίας (Airbnb)',
+    done5body: 'Κοντά στην Ακρόπολη.',
+    done5alts: ['Σαλόνι με γωνιακό καναπέ και ενιαία κουζίνα', 'Σαλόνι με διακοσμητικά καλάθια τοίχου και ανεμιστήρα οροφής', 'Κουζίνα με μπλε πλακάκια και γωνιά καφέ', 'Υπνοδωμάτιο με κεφαλάρι από ρατάν και κρεμαστά φωτιστικά', 'Μπάνιο με στρογγυλό καθρέφτη με οπίσθιο φωτισμό και ντουζιέρα'],
     done2alts: ['Υπνοδωμάτιο με διπλό κρεβάτι', 'Ιδιωτική βεράντα με ξαπλώστρες και ομπρέλα', 'Πάγκος κουζίνας και φούρνος', 'Καθιστικό στούντιο', 'Ντους βροχής στο μπάνιο'],
     done1body: 'Ρετιρέ 60 τ.μ. στην Καλλιθέα. Ήταν διαμέρισμα ενός υπνοδωματίου και δημιουργήσαμε δύο υπνοδωμάτια.',
     done1alts: ['Στρογγυλός καθρέφτης με οπίσθιο φωτισμό πάνω από τον νιπτήρα', 'Κουζίνα με λευκά ντουλάπια', 'Μπάνιο με ντουζιέρα', 'Υπνοδωμάτιο με νέο κρεβάτι', 'Υπνοδωμάτιο με κλιματιστικό', 'Διάδρομος προς το καθιστικό', 'Εντοιχισμένες ντουλάπες στο υπνοδωμάτιο', 'Ψυγείο ενσωματωμένο σε ντουλάπι'],
@@ -657,6 +700,11 @@ const T = {
     done3layout: '2 chambres',
     done3alts: ['Cuisine moderne avec four encastré et plaque vitrocéramique', 'Îlot de cuisine avec suspension', 'Chambre avec ventilateur de plafond et porte-fenêtre', 'Deuxième chambre avec ventilateur de plafond', 'Vasque à poser avec robinet laiton', 'Salon avec portes-fenêtres'],
     done3body: 'Appartement de 70 m² à Psyri, avec deux chambres et une cuisine et une salle de bain modernes.',
+    done4body: 'Rénovation d\'un appartement de 55 m².',
+    done4alts: ['Cuisine rénovée avec placards vert sauge', 'Placards de cuisine et plaque à induction', 'Pièce avec nouveau parquet en bâtons rompus', 'Salle de bain rénovée avec miroir rétroéclairé et douche', 'Douche avec carrelage vert foncé'],
+    done5type: 'Location saisonnière (Airbnb)',
+    done5body: 'Près de l\'Acropole.',
+    done5alts: ['Salon avec canapé d\'angle et cuisine ouverte', 'Salon avec paniers muraux et ventilateur de plafond', 'Cuisine avec crédence en carreaux bleus et coin café', 'Chambre avec tête de lit en rotin et suspensions', 'Salle de bain avec miroir rond rétroéclairé et douche'],
     done2alts: ['Chambre avec lit double', 'Terrasse privée avec transats et parasol', 'Plan de travail et four', 'Séjour du studio', 'Douche à effet pluie dans la salle de bain'],
     done1body: 'Un penthouse de 60 m² à Kallithea. C’était un appartement d’une chambre, et nous y avons créé deux chambres.',
     done1alts: ['Miroir rond rétroéclairé au-dessus du lavabo', 'Cuisine avec placards blancs', 'Salle de bain avec douche à l’italienne', 'Chambre avec nouveau lit', 'Chambre avec climatisation', 'Couloir vers le séjour', 'Placards intégrés dans la chambre', 'Réfrigérateur intégré au placard'],
@@ -805,7 +853,7 @@ function render() {
 
   const dwrap = document.getElementById('done');
   dwrap.innerHTML = '';
-  [DONE1, DONE2, DONE3].forEach((item, idx) => { dwrap.appendChild(buildCard(item, idx)); });
+  [DONE1, DONE2, DONE3, DONE4, DONE5].forEach((item, idx) => { dwrap.appendChild(buildCard(item, idx)); });
 
   document.querySelectorAll('.devgallery img').forEach(img => {
     if (!img.dataset.lb) { img.dataset.lb = '1'; img.addEventListener('click', () => openLightbox(img.src, img.alt)); }

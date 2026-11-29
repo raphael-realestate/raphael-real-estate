@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raphael Real Estate | Homes and investments in central Athens</title>
+<meta name="description" content="Raphael Real Estate is an Athens brokerage. We help Greek and international buyers find, value and buy apartments in the city's central neighbourhoods.">
+<link rel="icon" type="image/png" href="photos/logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <img src="photos/logo.png" alt="Raphael Real Estate logo" class="logo">
+    <div>
+      <div class="brand">Raphael Real Estate</div>
+      <div class="tag" data-i18n="brandTag"></div>
+    </div>
+  </header>
+
+  <nav class="langrow" aria-label="Language">
+    <span class="langlabel" data-i18n="langLabel"></span>
+    <div class="langbtns" id="langbtns" dir="ltr">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="he">עב</button>
+      <button type="button" data-lang="el">ΕΛ</button>
+      <button type="button" data-lang="fr">FR</button>
+    </div>
+  </nav>
+
+  <section class="intro">
+    <h1 data-i18n="headerTitle"></h1>
+    <p class="fact" data-i18n="headerFact"></p>
+    <p data-i18n="headerIntro"></p>
+  </section>
+
+  <figure class="herofig">
+    <img src="photos/athens-hero.jpg" alt="" data-i18n-alt="heroAlt">
+    <figcaption data-i18n="credit"></figcaption>
+  </figure>
+
+  <section>
+    <h2 data-i18n="aboutHeading"></h2>
+    <p data-i18n="aboutBody"></p>
+  </section>
+
+  <section>
+    <div id="listings"></div>
+  </section>
+
+  <section>
+    <h2 data-i18n="doneHeading"></h2>
+    <p class="soon" data-i18n="comingSoon"></p>
+  </section>
+
+  <section>
+    <h2 data-i18n="devHeading"></h2>
+    <p class="soon" data-i18n="comingSoon"></p>
+  </section>
+
+  <section>
+    <h2 data-i18n="servicesHeading"></h2>
+    <div id="services"></div>
+  </section>
+
+  <section>
+    <h2 data-i18n="contactHeading"></h2>
+    <p data-i18n="contactBody"></p>
+    <a class="wa" href="https://wa.me/972507555439" target="_blank" rel="noopener" data-i18n="contactButton"></a>
+  </section>
+
+  <footer class="closing" data-i18n="closing"></footer>
+</div>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button type="button" class="lbclose" id="lbclose" aria-label="Close">&times;</button>
+  <img id="lbimg" src="" alt="">
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

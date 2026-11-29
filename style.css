@@ -160,3 +160,18 @@ h3.cat { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-
 }
 .ltrack::-webkit-scrollbar { display: none; }
 .ltrack > .card { flex: 0 0 auto; width: min(600px, 82vw); scroll-snap-align: start; }
+
+.menurow { margin-bottom: 8px; }
+.menubtn {
+  width: 100%; font: inherit; cursor: pointer; text-align: start;
+  padding: 12px 16px; border-radius: 12px;
+  border: 1px solid var(--hairline); background: var(--field); color: var(--ink);
+  font-size: 15px; font-weight: 600;
+}
+.menupanel { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 20px; }
+.menupanel button {
+  font: inherit; cursor: pointer; text-align: start;
+  padding: 14px 16px; border-radius: 12px; font-size: 16px;
+  border: 1px solid var(--hairline); background: var(--card); color: var(--ink);
+}
+.menupanel button.active { border-color: var(--teal); color: var(--teal); }

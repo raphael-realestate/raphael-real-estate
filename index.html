@@ -28,6 +28,18 @@
     </div>
   </nav>
 
+  <nav class="menurow" aria-label="Site">
+    <button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="menupanel">&#9776; <span data-i18n="navMenu"></span></button>
+  </nav>
+  <div class="menupanel" id="menupanel" hidden>
+    <button type="button" data-view="home" class="active" data-i18n="navAbout"></button>
+    <button type="button" data-view="sale" data-i18n="navSale"></button>
+    <button type="button" data-view="rent" data-i18n="navRent"></button>
+    <button type="button" data-view="done" data-i18n="navDone"></button>
+    <button type="button" data-view="dev" data-i18n="navDev"></button>
+  </div>
+
+  <main id="view-home" data-view-section="home">
   <section class="intro">
     <h1 data-i18n="headerTitle"></h1>
     <p class="fact" data-i18n="headerFact"></p>
@@ -51,17 +63,9 @@
   </section>
 
   <section>
-    <div id="listings"></div>
-  </section>
-
-  <section>
-    <h2 data-i18n="doneHeading"></h2>
-    <div id="done"></div>
-  </section>
-
-  <section>
     <h2 data-i18n="devHeading"></h2>
-    <article class="card">
+    <div id="devslot-home">
+    <article class="card" id="devarticle">
       <div class="cardhead"><span class="cardnum">1</span><span class="eyebrow" data-i18n="devEyebrow"></span></div>
       <h3 class="cardtitle">Petralona</h3>
       <div class="devgallery">
@@ -76,6 +80,7 @@
       </dl>
       <p data-i18n="devBody"></p>
     </article>
+    </div>
   </section>
 
   <section>
@@ -88,6 +93,33 @@
     <p data-i18n="contactBody"></p>
     <a class="wa" href="https://wa.me/972507555439" target="_blank" rel="noopener" data-i18n="contactButton"></a>
   </section>
+  </main>
+
+  <main id="view-sale" data-view-section="sale" hidden>
+  <section>
+    <div id="listings-sale"></div>
+  </section>
+  </main>
+
+  <main id="view-rent" data-view-section="rent" hidden>
+  <section>
+    <div id="listings-rent"></div>
+  </section>
+  </main>
+
+  <main id="view-done" data-view-section="done" hidden>
+  <section>
+    <h2 data-i18n="doneHeading"></h2>
+    <div id="done"></div>
+  </section>
+  </main>
+
+  <main id="view-dev" data-view-section="dev" hidden>
+  <section>
+    <h2 data-i18n="devHeading"></h2>
+    <div id="devslot-view"></div>
+  </section>
+  </main>
 
   <footer class="closing" data-i18n="closing"></footer>
 </div>
@@ -97,6 +129,6 @@
   <img id="lbimg" src="" alt="">
 </div>
 
-<script src="app.js?v=20261129-4"></script>
+<script src="app.js?v=20261129-3"></script>
 </body>
 </html>

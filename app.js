@@ -244,6 +244,7 @@ const DONE3 = {
 const SECTIONS = [
   {
     headingKey: 'listingsHeading',
+    target: 'listings-sale',
     groups: [
       { titleKey: 'catA', items: [LISTINGS[1]].concat(SALE_ITEMS.filter(x => x.price <= 150000)) },
       { titleKey: 'catB', items: [LISTINGS[2], LISTINGS[0]].concat(SALE_ITEMS.filter(x => x.price > 150000 && x.price <= 250000)) },
@@ -257,6 +258,7 @@ const SECTIONS = [
   },
   {
     headingKey: 'rentHeading',
+    target: 'listings-rent',
     groups: [
       {
         titleKey: null,
@@ -273,6 +275,12 @@ const T = {
   en: {
     brandTag: 'Real estate in Athens',
     langLabel: 'Language',
+    navMenu: 'Menu',
+    navAbout: 'About us',
+    navSale: 'Apartments for sale',
+    navRent: 'Apartments for rent',
+    navDone: 'Completed projects',
+    navDev: 'Projects in development',
     headerTitle: 'Homes and investments in central Athens',
     headerFact: 'Athens, Greece',
     headerIntro: 'Raphael Real Estate is an Athens brokerage. We help Greek and international buyers find, value and buy apartments in the city’s central neighbourhoods.',
@@ -369,6 +377,12 @@ const T = {
   he: {
     brandTag: 'נדל״ן באתונה',
     langLabel: 'שפה',
+    navMenu: 'תפריט',
+    navAbout: 'מי אנחנו',
+    navSale: 'דירות למכירה',
+    navRent: 'דירות להשכרה',
+    navDone: 'פרויקטים שביצענו',
+    navDev: 'פרויקטים בפיתוח',
     headerTitle: 'דירות והשקעות במרכז אתונה',
     headerFact: 'אתונה, יוון',
     headerIntro: 'רפאל נדל״ן היא חברת תיווך באתונה. אנחנו מלווים קונים מיוון ומהעולם בחיפוש, בהערכה ובקנייה של דירות בשכונות המרכז.',
@@ -465,6 +479,12 @@ const T = {
   el: {
     brandTag: 'Ακίνητα στην Αθήνα',
     langLabel: 'Γλώσσα',
+    navMenu: 'Μενού',
+    navAbout: 'Ποιοι είμαστε',
+    navSale: 'Διαμερίσματα προς πώληση',
+    navRent: 'Διαμερίσματα προς ενοικίαση',
+    navDone: 'Ολοκληρωμένα έργα',
+    navDev: 'Έργα σε εξέλιξη',
     headerTitle: 'Κατοικίες και επενδύσεις στο κέντρο της Αθήνας',
     headerFact: 'Αθήνα, Ελλάδα',
     headerIntro: 'Η Raphael Real Estate είναι μεσιτικό γραφείο στην Αθήνα. Βοηθάμε Έλληνες και διεθνείς αγοραστές να βρουν, να αξιολογήσουν και να αγοράσουν διαμερίσματα στις κεντρικές γειτονιές της πόλης.',
@@ -561,6 +581,12 @@ const T = {
   fr: {
     brandTag: 'Immobilier à Athènes',
     langLabel: 'Langue',
+    navMenu: 'Menu',
+    navAbout: 'Qui sommes-nous',
+    navSale: 'Appartements à vendre',
+    navRent: 'Appartements à louer',
+    navDone: 'Projets terminés',
+    navDev: 'Projets en développement',
     headerTitle: 'Logements et investissements au centre d’Athènes',
     headerFact: 'Athènes, Grèce',
     headerIntro: 'Raphael Real Estate est une agence immobilière à Athènes. Nous aidons les acheteurs grecs et internationaux à trouver, évaluer et acheter des appartements dans les quartiers centraux.',
@@ -742,9 +768,9 @@ function render() {
     return card;
   }
 
-  const wrap = document.getElementById('listings');
-  wrap.innerHTML = '';
   SECTIONS.forEach(sec => {
+    const wrap = document.getElementById(sec.target);
+    wrap.innerHTML = '';
     const groups = sec.groups.filter(g => g.items.length);
     if (!groups.length) return;
     const h = document.createElement('h2');
@@ -832,6 +858,26 @@ function openLightbox(src, alt) {
 }
 function closeLightbox() { document.getElementById('lightbox').hidden = true; }
 
+function setView(v) {
+  document.querySelectorAll('[data-view-section]').forEach(m => { m.hidden = m.dataset.viewSection !== v; });
+  const dev = document.getElementById('devarticle');
+  const slot = document.getElementById(v === 'dev' ? 'devslot-view' : 'devslot-home');
+  if (dev && slot) slot.appendChild(dev);
+  document.querySelectorAll('#menupanel button').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  document.getElementById('menupanel').hidden = true;
+  document.getElementById('menubtn').setAttribute('aria-expanded', 'false');
+  window.scrollTo({ top: 0 });
+  updateAllCarButtons();
+}
+document.getElementById('menubtn').addEventListener('click', () => {
+  const pnl = document.getElementById('menupanel');
+  pnl.hidden = !pnl.hidden;
+  document.getElementById('menubtn').setAttribute('aria-expanded', String(!pnl.hidden));
+});
+document.getElementById('menupanel').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) setView(b.dataset.view);
+});
 document.getElementById('langbtns').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (b) { lang = b.dataset.lang; render(); }

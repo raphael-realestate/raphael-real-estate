@@ -422,6 +422,7 @@ const T = {
     contactBody: 'Tell us what you are looking for, or ask about a listing, and we will reply on WhatsApp.',
     contactButton: 'Chat on WhatsApp',
     closing: 'Listed 29 Nov 2026. More properties are being added.',
+    instagram: 'Instagram',
   },
   he: {
     brandTag: 'נדל״ן באתונה',
@@ -531,6 +532,7 @@ const T = {
     contactBody: 'ספרו לנו מה אתם מחפשים או שאלו על נכס, ונענה בוואטסאפ.',
     contactButton: 'שליחת וואטסאפ',
     closing: 'פורסם ב-29 בנובמבר 2026. נכסים נוספים בדרך.',
+    instagram: 'אינסטגרם',
   },
   el: {
     brandTag: 'Ακίνητα στην Αθήνα',
@@ -640,6 +642,7 @@ const T = {
     contactBody: 'Πείτε μας τι ψάχνετε ή ρωτήστε για ένα ακίνητο και θα απαντήσουμε στο WhatsApp.',
     contactButton: 'Συνομιλία στο WhatsApp',
     closing: 'Δημοσιεύτηκε στις 29 Νοε 2026. Περισσότερα ακίνητα προστίθενται.',
+    instagram: 'Instagram',
   },
   fr: {
     brandTag: 'Immobilier à Athènes',
@@ -749,6 +752,7 @@ const T = {
     contactBody: 'Dites-nous ce que vous cherchez ou posez une question sur un bien, nous répondons sur WhatsApp.',
     contactButton: 'Discuter sur WhatsApp',
     closing: 'Publié le 29 nov. 2026. D’autres biens arrivent.',
+    instagram: 'Instagram',
   },
 };
 

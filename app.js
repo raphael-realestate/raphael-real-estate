@@ -65,7 +65,6 @@ const SALE_SHEET = [
   { hood: 'Kypseli', price: 149000, slug: 'sale06', size: 66, floor: '3', beds: '1', outdoor: 'balcony', renovated: 0 },
   { hood: 'Pagrati', price: 149000, slug: 'sale07', size: 30, floor: '2', beds: 'studio', outdoor: 'balcony', estRent: 650, renovated: 1 },
   { hood: 'Zografou', price: 180000, size: 97, floor: '3', beds: '3', outdoor: 'balcony', renovated: 0 },
-  { hood: 'Pagrati', price: 188000, slug: 'sale08', size: 56, outdoor: 'balcony', renovated: 1 },
   { hood: 'Exarchia', price: 250000, slug: 'sale09', size: 48, floor: '2', beds: '1', renovated: 1 },
 ];
 
@@ -172,7 +171,6 @@ const SHEET_PHOTOS = {
   sale05: ['p1', 'p2', 'p3'],
   sale06: ['p1', 'p2', 'p3', 'p4'],
   sale07: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'],
-  sale08: ['p1', 'p2', 'p3', 'p4', 'p5'],
   sale09: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'],
   rent01: ['p1', 'p2', 'p3', 'p4', 'p5'],
   rent02: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'],
@@ -187,7 +185,6 @@ const PHOTO_ALTS = {
   sale05: {"en": ["Kitchen", "Bathroom", "Residents gym"], "he": ["מטבח", "חדר רחצה", "חדר כושר לדיירים"], "el": ["Κουζίνα", "Μπάνιο", "Γυμναστήριο κατοίκων"], "fr": ["Cuisine", "Salle de bain", "Salle de sport des résidents"]},
   sale06: {"en": ["Kitchen", "Bathroom with washing machine", "Balcony", "Entrance hall"], "he": ["מטבח", "חדר רחצה עם מכונת כביסה", "מרפסת", "מסדרון כניסה"], "el": ["Κουζίνα", "Μπάνιο με πλυντήριο", "Μπαλκόνι", "Χολ εισόδου"], "fr": ["Cuisine", "Salle de bain avec lave-linge", "Balcon", "Hall d’entrée"]},
   sale07: {"en": ["Open-plan living area and kitchen", "Kitchen toward the balcony door", "Room with fitted wardrobe", "Bathroom", "Balcony", "Building facade"], "he": ["אזור מגורים ומטבח פתוחים", "מטבח לכיוון דלת המרפסת", "חדר עם ארון מובנה", "חדר רחצה", "מרפסת", "חזית הבניין"], "el": ["Ενιαίος χώρος καθιστικού και κουζίνας", "Κουζίνα προς την πόρτα του μπαλκονιού", "Δωμάτιο με εντοιχισμένη ντουλάπα", "Μπάνιο", "Μπαλκόνι", "Πρόσοψη κτιρίου"], "fr": ["Séjour et cuisine ouverts", "Cuisine vers la porte du balcon", "Chambre avec placard intégré", "Salle de bain", "Balcon", "Façade de l’immeuble"]},
-  sale08: {"en": ["Open kitchen and dining area", "Room with desk", "Dining area", "Bathroom with washing machine", "Shower"], "he": ["מטבח פתוח ואזור אוכל", "חדר עם שולחן עבודה", "אזור אוכל", "חדר רחצה עם מכונת כביסה", "מקלחת"], "el": ["Ανοιχτή κουζίνα και τραπεζαρία", "Δωμάτιο με γραφείο", "Τραπεζαρία", "Μπάνιο με πλυντήριο", "Ντους"], "fr": ["Cuisine ouverte et salle à manger", "Chambre avec bureau", "Salle à manger", "Salle de bain avec lave-linge", "Douche"]},
   sale09: {"en": ["Living room", "Living and dining area", "Kitchen", "Bedroom", "Bathroom", "Living room with sofa"], "he": ["סלון", "אזור ישיבה ואוכל", "מטבח", "חדר שינה", "חדר רחצה", "סלון עם ספה"], "el": ["Σαλόνι", "Σαλόνι και τραπεζαρία", "Κουζίνα", "Υπνοδωμάτιο", "Μπάνιο", "Σαλόνι με καναπέ"], "fr": ["Salon", "Salon et salle à manger", "Cuisine", "Chambre", "Salle de bain", "Salon avec canapé"]},
   rent01: {"en": ["Main room", "Kitchen", "Bathroom", "Private yard", "Yard with planters"], "he": ["החדר המרכזי", "מטבח", "חדר רחצה", "חצר פרטית", "חצר עם עציצים"], "el": ["Κύριο δωμάτιο", "Κουζίνα", "Μπάνιο", "Ιδιωτική αυλή", "Αυλή με γλάστρες"], "fr": ["Pièce principale", "Cuisine", "Salle de bain", "Cour privée", "Cour avec jardinières"]},
   rent02: {"en": ["Living room with fireplace", "Kitchen", "Bedroom", "Shower", "Fireplace lounge", "Dining area"], "he": ["סלון עם אח", "מטבח", "חדר שינה", "מקלחת", "פינת ישיבה עם אח", "אזור אוכל"], "el": ["Σαλόνι με τζάκι", "Κουζίνα", "Υπνοδωμάτιο", "Ντους", "Γωνιά με τζάκι", "Τραπεζαρία"], "fr": ["Salon avec cheminée", "Cuisine", "Chambre", "Douche", "Coin cheminée", "Salle à manger"]},
@@ -356,7 +353,7 @@ const T = {
     fNeigh: 'Neighbourhood', fFloor: 'Floor', fSize: 'Size', fLayout: 'Layout', fAspect: 'Aspect', fPrice: 'Price',
     layoutShared: '1 bedroom + living room',
     l1floor: '1st', l1size: '60 m²', l1aspect: 'Rear-facing', l1price: '€220,000',
-    l1note: 'The whole building has been renovated, inside and out.',
+    l1note: 'Whole building renovated inside and out, all infrastructure new',
     l2eyebrow: 'Apartment in Petralona',
     l2alts: [
       'Living room with a cream sofa and glass coffee table',
@@ -367,7 +364,7 @@ const T = {
       'Backyard seating corner with two rattan chairs',
     ],
     l2floor: 'Ground', l2size: '55 m²', l2price: '€150,000',
-    l2note: 'Very close to the metro. The whole building has been renovated, inside and out. Fully furnished, with a fully private backyard, storage inside the apartment and 2 air conditioners. Currently rented at €600 per month.',
+    l2note: 'Very close to the metro. Whole building renovated inside and out, all infrastructure new Fully furnished, with a fully private backyard, storage inside the apartment and 2 air conditioners. Currently rented at €600 per month.',
     l3eyebrow: 'Apartment in Kallithea',
     l3alts: [
       'Living room with sofa and balcony door',
@@ -469,7 +466,7 @@ const T = {
     fNeigh: 'שכונה', fFloor: 'קומה', fSize: 'שטח', fLayout: 'חלוקה', fAspect: 'כיוון', fPrice: 'מחיר',
     layoutShared: 'חדר שינה וסלון',
     l1floor: '1', l1size: '60 מ״ר', l1aspect: 'צד אחורי', l1price: '€220,000',
-    l1note: 'הבניין כולו שופץ, מבית ומחוץ.',
+    l1note: 'הבניין כולו שופץ מבית ומחוץ, כל התשתיות חדשות',
     l2eyebrow: 'דירה בפטרלונה',
     l2alts: [
       'סלון עם ספת קרם ושולחן זכוכית',
@@ -480,7 +477,7 @@ const T = {
       'פינת ישיבה בחצר עם שתי כורסאות קש',
     ],
     l2floor: 'קרקע', l2size: '55 מ״ר', l2price: '€150,000',
-    l2note: 'קרוב מאוד לתחנת המטרו. הבניין כולו שופץ, מבית ומחוץ. מרוהטת לחלוטין, עם חצר אחורית פרטית לחלוטין, מחסן בתוך הדירה ו-2 מזגנים. מושכרת כרגע ב-€600 לחודש.',
+    l2note: 'קרוב מאוד לתחנת המטרו. הבניין כולו שופץ מבית ומחוץ, כל התשתיות חדשות מרוהטת לחלוטין, עם חצר אחורית פרטית לחלוטין, מחסן בתוך הדירה ו-2 מזגנים. מושכרת כרגע ב-€600 לחודש.',
     l3eyebrow: 'דירה בקליטאה',
     l3alts: [
       'סלון עם ספה ודלת מרפסת',
@@ -582,7 +579,7 @@ const T = {
     fNeigh: 'Γειτονιά', fFloor: 'Όροφος', fSize: 'Εμβαδόν', fLayout: 'Διαρρύθμιση', fAspect: 'Θέση', fPrice: 'Τιμή',
     layoutShared: '1 υπνοδωμάτιο και σαλόνι',
     l1floor: '1ος', l1size: '60 τ.μ.', l1aspect: 'Πίσω πλευρά', l1price: '220.000 €',
-    l1note: 'Ολόκληρο το κτίριο έχει ανακαινιστεί, εσωτερικά και εξωτερικά.',
+    l1note: 'Ολόκληρο το κτίριο ανακαινισμένο εσωτερικά και εξωτερικά, όλες οι υποδομές καινούριες',
     l2eyebrow: 'Διαμέρισμα στα Πετράλωνα',
     l2alts: [
       'Σαλόνι με κρεμ καναπέ και γυάλινο τραπεζάκι',
@@ -593,7 +590,7 @@ const T = {
       'Γωνιά καθιστικού στην αυλή με δύο πολυθρόνες',
     ],
     l2floor: 'Ισόγειο', l2size: '55 τ.μ.', l2price: '150.000 €',
-    l2note: 'Πολύ κοντά στο μετρό. Ολόκληρο το κτίριο έχει ανακαινιστεί, εσωτερικά και εξωτερικά. Πλήρως επιπλωμένο, με πλήρως ιδιωτική πίσω αυλή, αποθήκη μέσα στο διαμέρισμα και 2 κλιματιστικά. Ενοικιάζεται ήδη έναντι 600 € τον μήνα.',
+    l2note: 'Πολύ κοντά στο μετρό. Ολόκληρο το κτίριο ανακαινισμένο εσωτερικά και εξωτερικά, όλες οι υποδομές καινούριες Πλήρως επιπλωμένο, με πλήρως ιδιωτική πίσω αυλή, αποθήκη μέσα στο διαμέρισμα και 2 κλιματιστικά. Ενοικιάζεται ήδη έναντι 600 € τον μήνα.',
     l3eyebrow: 'Διαμέρισμα στην Καλλιθέα',
     l3alts: [
       'Σαλόνι με καναπέ και μπαλκονόπορτα',
@@ -695,7 +692,7 @@ const T = {
     fNeigh: 'Quartier', fFloor: 'Étage', fSize: 'Surface', fLayout: 'Agencement', fAspect: 'Orientation', fPrice: 'Prix',
     layoutShared: '1 chambre et séjour',
     l1floor: '1er', l1size: '60 m²', l1aspect: 'Côté cour', l1price: '220 000 €',
-    l1note: 'L’immeuble entier a été rénové, intérieur et extérieur.',
+    l1note: 'Immeuble entièrement rénové, intérieur et extérieur, toutes les infrastructures neuves',
     l2eyebrow: 'Appartement à Petralona',
     l2alts: [
       'Séjour avec canapé crème et table basse en verre',
@@ -706,7 +703,7 @@ const T = {
       'Coin salon de la cour avec deux fauteuils en rotin',
     ],
     l2floor: 'Rez-de-chaussée', l2size: '55 m²', l2price: '150 000 €',
-    l2note: 'Très proche du métro. L’immeuble entier a été rénové, intérieur et extérieur. Entièrement meublé, avec une cour arrière entièrement privative, un rangement dans l’appartement et 2 climatiseurs. Actuellement loué 600 € par mois.',
+    l2note: 'Très proche du métro. Immeuble entièrement rénové, intérieur et extérieur, toutes les infrastructures neuves Entièrement meublé, avec une cour arrière entièrement privative, un rangement dans l’appartement et 2 climatiseurs. Actuellement loué 600 € par mois.',
     l3eyebrow: 'Appartement à Kallithea',
     l3alts: [
       'Séjour avec canapé et porte-fenêtre',

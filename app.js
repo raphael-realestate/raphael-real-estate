@@ -197,7 +197,7 @@ const SECTIONS = [
   {
     headingKey: 'listingsHeading',
     items: LISTINGS.concat(SALE_SHEET.map(e => ({
-      title: e.hood, photos: [], eyebrowKey: 'saleEyebrow', noteKey: null, facts: sheetFacts(e, 'sale'),
+      title: e.hood, dir: e.slug, photos: SHEET_PHOTOS[e.slug] || [], alts: PHOTO_ALTS[e.slug], eyebrowKey: 'saleEyebrow', noteKey: null, facts: sheetFacts(e, 'sale'),
     }))),
   },
   {

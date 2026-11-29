@@ -875,7 +875,7 @@ function render() {
 
   const dwrap = document.getElementById('done');
   dwrap.innerHTML = '';
-  [DONE1, DONE2, DONE3, DONE4, DONE5, DONE6].forEach((item, idx) => { dwrap.appendChild(buildCard(item, idx)); });
+  [DONE3, DONE5, DONE1, DONE2, DONE4, DONE6].forEach((item, idx) => { dwrap.appendChild(buildCard(item, idx)); });
 
   document.querySelectorAll('.devgallery img').forEach(img => {
     if (!img.dataset.lb) { img.dataset.lb = '1'; img.addEventListener('click', () => openLightbox(img.src, img.alt)); }

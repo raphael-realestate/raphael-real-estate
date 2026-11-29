@@ -271,9 +271,20 @@ const T = {
     l3size: '54 m²', l3price: '€190,000',
     l3note: 'Front-facing living room and rear-facing bedroom. 2 balconies.',
     aboutHeading: 'About us',
-    aboutBody: 'Our team has 5 years of experience in the Greek real estate market.',
+    aboutBody: 'Our team has 5 years of experience in the Greek real estate market. We source deals for investors and have our own renovation team. Our team includes a lawyer, a notary, an engineer, an architect and a designer, so every stage of the purchase is handled by a professional.',
+    teamAlt: 'Our renovation team on site',
     doneHeading: 'Completed projects',
     devHeading: 'Projects in development',
+    devEyebrow: 'Development project',
+    fBuilding: 'Building',
+    fApartments: 'Apartments',
+    devBody: 'A 350 m² building in Petralona, to be divided into 8 apartments with high-quality execution. The roof will have shared seating areas, fitness equipment and a jacuzzi. The building will also include one Golden Visa apartment for sale.',
+    devAlt: 'The Petralona development project',
+    devAltRender: 'Design visualization of the finished building',
+    devAltToday: 'The Petralona building as it is today',
+    devAltComposite: 'Before and after design visualization',
+    devCapViz: 'Design visualization',
+    devCapToday: 'The building today',
     comingSoon: 'Details coming soon.',
     servicesHeading: 'What we do',
     services: [
@@ -341,9 +352,20 @@ const T = {
     l3size: '54 מ״ר', l3price: '€190,000',
     l3note: 'סלון פונה לקדמה וחדר שינה פונה לחלק האחורי. 2 מרפסות.',
     aboutHeading: 'עלינו',
-    aboutBody: 'לצוות שלנו ניסיון של 5 שנים בשוק הנדל״ן ביוון.',
+    aboutBody: 'לצוות שלנו ניסיון של 5 שנים בשוק הנדל״ן ביוון. אנו מאתרים עסקאות עבור משקיעים, ויש לנו צוות שיפוצים משלנו. הצוות שלנו כולל עורך דין, נוטריון, מהנדס, אדריכל ומעצב, כך שכל שלב בתהליך הרכישה מטופל על ידי איש מקצוע.',
+    teamAlt: 'צוות השיפוצים שלנו בשטח',
     doneHeading: 'פרויקטים שביצענו',
     devHeading: 'פרויקטים בפיתוח',
+    devEyebrow: 'פרויקט בפיתוח',
+    fBuilding: 'בניין',
+    fApartments: 'דירות',
+    devBody: 'בניין בשטח 350 מ״ר בפטראלונה, שיחולק ל-8 דירות בביצוע באיכות גבוהה. בגג יהיו פינות ישיבה משותפות, ציוד כושר וג׳קוזי. בבניין תימכר גם דירת גולדן ויזה אחת.',
+    devAlt: 'פרויקט הפיתוח בפטראלונה',
+    devAltRender: 'הדמיית עיצוב של הבניין המוכן',
+    devAltToday: 'הבניין בפטראלונה כפי שהוא כיום',
+    devAltComposite: 'הדמיית עיצוב לפני ואחרי',
+    devCapViz: 'הדמיית עיצוב',
+    devCapToday: 'הבניין כיום',
     comingSoon: 'פרטים בקרוב.',
     servicesHeading: 'מה אנחנו עושים',
     services: [
@@ -411,9 +433,20 @@ const T = {
     l3size: '54 τ.μ.', l3price: '190.000 €',
     l3note: 'Μπροστινό σαλόνι και πίσω υπνοδωμάτιο. 2 μπαλκόνια.',
     aboutHeading: 'Σχετικά με εμάς',
-    aboutBody: 'Η ομάδα μας έχει 5 χρόνια εμπειρίας στην ελληνική αγορά ακινήτων.',
+    aboutBody: 'Η ομάδα μας έχει 5 χρόνια εμπειρίας στην ελληνική αγορά ακινήτων. Εντοπίζουμε ευκαιρίες για επενδυτές και διαθέτουμε δική μας ομάδα ανακαινίσεων. Η ομάδα μας περιλαμβάνει δικηγόρο, συμβολαιογράφο, μηχανικό, αρχιτέκτονα και διακοσμητή, ώστε κάθε στάδιο της αγοράς να γίνεται από επαγγελματία.',
+    teamAlt: 'Η ομάδα ανακαινίσεών μας στο εργοτάξιο',
     doneHeading: 'Ολοκληρωμένα έργα',
     devHeading: 'Έργα σε εξέλιξη',
+    devEyebrow: 'Έργο σε ανάπτυξη',
+    fBuilding: 'Κτίριο',
+    fApartments: 'Διαμερίσματα',
+    devBody: 'Κτίριο 350 τ.μ. στα Πετράλωνα, το οποίο θα διαιρεθεί σε 8 διαμερίσματα με υψηλής ποιότητας εκτέλεση. Στην ταράτσα θα υπάρχουν κοινόχρηστοι χώροι καθιστικού, εξοπλισμός γυμναστικής και τζακούζι. Στο κτίριο θα πωληθεί επίσης ένα διαμέρισμα Golden Visa.',
+    devAlt: 'Το έργο ανάπτυξης στα Πετράλωνα',
+    devAltRender: 'Οπτικοποίηση σχεδίασης του ολοκληρωμένου κτιρίου',
+    devAltToday: 'Το κτίριο στα Πετράλωνα όπως είναι σήμερα',
+    devAltComposite: 'Οπτικοποίηση σχεδίασης πριν και μετά',
+    devCapViz: 'Οπτικοποίηση σχεδίασης',
+    devCapToday: 'Το κτίριο σήμερα',
     comingSoon: 'Λεπτομέρειες σύντομα.',
     servicesHeading: 'Τι κάνουμε',
     services: [
@@ -481,9 +514,20 @@ const T = {
     l3size: '54 m²', l3price: '190 000 €',
     l3note: 'Séjour côté rue et chambre côté cour. 2 balcons.',
     aboutHeading: 'À propos de nous',
-    aboutBody: 'Notre équipe compte 5 ans d’expérience sur le marché immobilier grec.',
+    aboutBody: 'Notre équipe compte 5 ans d’expérience sur le marché immobilier grec. Nous dénichons des opportunités pour les investisseurs et disposons de notre propre équipe de rénovation. Notre équipe comprend un avocat, un notaire, un ingénieur, un architecte et un décorateur, afin que chaque étape de l’achat soit menée par un professionnel.',
+    teamAlt: 'Notre équipe de rénovation sur le chantier',
     doneHeading: 'Projets réalisés',
     devHeading: 'Projets en développement',
+    devEyebrow: 'Projet en développement',
+    fBuilding: 'Immeuble',
+    fApartments: 'Appartements',
+    devBody: 'Un immeuble de 350 m² à Petralona, qui sera divisé en 8 appartements avec une exécution de haute qualité. Le toit disposera d’espaces de détente communs, d’équipements de fitness et d’un jacuzzi. L’immeuble comprendra également un appartement Golden Visa à vendre.',
+    devAlt: 'Le projet en développement à Petralona',
+    devAltRender: 'Visualisation du projet de l’immeuble fini',
+    devAltToday: 'L’immeuble à Petralona tel qu’il est aujourd’hui',
+    devAltComposite: 'Visualisation du projet avant et après',
+    devCapViz: 'Visualisation du projet',
+    devCapToday: 'L’immeuble aujourd’hui',
     comingSoon: 'Détails à venir.',
     servicesHeading: 'Ce que nous faisons',
     services: [
@@ -510,6 +554,9 @@ function render() {
 
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.alt = t(el.dataset.i18nAlt); });
+  document.querySelectorAll('#team-collage img').forEach(img => {
+    if (!img.dataset.lb) { img.dataset.lb = '1'; img.addEventListener('click', () => openLightbox(img.src, img.alt)); }
+  });
 
   document.querySelectorAll('#langbtns button').forEach(b => {
     b.classList.toggle('active', b.dataset.lang === lang);
@@ -586,6 +633,10 @@ function render() {
 
     wrap.appendChild(card);
     });
+  });
+
+  document.querySelectorAll('.devgallery img').forEach(img => {
+    if (!img.dataset.lb) { img.dataset.lb = '1'; img.addEventListener('click', () => openLightbox(img.src, img.alt)); }
   });
 
   const svc = document.getElementById('services');

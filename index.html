@@ -42,6 +42,12 @@
   <section>
     <h2 data-i18n="aboutHeading"></h2>
     <p data-i18n="aboutBody"></p>
+    <div class="collage" id="team-collage">
+      <img src="photos/team/p1.jpg" alt="" data-i18n-alt="teamAlt" loading="lazy">
+      <img src="photos/team/p2.jpg" alt="" data-i18n-alt="teamAlt" loading="lazy">
+      <img src="photos/team/p3.jpg" alt="" data-i18n-alt="teamAlt" loading="lazy">
+      <img src="photos/team/p4.jpg" alt="" data-i18n-alt="teamAlt" loading="lazy">
+    </div>
   </section>
 
   <section>
@@ -55,7 +61,21 @@
 
   <section>
     <h2 data-i18n="devHeading"></h2>
-    <p class="soon" data-i18n="comingSoon"></p>
+    <article class="card">
+      <div class="cardhead"><span class="cardnum">1</span><span class="eyebrow" data-i18n="devEyebrow"></span></div>
+      <h3 class="cardtitle">Petralona</h3>
+      <div class="devgallery">
+        <figure><img src="photos/dev1/p1.jpg" alt="" data-i18n-alt="devAltRender" loading="lazy"><figcaption data-i18n="devCapViz"></figcaption></figure>
+        <figure><img src="photos/dev1/p2.jpg" alt="" data-i18n-alt="devAltToday" loading="lazy"><figcaption data-i18n="devCapToday"></figcaption></figure>
+        <figure><img src="photos/dev1/p3.jpg" alt="" data-i18n-alt="devAltComposite" loading="lazy"><figcaption data-i18n="devCapViz"></figcaption></figure>
+      </div>
+      <dl class="facts">
+        <div class="frow"><dt data-i18n="fNeigh"></dt><dd>Petralona</dd></div>
+        <div class="frow"><dt data-i18n="fBuilding"></dt><dd>350 m²</dd></div>
+        <div class="frow"><dt data-i18n="fApartments"></dt><dd>8</dd></div>
+      </dl>
+      <p data-i18n="devBody"></p>
+    </article>
   </section>
 
   <section>
@@ -77,6 +97,6 @@
   <img id="lbimg" src="" alt="">
 </div>
 
-<script src="app.js?v=20261129-2"></script>
+<script src="app.js?v=20261129-3"></script>
 </body>
 </html>

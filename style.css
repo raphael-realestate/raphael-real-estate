@@ -119,8 +119,8 @@ h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size
 #services .svcname { font-weight: 600; font-size: 15px; }
 #services .svcdetail { color: var(--ink2); font-size: 14px; margin-top: 2px; }
 
-.wa { display: inline-flex; align-items: center; gap: 8px;
-  display: inline-block;
+.wa {
+  display: inline-flex; align-items: center; gap: 8px;
   background: var(--ink); color: #0b0c0e;
   padding: 10px 18px; border-radius: 8px;
   text-decoration: none; font-size: 15px;

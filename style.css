@@ -111,7 +111,7 @@ h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size
   border-bottom: 1px solid var(--hairline);
 }
 .facts .frow:last-child { border-bottom: none; }
-.facts dt { color: var(--ink2); font-size: 14px; margin: 0; }
+.facts dt { color: var(--ink2); font-size: 14px; margin: 0; flex-shrink: 0; }
 .facts dd { margin: 0; font-size: 14px; text-align: end; color: var(--ink); }
 
 #services .svc { padding: 12px 0; border-bottom: 1px solid var(--hairline); }
@@ -146,3 +146,17 @@ h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size
 }
 
 .soon { color: #9aa0aa; }
+
+/* Listing category + horizontal carousel */
+h3.cat { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 18px; margin: 28px 0 12px; color: var(--ink2); }
+.lscroll { position: relative; margin-bottom: 8px; }
+.ltrack {
+  display: flex; gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 2px;
+}
+.ltrack::-webkit-scrollbar { display: none; }
+.ltrack > .card { flex: 0 0 auto; width: min(600px, 82vw); scroll-snap-align: start; }

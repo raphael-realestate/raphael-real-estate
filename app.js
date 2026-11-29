@@ -193,24 +193,78 @@ const PHOTO_ALTS = {
   bldg02: {"en": ["Studio with sofa and bed", "Studio apartment", "Living area with kitchenette", "Bedroom with mural wall", "Two-bed room", "Bedroom"], "he": ["סטודיו עם ספה ומיטה", "דירת סטודיו", "אזור מגורים עם מטבחון", "חדר שינה עם קיר ציור", "חדר עם שתי מיטות", "חדר שינה"], "el": ["Στούντιο με καναπέ και κρεβάτι", "Διαμέρισμα στούντιο", "Καθιστικό με κουζινάκι", "Υπνοδωμάτιο με τοιχογραφία", "Δωμάτιο με δύο κρεβάτια", "Υπνοδωμάτιο"], "fr": ["Studio avec canapé et lit", "Appartement studio", "Séjour avec kitchenette", "Chambre avec mur peint", "Chambre avec deux lits", "Chambre"]},
 };
 
+const SALE_ITEMS = SALE_SHEET.map(e => ({
+  price: e.price,
+  title: e.hood, dir: e.slug, photos: SHEET_PHOTOS[e.slug] || [], alts: PHOTO_ALTS[e.slug], eyebrowKey: 'saleEyebrow', noteKey: null, facts: sheetFacts(e, 'sale'),
+}));
+
+const DONE1 = {
+  title: 'Kallithea',
+  dir: 'done1',
+  photos: ['p1','p2','p3','p4','p5','p6','p7','p8'],
+  altsKey: 'done1alts',
+  eyebrowKey: 'done1eyebrow',
+  noteKey: 'done1body',
+  facts: l => [
+    [l.fNeigh, 'Kallithea'],
+    [l.fType, l.done1type],
+    [l.fSize, '60 m²'],
+  ],
+};
+
+const DONE2 = {
+  title: 'Neos Kosmos',
+  dir: 'done2',
+  photos: ['p1','p2','p3','p4','p5'],
+  altsKey: 'done2alts',
+  eyebrowKey: 'done1eyebrow',
+  noteKey: null,
+  facts: l => [
+    [l.fNeigh, 'Neos Kosmos'],
+    [l.fType, l.done2type],
+    [l.fLayout, l.done2layout],
+  ],
+};
+
+const DONE3 = {
+  title: 'Psyri',
+  dir: 'done3',
+  photos: ['p1','p2','p3','p4','p5','p6'],
+  altsKey: 'done3alts',
+  eyebrowKey: 'done1eyebrow',
+  noteKey: 'done3body',
+  facts: l => [
+    [l.fNeigh, 'Psyri'],
+    [l.fType, l.done3type],
+    [l.fSize, '70 m²'],
+    [l.fLayout, l.done3layout],
+  ],
+};
+
 const SECTIONS = [
   {
     headingKey: 'listingsHeading',
-    items: LISTINGS.concat(SALE_SHEET.map(e => ({
-      title: e.hood, dir: e.slug, photos: SHEET_PHOTOS[e.slug] || [], alts: PHOTO_ALTS[e.slug], eyebrowKey: 'saleEyebrow', noteKey: null, facts: sheetFacts(e, 'sale'),
-    }))),
+    groups: [
+      { titleKey: 'catA', items: [LISTINGS[1]].concat(SALE_ITEMS.filter(x => x.price <= 150000)) },
+      { titleKey: 'catB', items: [LISTINGS[2], LISTINGS[0]].concat(SALE_ITEMS.filter(x => x.price > 150000 && x.price <= 250000)) },
+      {
+        titleKey: 'catC',
+        items: BUILD_SHEET.map(e => ({
+          title: e.hood, dir: e.slug, photos: SHEET_PHOTOS[e.slug] || [], alts: PHOTO_ALTS[e.slug], eyebrowKey: 'buildEyebrow', noteKey: null, facts: sheetFacts(e, 'build'),
+        })),
+      },
+    ],
   },
   {
     headingKey: 'rentHeading',
-    items: RENT_SHEET.map(e => ({
-      title: e.hood, dir: e.slug, photos: SHEET_PHOTOS[e.slug] || [], alts: PHOTO_ALTS[e.slug], eyebrowKey: 'rentEyebrow', noteKey: null, facts: sheetFacts(e, 'rent'),
-    })),
-  },
-  {
-    headingKey: 'buildingsHeading',
-    items: BUILD_SHEET.map(e => ({
-      title: e.hood, dir: e.slug, photos: SHEET_PHOTOS[e.slug] || [], alts: PHOTO_ALTS[e.slug], eyebrowKey: 'buildEyebrow', noteKey: null, facts: sheetFacts(e, 'build'),
-    })),
+    groups: [
+      {
+        titleKey: null,
+        items: RENT_SHEET.map(e => ({
+          title: e.hood, dir: e.slug, photos: SHEET_PHOTOS[e.slug] || [], alts: PHOTO_ALTS[e.slug], eyebrowKey: 'rentEyebrow', noteKey: null, facts: sheetFacts(e, 'rent'),
+        })),
+      },
+    ],
   },
 ];
 
@@ -225,6 +279,9 @@ const T = {
     heroAlt: 'The Acropolis of Athens seen from Philopappos Hill',
     credit: 'Acropolis from Philopappos Hill. Photo: A.Savin, CC BY-SA 3.0, via Wikimedia Commons.',
     listingsHeading: 'For sale',
+    catA: 'Apartments up to €150,000',
+    catB: 'Apartments €150,000–€250,000',
+    catC: 'Buildings and premium apartments over €250,000',
     rentHeading: 'Apartments for rent',
     buildingsHeading: 'Buildings for sale',
     saleEyebrow: 'Apartment for sale',
@@ -277,6 +334,18 @@ const T = {
     devHeading: 'Projects in development',
     devEyebrow: 'Development project',
     fBuilding: 'Building',
+    fType: 'Type',
+    done1eyebrow: 'Completed project',
+    done1type: 'Penthouse',
+    done2type: 'Mini penthouse',
+    done2layout: 'Studio',
+    done3type: 'Apartment',
+    done3layout: '2 bedrooms',
+    done3alts: ['Modern kitchen with built-in oven and glass cooktop', 'Kitchen island with pendant lighting', 'Bedroom with ceiling fan and balcony door', 'Second bedroom with ceiling fan', 'Vessel sink with brass faucet', 'Living room with balcony doors'],
+    done3body: 'A 70 m² apartment in Psyri, with two bedrooms and a modern kitchen and bathroom.',
+    done2alts: ['Bedroom with double bed', 'Private terrace with lounge chairs and umbrella', 'Kitchen counter and oven', 'Studio living area', 'Rain shower in the bathroom'],
+    done1body: 'A 60 m² penthouse in Kallithea. It was a one-bedroom apartment, and we created two bedrooms.',
+    done1alts: ['Backlit round mirror over the bathroom vanity', 'Galley kitchen with white cabinetry', 'Bathroom with walk-in shower', 'Bedroom with new bed frame', 'Bedroom with air conditioning', 'Hallway toward the living area', 'Built-in wardrobes in the bedroom', 'Cabinet-integrated refrigerator'],
     fApartments: 'Apartments',
     devBody: 'A 350 m² building in Petralona, to be divided into 8 apartments with high-quality execution. The roof will have shared seating areas, fitness equipment and a jacuzzi. The building will also include one Golden Visa apartment for sale.',
     devAlt: 'The Petralona development project',
@@ -306,6 +375,9 @@ const T = {
     heroAlt: 'האקרופוליס של אתונה מגבעת פילופאפוס',
     credit: 'האקרופוליס מגבעת פילופאפוס. צילום: A.Savin, רישיון CC BY-SA 3.0, ויקימדיה קומונס.',
     listingsHeading: 'למכירה',
+    catA: 'דירות עד €150,000',
+    catB: 'דירות €150,000–€250,000',
+    catC: 'בניינים ודירות פרימיום מעל €250,000',
     rentHeading: 'דירות להשכרה',
     buildingsHeading: 'בניינים למכירה',
     saleEyebrow: 'דירה למכירה',
@@ -358,6 +430,18 @@ const T = {
     devHeading: 'פרויקטים בפיתוח',
     devEyebrow: 'פרויקט בפיתוח',
     fBuilding: 'בניין',
+    fType: 'סוג',
+    done1eyebrow: 'פרויקט שהושלם',
+    done1type: 'פנטהאוז',
+    done2type: 'מיני פנטהאוז',
+    done2layout: 'סטודיו',
+    done3type: 'דירה',
+    done3layout: '2 חדרי שינה',
+    done3alts: ['מטבח מודרני עם תנור אינטגרלי וכירי זכוכית', 'אי מטבח עם תאורת תלייה', 'חדר שינה עם מאוורר תקרה ודלת מרפסת', 'חדר שינה שני עם מאוורר תקרה', 'כיור מונח עם ברז פליז', 'סלון עם דלתות מרפסת'],
+    done3body: 'דירה בשטח 70 מ״ר בפסירי, עם שני חדרי שינה ומטבח וחדר רחצה מודרניים.',
+    done2alts: ['חדר שינה עם מיטה זוגית', 'מרפסת פרטית עם כורסאות ושמשייה', 'דלפק מטבח ותנור', 'אזור מגורים בסטודיו', 'מקלחת גשם בחדר הרחצה'],
+    done1body: 'פנטהאוז בשטח 60 מ״ר בקליתאה. הדירה הייתה דירת חדר שינה אחד, ויצרנו בה שני חדרי שינה.',
+    done1alts: ['מראה עגולה עם תאורה אחורית מעל כיור האמבטיה', 'מטבח מקביל עם ארונות לבנים', 'חדר רחצה עם מקלחון', 'חדר שינה עם מסגרת מיטה חדשה', 'חדר שינה עם מזגן', 'מסדרון לכיוון אזור המגורים', 'ארונות מובנים בחדר השינה', 'מקרר משולב בארון'],
     fApartments: 'דירות',
     devBody: 'בניין בשטח 350 מ״ר בפטראלונה, שיחולק ל-8 דירות בביצוע באיכות גבוהה. בגג יהיו פינות ישיבה משותפות, ציוד כושר וג׳קוזי. בבניין תימכר גם דירת גולדן ויזה אחת.',
     devAlt: 'פרויקט הפיתוח בפטראלונה',
@@ -387,6 +471,9 @@ const T = {
     heroAlt: 'Η Ακρόπολη της Αθήνας από τον λόφο του Φιλοπάππου',
     credit: 'Η Ακρόπολη από τον λόφο του Φιλοπάππου. Φωτογραφία: A.Savin, CC BY-SA 3.0, Wikimedia Commons.',
     listingsHeading: 'Προς πώληση',
+    catA: 'Διαμερίσματα έως €150.000',
+    catB: 'Διαμερίσματα €150.000–€250.000',
+    catC: 'Κτίρια και διαμερίσματα premium άνω των €250.000',
     rentHeading: 'Διαμερίσματα προς ενοικίαση',
     buildingsHeading: 'Κτίρια προς πώληση',
     saleEyebrow: 'Διαμέρισμα προς πώληση',
@@ -439,6 +526,18 @@ const T = {
     devHeading: 'Έργα σε εξέλιξη',
     devEyebrow: 'Έργο σε ανάπτυξη',
     fBuilding: 'Κτίριο',
+    fType: 'Τύπος',
+    done1eyebrow: 'Ολοκληρωμένο έργο',
+    done1type: 'Ρετιρέ',
+    done2type: 'Μίνι ρετιρέ',
+    done2layout: 'Στούντιο',
+    done3type: 'Διαμέρισμα',
+    done3layout: '2 υπνοδωμάτια',
+    done3alts: ['Μοντέρνα κουζίνα με εντοιχισμένο φούρνο και γυάλινες εστίες', 'Νησίδα κουζίνας με κρεμαστό φωτιστικό', 'Υπνοδωμάτιο με ανεμιστήρα οροφής και μπαλκονόπορτα', 'Δεύτερο υπνοδωμάτιο με ανεμιστήρα οροφής', 'Επιτραπέζιος νιπτήρας με ορειχάλκινη βρύση', 'Σαλόνι με μπαλκονόπορτες'],
+    done3body: 'Διαμέρισμα 70 τ.μ. στον Ψυρρή, με δύο υπνοδωμάτια και μοντέρνα κουζίνα και μπάνιο.',
+    done2alts: ['Υπνοδωμάτιο με διπλό κρεβάτι', 'Ιδιωτική βεράντα με ξαπλώστρες και ομπρέλα', 'Πάγκος κουζίνας και φούρνος', 'Καθιστικό στούντιο', 'Ντους βροχής στο μπάνιο'],
+    done1body: 'Ρετιρέ 60 τ.μ. στην Καλλιθέα. Ήταν διαμέρισμα ενός υπνοδωματίου και δημιουργήσαμε δύο υπνοδωμάτια.',
+    done1alts: ['Στρογγυλός καθρέφτης με οπίσθιο φωτισμό πάνω από τον νιπτήρα', 'Κουζίνα με λευκά ντουλάπια', 'Μπάνιο με ντουζιέρα', 'Υπνοδωμάτιο με νέο κρεβάτι', 'Υπνοδωμάτιο με κλιματιστικό', 'Διάδρομος προς το καθιστικό', 'Εντοιχισμένες ντουλάπες στο υπνοδωμάτιο', 'Ψυγείο ενσωματωμένο σε ντουλάπι'],
     fApartments: 'Διαμερίσματα',
     devBody: 'Κτίριο 350 τ.μ. στα Πετράλωνα, το οποίο θα διαιρεθεί σε 8 διαμερίσματα με υψηλής ποιότητας εκτέλεση. Στην ταράτσα θα υπάρχουν κοινόχρηστοι χώροι καθιστικού, εξοπλισμός γυμναστικής και τζακούζι. Στο κτίριο θα πωληθεί επίσης ένα διαμέρισμα Golden Visa.',
     devAlt: 'Το έργο ανάπτυξης στα Πετράλωνα',
@@ -468,6 +567,9 @@ const T = {
     heroAlt: 'L’Acropole d’Athènes vue de la colline de Philopappos',
     credit: 'L’Acropole vue de la colline de Philopappos. Photo : A.Savin, CC BY-SA 3.0, Wikimedia Commons.',
     listingsHeading: 'À vendre',
+    catA: 'Appartements jusqu’à 150 000 €',
+    catB: 'Appartements 150 000 €–250 000 €',
+    catC: 'Immeubles et appartements premium à plus de 250 000 €',
     rentHeading: 'Appartements à louer',
     buildingsHeading: 'Immeubles à vendre',
     saleEyebrow: 'Appartement à vendre',
@@ -520,6 +622,18 @@ const T = {
     devHeading: 'Projets en développement',
     devEyebrow: 'Projet en développement',
     fBuilding: 'Immeuble',
+    fType: 'Type',
+    done1eyebrow: 'Projet réalisé',
+    done1type: 'Penthouse',
+    done2type: 'Mini-penthouse',
+    done2layout: 'Studio',
+    done3type: 'Appartement',
+    done3layout: '2 chambres',
+    done3alts: ['Cuisine moderne avec four encastré et plaque vitrocéramique', 'Îlot de cuisine avec suspension', 'Chambre avec ventilateur de plafond et porte-fenêtre', 'Deuxième chambre avec ventilateur de plafond', 'Vasque à poser avec robinet laiton', 'Salon avec portes-fenêtres'],
+    done3body: 'Appartement de 70 m² à Psyri, avec deux chambres et une cuisine et une salle de bain modernes.',
+    done2alts: ['Chambre avec lit double', 'Terrasse privée avec transats et parasol', 'Plan de travail et four', 'Séjour du studio', 'Douche à effet pluie dans la salle de bain'],
+    done1body: 'Un penthouse de 60 m² à Kallithea. C’était un appartement d’une chambre, et nous y avons créé deux chambres.',
+    done1alts: ['Miroir rond rétroéclairé au-dessus du lavabo', 'Cuisine avec placards blancs', 'Salle de bain avec douche à l’italienne', 'Chambre avec nouveau lit', 'Chambre avec climatisation', 'Couloir vers le séjour', 'Placards intégrés dans la chambre', 'Réfrigérateur intégré au placard'],
     fApartments: 'Appartements',
     devBody: 'Un immeuble de 350 m² à Petralona, qui sera divisé en 8 appartements avec une exécution de haute qualité. Le toit disposera d’espaces de détente communs, d’équipements de fitness et d’un jacuzzi. L’immeuble comprendra également un appartement Golden Visa à vendre.',
     devAlt: 'Le projet en développement à Petralona',
@@ -562,14 +676,7 @@ function render() {
     b.classList.toggle('active', b.dataset.lang === lang);
   });
 
-  const wrap = document.getElementById('listings');
-  wrap.innerHTML = '';
-  SECTIONS.forEach(sec => {
-    if (!sec.items.length) return;
-    const h = document.createElement('h2');
-    h.textContent = t(sec.headingKey);
-    wrap.appendChild(h);
-    sec.items.forEach((item, idx) => {
+  function buildCard(item, idx) {
     const card = document.createElement('article');
     card.className = 'card';
 
@@ -631,9 +738,48 @@ function render() {
       card.appendChild(note);
     }
 
-    wrap.appendChild(card);
+
+    return card;
+  }
+
+  const wrap = document.getElementById('listings');
+  wrap.innerHTML = '';
+  SECTIONS.forEach(sec => {
+    const groups = sec.groups.filter(g => g.items.length);
+    if (!groups.length) return;
+    const h = document.createElement('h2');
+    h.textContent = t(sec.headingKey);
+    wrap.appendChild(h);
+    groups.forEach(grp => {
+      if (grp.titleKey) {
+        const h3 = document.createElement('h3');
+        h3.className = 'cat';
+        h3.textContent = t(grp.titleKey);
+        wrap.appendChild(h3);
+      }
+      const scroller = document.createElement('div');
+      scroller.className = 'lscroll';
+      const ltrack = document.createElement('div');
+      ltrack.className = 'ltrack';
+      grp.items.forEach((item, idx) => { ltrack.appendChild(buildCard(item, idx)); });
+      const lprev = document.createElement('button');
+      lprev.type = 'button'; lprev.className = 'carbtn prev'; lprev.setAttribute('aria-label', 'Previous listing');
+      lprev.innerHTML = '&#8249;';
+      const lnext = document.createElement('button');
+      lnext.type = 'button'; lnext.className = 'carbtn next'; lnext.setAttribute('aria-label', 'Next listing');
+      lnext.innerHTML = '&#8250;';
+      lprev.addEventListener('click', () => scrollTrack(ltrack, -1));
+      lnext.addEventListener('click', () => scrollTrack(ltrack, 1));
+      ltrack.addEventListener('scroll', () => updateCarButtons(ltrack));
+      scroller.appendChild(ltrack); scroller.appendChild(lprev); scroller.appendChild(lnext);
+      wrap.appendChild(scroller);
+      requestAnimationFrame(() => updateCarButtons(ltrack));
     });
   });
+
+  const dwrap = document.getElementById('done');
+  dwrap.innerHTML = '';
+  [DONE1, DONE2, DONE3].forEach((item, idx) => { dwrap.appendChild(buildCard(item, idx)); });
 
   document.querySelectorAll('.devgallery img').forEach(img => {
     if (!img.dataset.lb) { img.dataset.lb = '1'; img.addEventListener('click', () => openLightbox(img.src, img.alt)); }
@@ -652,10 +798,12 @@ function render() {
 }
 
 function scrollTrack(track, dir) {
-  const img = track.querySelector('img');
-  const step = img ? img.getBoundingClientRect().width + 10 : 300;
+  const first = track.firstElementChild;
+  const style = getComputedStyle(track);
+  const gap = parseFloat(style.columnGap || style.gap) || 10;
+  const step = first ? first.getBoundingClientRect().width + gap : 300;
   const amount = dir * step;
-  track.scrollBy({ left: document.documentElement.dir === 'rtl' ? -amount : amount, behavior: 'smooth' });
+  track.scrollBy({ left: style.direction === 'rtl' ? -amount : amount, behavior: 'smooth' });
 }
 
 function updateCarButtons(track) {
@@ -673,7 +821,7 @@ function updateCarButtons(track) {
 }
 
 function updateAllCarButtons() {
-  document.querySelectorAll('.track').forEach(updateCarButtons);
+  document.querySelectorAll('.track, .ltrack').forEach(updateCarButtons);
 }
 
 function openLightbox(src, alt) {

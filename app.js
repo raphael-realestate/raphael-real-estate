@@ -586,6 +586,7 @@ const T = {
     l3size: '54 m²', l3price: '€190,000',
     l3note: 'Front-facing living room and rear-facing bedroom. 2 balconies.',
     aboutHeading: 'About us',
+    locHeading: 'Our locations',
     aboutBody: 'Our team has 5 years of experience in the Greek real estate market. We source deals for investors and have our own renovation team. Our team includes a lawyer, a notary, an engineer, an architect and a designer, so every stage of the purchase is handled by a professional.',
     teamAlt: 'Our renovation team on site',
     doneHeading: 'Renovation portfolio',
@@ -738,6 +739,7 @@ const T = {
     l3size: '54 τ.μ.', l3price: '190.000 €',
     l3note: 'Μπροστινό σαλόνι και πίσω υπνοδωμάτιο. 2 μπαλκόνια.',
     aboutHeading: 'Σχετικά με εμάς',
+    locHeading: 'Οι τοποθεσίες μας',
     aboutBody: 'Η ομάδα μας έχει 5 χρόνια εμπειρίας στην ελληνική αγορά ακινήτων. Εντοπίζουμε ευκαιρίες για επενδυτές και διαθέτουμε δική μας ομάδα ανακαινίσεων. Η ομάδα μας περιλαμβάνει δικηγόρο, συμβολαιογράφο, μηχανικό, αρχιτέκτονα και διακοσμητή, ώστε κάθε στάδιο της αγοράς να γίνεται από επαγγελματία.',
     teamAlt: 'Η ομάδα ανακαινίσεών μας στο εργοτάξιο',
     doneHeading: 'Χαρτοφυλάκιο ανακαινίσεων',
@@ -890,6 +892,7 @@ const T = {
     l3size: '54 m²', l3price: '190 000 €',
     l3note: 'Séjour côté rue et chambre côté cour. 2 balcons.',
     aboutHeading: 'À propos de nous',
+    locHeading: 'Nos emplacements',
     aboutBody: 'Notre équipe compte 5 ans d’expérience sur le marché immobilier grec. Nous dénichons des opportunités pour les investisseurs et disposons de notre propre équipe de rénovation. Notre équipe comprend un avocat, un notaire, un ingénieur, un architecte et un décorateur, afin que chaque étape de l’achat soit menée par un professionnel.',
     teamAlt: 'Notre équipe de rénovation sur le chantier',
     doneHeading: 'Portfolio de rénovations',
@@ -1184,6 +1187,29 @@ function openLightbox(src, alt) {
 }
 function closeLightbox() { document.getElementById('lightbox').hidden = true; }
 
+
+// Locations map: neighbourhood-level markers only, never street addresses.
+const LOC_POINTS = [
+  ['Koukaki', 37.9635, 23.7213, 'bottom'], ['Thiseio', 37.9750, 23.7171, 'top'], ['Filopappou', 37.9648, 23.7192, 'right'],
+  ['Petralona', 37.9672, 23.7092, 'left'], ['Ano Petralona', 37.9683, 23.7115, 'top'], ['Kolonos', 37.9945, 23.7130, 'top'],
+  ['Pagrati', 37.9678, 23.7470, 'top'], ['Kolonaki', 37.9782, 23.7449, 'top'], ['Neos Kosmos', 37.9569, 23.7246, 'bottom'],
+  ['Kallithea', 37.9559, 23.7021, 'bottom'], ['Psyri', 37.9784, 23.7248, 'top'],
+];
+let locMap = null;
+function initLocMap() {
+  const el = document.getElementById('locmap');
+  if (!el || typeof L === 'undefined') return;
+  locMap = L.map(el, { scrollWheelZoom: false, attributionControl: true });
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '&copy; OpenStreetMap contributors' }).addTo(locMap);
+  LOC_POINTS.forEach(p => {
+    const off = p[3] === 'top' ? [0, -8] : p[3] === 'bottom' ? [0, 8] : p[3] === 'left' ? [-8, 0] : [8, 0];
+    L.circleMarker([p[1], p[2]], { radius: 8, color: '#CDE4F8', weight: 2, fillColor: '#3858AA', fillOpacity: 0.95 })
+      .addTo(locMap).bindTooltip(p[0], { permanent: true, direction: p[3], offset: off, className: 'loclabel' });
+  });
+  locMap.fitBounds(LOC_POINTS.map(p => [p[1], p[2]]), { padding: [40, 40], maxZoom: 14 });
+}
+initLocMap();
+
 function setView(v) {
   document.querySelectorAll('[data-view-section]').forEach(m => { m.hidden = m.dataset.viewSection !== v; });
   const dev = document.getElementById('devarticle');
@@ -1194,6 +1220,7 @@ function setView(v) {
   document.getElementById('menubtn').setAttribute('aria-expanded', 'false');
   window.scrollTo({ top: 0 });
   updateAllCarButtons();
+  if (locMap) setTimeout(() => locMap.invalidateSize(), 0);
 }
 document.getElementById('menubtn').addEventListener('click', () => {
   const pnl = document.getElementById('menupanel');

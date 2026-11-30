@@ -6,7 +6,8 @@
 <title>Raphael Real Estate | Homes and investments in central Athens</title>
 <meta name="description" content="Raphael Real Estate is a real estate development company in Greece, focusing on Athens and the surrounding area.">
 <link rel="icon" type="image/png" href="photos/logo.png">
-<link rel="stylesheet" href="style.css?v=20261130-63">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css?v=20261130-64">
 </head>
 <body>
 <div class="page">
@@ -47,7 +48,7 @@
 
   <main id="view-home" data-view-section="home">
   <section class="intro">
-    <img class="atmos" src="photos/design5/p1.jpg" alt="" data-i18n-alt="atmosAlt" width="1600" height="1200">
+    <img class="atmos" src="photos/dev1/p1.jpg" alt="" data-i18n-alt="atmosAlt" width="1254" height="1254">
     <h1 data-i18n="headerTitle"></h1>
     <p class="fact" data-i18n="headerFact"></p>
     <p data-i18n="headerIntro"></p>
@@ -66,31 +67,15 @@
     </div>
   </section>
 
+  <section id="locations">
+    <h2 data-i18n="locHeading"></h2>
+    <div id="locmap" role="img" aria-label="Map of Athens"></div>
+  </section>
+
   <section>
     <h2 data-i18n="servicesHeading"></h2>
     <div id="services"></div>
     <div id="services5"></div>
-  </section>
-
-  <section>
-    <h2 data-i18n="devHeading"></h2>
-    <div id="devslot-home">
-    <article class="card" id="devarticle">
-      <div class="cardhead"><span class="cardnum">1</span><span class="eyebrow" data-i18n="devEyebrow"></span></div>
-      <h3 class="cardtitle">Petralona</h3>
-      <div class="devgallery">
-        <figure><img src="photos/dev1/p1.jpg" alt="" data-i18n-alt="devAltRender" loading="lazy"><figcaption data-i18n="devCapViz"></figcaption></figure>
-        <figure><img src="photos/dev1/p2.jpg" alt="" data-i18n-alt="devAltToday" loading="lazy"><figcaption data-i18n="devCapToday"></figcaption></figure>
-        <figure><img src="photos/dev1/p3.jpg" alt="" data-i18n-alt="devAltComposite" loading="lazy"><figcaption data-i18n="devCapViz"></figcaption></figure>
-      </div>
-      <dl class="facts">
-        <div class="frow"><dt data-i18n="fNeigh"></dt><dd>Petralona</dd></div>
-        <div class="frow"><dt data-i18n="fBuilding"></dt><dd>350 m²</dd></div>
-        <div class="frow"><dt data-i18n="fApartments"></dt><dd>8</dd></div>
-      </dl>
-      <p data-i18n="devBody"></p>
-    </article>
-    </div>
   </section>
 
   <section>
@@ -126,7 +111,23 @@
   <main id="view-dev" data-view-section="dev" hidden>
   <section>
     <h2 data-i18n="devHeading"></h2>
-    <div id="devslot-view"></div>
+    <div id="devslot-view">
+    <article class="card" id="devarticle">
+      <div class="cardhead"><span class="cardnum">1</span><span class="eyebrow" data-i18n="devEyebrow"></span></div>
+      <h3 class="cardtitle">Petralona</h3>
+      <div class="devgallery">
+        <figure><img src="photos/dev1/p1.jpg" alt="" data-i18n-alt="devAltRender" loading="lazy"><figcaption data-i18n="devCapViz"></figcaption></figure>
+        <figure><img src="photos/dev1/p2.jpg" alt="" data-i18n-alt="devAltToday" loading="lazy"><figcaption data-i18n="devCapToday"></figcaption></figure>
+        <figure><img src="photos/dev1/p3.jpg" alt="" data-i18n-alt="devAltComposite" loading="lazy"><figcaption data-i18n="devCapViz"></figcaption></figure>
+      </div>
+      <dl class="facts">
+        <div class="frow"><dt data-i18n="fNeigh"></dt><dd>Petralona</dd></div>
+        <div class="frow"><dt data-i18n="fBuilding"></dt><dd>350 m²</dd></div>
+        <div class="frow"><dt data-i18n="fApartments"></dt><dd>8</dd></div>
+      </dl>
+      <p data-i18n="devBody"></p>
+    </article>
+    </div>
   </section>
   </main>
 
@@ -168,6 +169,7 @@
   <img id="lbimg" src="" alt="">
 </div>
 
-<script src="app.js?v=20261130-63"></script>
+<script src="vendor/leaflet.js"></script>
+<script src="app.js?v=20261130-64"></script>
 </body>
 </html>

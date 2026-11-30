@@ -391,7 +391,7 @@ const DESIGN6 = {
 const DESIGN7 = {
   title: 'Thiseio 2',
   dir: 'design7',
-  photos: ['p5','p4','p1','p2','p3','p6','p7'],
+  photos: ['p8','p9','p10','p5','p4','p1','p2','p3','p6','p7'],
   altsKey: 'designAlt',
   altsTitle: 'Thiseio 2',
   eyebrowKey: 'designEyebrow',
@@ -492,7 +492,20 @@ const DESIGN14 = {
   ],
 };
 
-const DESIGNS = [DESIGN11, DESIGN9, DESIGN4, DESIGN12, DESIGN3, DESIGN6, DESIGN7, DESIGN10, DESIGN5, DESIGN1, DESIGN13, DESIGN2, DESIGN14, DESIGN8];
+const DESIGN15 = {
+  title: 'Koukaki 3',
+  dir: 'design15',
+  photos: ['p1','p2','p3','p4','p5','p6','p7','p8','p9','p10'],
+  altsKey: 'designAlt',
+  altsTitle: 'Koukaki 3',
+  eyebrowKey: 'designEyebrow',
+  noteKey: null,
+  facts: l => [
+    [l.fNeigh, 'Koukaki'],
+  ],
+};
+
+const DESIGNS = [DESIGN11, DESIGN15, DESIGN9, DESIGN4, DESIGN12, DESIGN3, DESIGN6, DESIGN7, DESIGN10, DESIGN5, DESIGN1, DESIGN13, DESIGN2, DESIGN14, DESIGN8];
 
 const T = {
   en: {

@@ -86,31 +86,26 @@ const BUILD_SHEET = [
 
 const FLOOR_LABELS = {
   en: { G: 'Ground', SB: 'Semi-basement', RG: 'Raised ground floor' },
-  he: { G: 'קרקע', SB: 'חצי מרתף', RG: 'קרקע מורמת' },
   el: { G: 'Ισόγειο', SB: 'Ημιυπόγειο', RG: 'Υπερυψωμένο ισόγειο' },
   fr: { G: 'Rez-de-chaussée', SB: 'Semi-sous-sol', RG: 'Rez-de-chaussée surélevé' },
 };
 const BED_LABELS = {
   en: { studio: 'Studio', '1': '1 bedroom', '2': '2 bedrooms', '3': '3 bedrooms' },
-  he: { studio: 'סטודיו', '1': 'חדר שינה אחד', '2': '2 חדרי שינה', '3': '3 חדרי שינה' },
   el: { studio: 'Γκαρσονιέρα', '1': '1 υπνοδωμάτιο', '2': '2 υπνοδωμάτια', '3': '3 υπνοδωμάτια' },
   fr: { studio: 'Studio', '1': '1 chambre', '2': '2 chambres', '3': '3 chambres' },
 };
 const OUTDOOR_LABELS = {
   en: { balcony: 'Balcony', yard: 'Yard', '2balcony': '2 balconies', roof: 'Roof terrace with balcony' },
-  he: { balcony: 'מרפסת', yard: 'חצר', '2balcony': '2 מרפסות', roof: 'מרפסת גג' },
   el: { balcony: 'Μπαλκόνι', yard: 'Αυλή', '2balcony': '2 μπαλκόνια', roof: 'Βεράντα οροφής' },
   fr: { balcony: 'Balcon', yard: 'Cour', '2balcony': '2 balcons', roof: 'Toit-terrasse avec balcon' },
 };
 const CONDITION_LABELS = {
   en: { 1: 'Renovated', 0: 'Not renovated' },
-  he: { 1: 'משופצת', 0: 'לא משופצת' },
   el: { 1: 'Ανακαινισμένο', 0: 'Μη ανακαινισμένο' },
   fr: { 1: 'Rénové', 0: 'Non rénové' },
 };
 const FURNISHED_LABELS = {
   en: { yes: 'Furnished', half: 'Partly furnished', no: 'Unfurnished' },
-  he: { yes: 'מרוהטת', half: 'מרוהטת חלקית', no: 'לא מרוהטת' },
   el: { yes: 'Επιπλωμένο', half: 'Μερικώς επιπλωμένο', no: 'Μη επιπλωμένο' },
   fr: { yes: 'Meublé', half: 'Partiellement meublé', no: 'Non meublé' },
 };
@@ -121,13 +116,11 @@ function fmtPrice(lg, n) {
   return '€' + n.toLocaleString('en-US');
 }
 function fmtRent(lg, n) {
-  if (lg === 'he') return '€' + n.toLocaleString('en-US') + ' לחודש';
   if (lg === 'el') return n.toLocaleString('de-DE') + ' € / μήνα';
   if (lg === 'fr') return n.toLocaleString('fr-FR').replace(/ /g, ' ') + ' € / mois';
   return '€' + n.toLocaleString('en-US') + ' / month';
 }
 function fmtSize(lg, n) {
-  if (lg === 'he') return n + ' מ״ר';
   if (lg === 'el') return n + ' τ.μ.';
   return n + ' m²';
 }
@@ -137,11 +130,10 @@ function fmtFloor(lg, code, penthouse) {
   else {
     const n = parseInt(code, 10);
     if (lg === 'en') base = n + (['th','st','nd','rd'][n] || 'th');
-    else if (lg === 'he') base = String(n);
     else if (lg === 'el') base = n + 'ος';
     else base = n === 1 ? '1er' : n + 'e';
   }
-  if (penthouse) base += { en: ' (penthouse)', he: ' (פנטהאוס)', el: ' (ρετιρέ)', fr: ' (attique)' }[lg];
+  if (penthouse) base += { en: ' (penthouse)', el: ' (ρετιρέ)', fr: ' (attique)' }[lg];
   return base;
 }
 
@@ -180,20 +172,20 @@ const SHEET_PHOTOS = {
   bldg02: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'],
 };
 const PHOTO_ALTS = {
-  sale02: {"en": ["Living room", "Kitchen", "Bathroom", "Hallway"], "he": ["סלון", "מטבח", "חדר רחצה", "מסדרון"], "el": ["Σαλόνι", "Κουζίνα", "Μπάνιο", "Διάδρομος"], "fr": ["Salon", "Cuisine", "Salle de bain", "Couloir"]},
-  sale03: {"en": ["Living room", "Bedroom", "TV and storage wall", "Kitchen", "View from the balcony", "Balcony at dusk"], "he": ["סלון", "חדר שינה", "קיר טלוויזיה ואחסון", "מטבח", "נוף מהמרפסת", "המרפסת בשקיעה"], "el": ["Σαλόνι", "Υπνοδωμάτιο", "Τοίχος τηλεόρασης και αποθήκευσης", "Κουζίνα", "Θέα από το μπαλκόνι", "Το μπαλκόνι το σούρουπο"], "fr": ["Salon", "Chambre", "Meuble TV et rangements", "Cuisine", "Vue depuis le balcon", "Le balcon au crépuscule"]},
-  sale04: {"en": ["Living room with the balcony", "Entrance hall", "Room with balcony", "Bathroom"], "he": ["סלון עם המרפסת", "מסדרון כניסה", "חדר עם מרפסת", "חדר רחצה"], "el": ["Σαλόνι με το μπαλκόνι", "Χολ εισόδου", "Δωμάτιο με μπαλκόνι", "Μπάνιο"], "fr": ["Salon avec le balcon", "Hall d’entrée", "Chambre avec balcon", "Salle de bain"]},
-  sale01: {"en": ["Living room with open kitchen", "Living room", "Kitchen", "Room", "Bathroom", "Balcony", "Building entrance lobby"], "he": ["סלון עם מטבח פתוח", "סלון", "מטבח", "חדר", "חדר רחצה", "מרפסת", "לובי כניסה לבניין"], "el": ["Σαλόνι με ανοιχτή κουζίνα", "Σαλόνι", "Κουζίνα", "Δωμάτιο", "Μπάνιο", "Μπαλκόνι", "Είσοδος πολυκατοικίας"], "fr": ["Séjour avec cuisine ouverte", "Séjour", "Cuisine", "Pièce", "Salle de bain", "Balcon", "Hall d’entrée de l’immeuble"]},
-  sale05: {"en": ["Kitchen", "Bathroom", "Residents gym"], "he": ["מטבח", "חדר רחצה", "חדר כושר לדיירים"], "el": ["Κουζίνα", "Μπάνιο", "Γυμναστήριο κατοίκων"], "fr": ["Cuisine", "Salle de bain", "Salle de sport des résidents"]},
-  sale06: {"en": ["Kitchen", "Bathroom with washing machine", "Balcony", "Entrance hall"], "he": ["מטבח", "חדר רחצה עם מכונת כביסה", "מרפסת", "מסדרון כניסה"], "el": ["Κουζίνα", "Μπάνιο με πλυντήριο", "Μπαλκόνι", "Χολ εισόδου"], "fr": ["Cuisine", "Salle de bain avec lave-linge", "Balcon", "Hall d’entrée"]},
-  sale07: {"en": ["Kitchen close-up with hob, microwave and sink", "Bed with built-in wardrobes and mirror", "Kitchen with green and wood cabinets and fridge", "Dining table and entrance door", "Living area with sofa, dining table and kitchen", "Building entrance area", "Balcony with table and two chairs", "Bathroom with shower", "Building facade seen from below"], "he": ["מטבח מקרוב עם כיריים, מיקרוגל וכיור", "מיטה עם ארונות מובנים ומראה", "מטבח עם ארונות ירוקים ועץ ומקרר", "שולחן אוכל ודלת כניסה", "אזור מגורים עם ספה, שולחן אוכל ומטבח", "אזור הכניסה לבניין", "מרפסת עם שולחן ושני כיסאות", "חדר רחצה עם מקלחון", "חזית הבניין במבט מלמטה"], "el": ["Κουζίνα από κοντά με εστίες, φούρνο μικροκυμάτων και νεροχύτη", "Κρεβάτι με εντοιχισμένες ντουλάπες και καθρέφτη", "Κουζίνα με πράσινα και ξύλινα ντουλάπια και ψυγείο", "Τραπεζαρία και πόρτα εισόδου", "Χώρος καθιστικού με καναπέ, τραπεζαρία και κουζίνα", "Χώρος εισόδου του κτιρίου", "Μπαλκόνι με τραπέζι και δύο καρέκλες", "Μπάνιο με ντουζιέρα", "Πρόσοψη κτιρίου από κάτω"], "fr": ["Gros plan de la cuisine avec plaques, micro-ondes et évier", "Lit avec placards intégrés et miroir", "Cuisine avec placards verts et bois et réfrigérateur", "Table à manger et porte d’entrée", "Séjour avec canapé, table à manger et cuisine", "Entrée de l’immeuble", "Balcon avec table et deux chaises", "Salle de bain avec douche", "Façade de l’immeuble vue d’en bas"]},
-  sale09: {"en": ["Living room", "Living and dining area", "Kitchen", "Bedroom", "Bathroom", "Living room with sofa"], "he": ["סלון", "אזור ישיבה ואוכל", "מטבח", "חדר שינה", "חדר רחצה", "סלון עם ספה"], "el": ["Σαλόνι", "Σαλόνι και τραπεζαρία", "Κουζίνα", "Υπνοδωμάτιο", "Μπάνιο", "Σαλόνι με καναπέ"], "fr": ["Salon", "Salon et salle à manger", "Cuisine", "Chambre", "Salle de bain", "Salon avec canapé"]},
-  rent02: {"en": ["Living room with fireplace", "Kitchen", "Bedroom", "Shower", "Fireplace lounge", "Dining area"], "he": ["סלון עם אח", "מטבח", "חדר שינה", "מקלחת", "פינת ישיבה עם אח", "אזור אוכל"], "el": ["Σαλόνι με τζάκι", "Κουζίνα", "Υπνοδωμάτιο", "Ντους", "Γωνιά με τζάκι", "Τραπεζαρία"], "fr": ["Salon avec cheminée", "Cuisine", "Chambre", "Douche", "Coin cheminée", "Salle à manger"]},
-  bldg01: {"en": ["Aerial view of the property today", "Architectural rendering", "Facade rendering", "Floor plan"], "he": ["מבט אווירי על הנכס כיום", "הדמיה אדריכלית", "הדמיית חזית", "תוכנית קומה"], "el": ["Εναέρια άποψη του ακινήτου σήμερα", "Αρχιτεκτονική απεικόνιση", "Απεικόνιση πρόσοψης", "Κατόψη"], "fr": ["Vue aérienne du bien aujourd’hui", "Rendu architectural", "Rendu de la façade", "Plan d’étage"]},
-  bldg02: {"en": ["Studio with sofa and bed", "Studio apartment", "Living area with kitchenette", "Bedroom with mural wall", "Two-bed room", "Bedroom"], "he": ["סטודיו עם ספה ומיטה", "דירת סטודיו", "אזור מגורים עם מטבחון", "חדר שינה עם קיר ציור", "חדר עם שתי מיטות", "חדר שינה"], "el": ["Στούντιο με καναπέ και κρεβάτι", "Διαμέρισμα στούντιο", "Καθιστικό με κουζινάκι", "Υπνοδωμάτιο με τοιχογραφία", "Δωμάτιο με δύο κρεβάτια", "Υπνοδωμάτιο"], "fr": ["Studio avec canapé et lit", "Appartement studio", "Séjour avec kitchenette", "Chambre avec mur peint", "Chambre avec deux lits", "Chambre"]},
+  sale02: {"en": ["Living room", "Kitchen", "Bathroom", "Hallway"], "el": ["Σαλόνι", "Κουζίνα", "Μπάνιο", "Διάδρομος"], "fr": ["Salon", "Cuisine", "Salle de bain", "Couloir"]},
+  sale03: {"en": ["Living room", "Bedroom", "TV and storage wall", "Kitchen", "View from the balcony", "Balcony at dusk"], "el": ["Σαλόνι", "Υπνοδωμάτιο", "Τοίχος τηλεόρασης και αποθήκευσης", "Κουζίνα", "Θέα από το μπαλκόνι", "Το μπαλκόνι το σούρουπο"], "fr": ["Salon", "Chambre", "Meuble TV et rangements", "Cuisine", "Vue depuis le balcon", "Le balcon au crépuscule"]},
+  sale04: {"en": ["Living room with the balcony", "Entrance hall", "Room with balcony", "Bathroom"], "el": ["Σαλόνι με το μπαλκόνι", "Χολ εισόδου", "Δωμάτιο με μπαλκόνι", "Μπάνιο"], "fr": ["Salon avec le balcon", "Hall d’entrée", "Chambre avec balcon", "Salle de bain"]},
+  sale01: {"en": ["Living room with open kitchen", "Living room", "Kitchen", "Room", "Bathroom", "Balcony", "Building entrance lobby"], "el": ["Σαλόνι με ανοιχτή κουζίνα", "Σαλόνι", "Κουζίνα", "Δωμάτιο", "Μπάνιο", "Μπαλκόνι", "Είσοδος πολυκατοικίας"], "fr": ["Séjour avec cuisine ouverte", "Séjour", "Cuisine", "Pièce", "Salle de bain", "Balcon", "Hall d’entrée de l’immeuble"]},
+  sale05: {"en": ["Kitchen", "Bathroom", "Residents gym"], "el": ["Κουζίνα", "Μπάνιο", "Γυμναστήριο κατοίκων"], "fr": ["Cuisine", "Salle de bain", "Salle de sport des résidents"]},
+  sale06: {"en": ["Kitchen", "Bathroom with washing machine", "Balcony", "Entrance hall"], "el": ["Κουζίνα", "Μπάνιο με πλυντήριο", "Μπαλκόνι", "Χολ εισόδου"], "fr": ["Cuisine", "Salle de bain avec lave-linge", "Balcon", "Hall d’entrée"]},
+  sale07: {"en": ["Kitchen close-up with hob, microwave and sink", "Bed with built-in wardrobes and mirror", "Kitchen with green and wood cabinets and fridge", "Dining table and entrance door", "Living area with sofa, dining table and kitchen", "Building entrance area", "Balcony with table and two chairs", "Bathroom with shower", "Building facade seen from below"], "el": ["Κουζίνα από κοντά με εστίες, φούρνο μικροκυμάτων και νεροχύτη", "Κρεβάτι με εντοιχισμένες ντουλάπες και καθρέφτη", "Κουζίνα με πράσινα και ξύλινα ντουλάπια και ψυγείο", "Τραπεζαρία και πόρτα εισόδου", "Χώρος καθιστικού με καναπέ, τραπεζαρία και κουζίνα", "Χώρος εισόδου του κτιρίου", "Μπαλκόνι με τραπέζι και δύο καρέκλες", "Μπάνιο με ντουζιέρα", "Πρόσοψη κτιρίου από κάτω"], "fr": ["Gros plan de la cuisine avec plaques, micro-ondes et évier", "Lit avec placards intégrés et miroir", "Cuisine avec placards verts et bois et réfrigérateur", "Table à manger et porte d’entrée", "Séjour avec canapé, table à manger et cuisine", "Entrée de l’immeuble", "Balcon avec table et deux chaises", "Salle de bain avec douche", "Façade de l’immeuble vue d’en bas"]},
+  sale09: {"en": ["Living room", "Living and dining area", "Kitchen", "Bedroom", "Bathroom", "Living room with sofa"], "el": ["Σαλόνι", "Σαλόνι και τραπεζαρία", "Κουζίνα", "Υπνοδωμάτιο", "Μπάνιο", "Σαλόνι με καναπέ"], "fr": ["Salon", "Salon et salle à manger", "Cuisine", "Chambre", "Salle de bain", "Salon avec canapé"]},
+  rent02: {"en": ["Living room with fireplace", "Kitchen", "Bedroom", "Shower", "Fireplace lounge", "Dining area"], "el": ["Σαλόνι με τζάκι", "Κουζίνα", "Υπνοδωμάτιο", "Ντους", "Γωνιά με τζάκι", "Τραπεζαρία"], "fr": ["Salon avec cheminée", "Cuisine", "Chambre", "Douche", "Coin cheminée", "Salle à manger"]},
+  bldg01: {"en": ["Aerial view of the property today", "Architectural rendering", "Facade rendering", "Floor plan"], "el": ["Εναέρια άποψη του ακινήτου σήμερα", "Αρχιτεκτονική απεικόνιση", "Απεικόνιση πρόσοψης", "Κατόψη"], "fr": ["Vue aérienne du bien aujourd’hui", "Rendu architectural", "Rendu de la façade", "Plan d’étage"]},
+  bldg02: {"en": ["Studio with sofa and bed", "Studio apartment", "Living area with kitchenette", "Bedroom with mural wall", "Two-bed room", "Bedroom"], "el": ["Στούντιο με καναπέ και κρεβάτι", "Διαμέρισμα στούντιο", "Καθιστικό με κουζινάκι", "Υπνοδωμάτιο με τοιχογραφία", "Δωμάτιο με δύο κρεβάτια", "Υπνοδωμάτιο"], "fr": ["Studio avec canapé et lit", "Appartement studio", "Séjour avec kitchenette", "Chambre avec mur peint", "Chambre avec deux lits", "Chambre"]},
 };
 
-const GENERIC_ALT = { en: 'Apartment photo', he: 'תמונת דירה', el: 'Φωτογραφία διαμερίσματος', fr: 'Photo de l’appartement' };
+const GENERIC_ALT = { en: 'Apartment photo', el: 'Φωτογραφία διαμερίσματος', fr: 'Photo de l’appartement' };
 ['sale10', 'sale11', 'sale12', 'sale13'].forEach(k => {
   PHOTO_ALTS[k] = {};
   Object.keys(GENERIC_ALT).forEach(lg => { PHOTO_ALTS[k][lg] = SHEET_PHOTOS[k].map((_, i) => GENERIC_ALT[lg] + ' ' + (i + 1)); });
@@ -587,129 +579,6 @@ const T = {
     closing: 'Listed 29 Nov 2026. More properties are being added.',
     instagram: 'Instagram',
   },
-  he: {
-    brandTag: 'נדל״ן באתונה',
-    langLabel: 'שפה',
-    navMenu: 'תפריט',
-    navAbout: 'מי אנחנו',
-    navSale: 'דירות למכירה',
-    navRent: 'דירות להשכרה',
-    navDone: 'שיפוצים שביצענו',
-    navDesigns: 'עיצובים שעשינו',
-    navDev: 'פרויקטים בפיתוח',
-    headerTitle: 'דירות והשקעות במרכז אתונה',
-    headerFact: 'אתונה, יוון',
-    headerIntro: 'רפאל נדל״ן היא חברת תיווך באתונה. אנחנו מלווים קונים מיוון ומהעולם בחיפוש, בהערכה ובקנייה של דירות בשכונות המרכז.',
-    heroAlt: 'האקרופוליס של אתונה מגבעת פילופאפוס',
-    credit: 'האקרופוליס מגבעת פילופאפוס. צילום: A.Savin, רישיון CC BY-SA 3.0, ויקימדיה קומונס.',
-    listingsHeading: 'למכירה',
-    catA: 'דירות עד €150,000',
-    catB: 'דירות €150,000–€250,000',
-    catC: 'בניינים ודירות פרימיום מעל €250,000',
-    rentHeading: 'דירות להשכרה',
-    buildingsHeading: 'בניינים למכירה',
-    saleEyebrow: 'דירה למכירה',
-    rentEyebrow: 'דירה להשכרה',
-    buildEyebrow: 'בניין למכירה',
-    fBeds: 'חדרי שינה', fOutdoor: 'מרפסת / חצר', fCondition: 'מצב', fEstRent: 'שכירות משוערת', fRent: 'שכירות', fFurnished: 'ריהוט', fFloors: 'קומות',
-    _lang: 'he',
-    l1eyebrow: 'דירה באמבלוקיפי',
-    l1alts: [
-      'סלון עם רצפת פרקט',
-      'אזור המגורים הנפתח למרפסת',
-      'מטבח עם מגירות בהירות ומשטח שחור',
-      'חדר שינה עם דלת למרפסת',
-      'חדר שינה עם ארון קיר',
-      'חדר אמבטיה עם מקלחון',
-      'מרפסת עם מעקה זכוכית מעל החצר',
-      'מסדרון כניסה ומעלית',
-    ],
-    fNeigh: 'שכונה', fFloor: 'קומה', fSize: 'שטח', fLayout: 'חלוקה', fAspect: 'כיוון', fPrice: 'מחיר',
-    layoutShared: 'חדר שינה וסלון',
-    l1floor: '1', l1size: '60 מ״ר', l1aspect: 'צד אחורי', l1price: '€220,000',
-    l1note: 'הבניין כולו שופץ מבית ומחוץ, כל התשתיות חדשות',
-    l2eyebrow: 'דירה בפטרלונה',
-    l2alts: [
-      'סלון עם ספת קרם ושולחן זכוכית',
-      'פינת ישיבה ליד החלון עם כורסה',
-      'מטבח עם ארונות לבנים ומשטח עץ',
-      'חדר שינה עם מיטת עץ וקיר כחול',
-      'חצר אחורית פרטית עם ספסל קש',
-      'פינת ישיבה בחצר עם שתי כורסאות קש',
-    ],
-    l2floor: 'קרקע', l2size: '55 מ״ר', l2price: '€150,000',
-    l2note: 'קרוב מאוד לתחנת המטרו. הבניין כולו שופץ, מבית ומחוץ. מרוהטת לחלוטין, עם חצר אחורית פרטית לחלוטין, מחסן בתוך הדירה ו-2 מזגנים. מושכרת כרגע ב-€600 לחודש.',
-    l3eyebrow: 'דירה בקליטאה',
-    l3alts: [
-      'סלון עם ספה ודלת מרפסת',
-      'אזור מגורים ופינת אוכל מהכניסה',
-      'אזור מגורים ואוכל עם תאורת תקרה',
-      'פינת אוכל עם מנורת תלייה',
-      'מטבח עם ארונות לבנים ומשטח שחור',
-      'חדר אמבטיה עם מראה עגולה וכיור מונח',
-      'מסדרון עם הצצה לחדר השינה',
-    ],
-    l3size: '54 מ״ר', l3price: '€190,000',
-    l3note: 'סלון פונה לקדמה וחדר שינה פונה לחלק האחורי. 2 מרפסות.',
-    aboutHeading: 'עלינו',
-    aboutBody: 'לצוות שלנו ניסיון של 5 שנים בשוק הנדל״ן ביוון. אנו מאתרים עסקאות עבור משקיעים, ויש לנו צוות שיפוצים משלנו. הצוות שלנו כולל עורך דין, נוטריון, מהנדס, אדריכל ומעצב, כך שכל שלב בתהליך הרכישה מטופל על ידי איש מקצוע.',
-    teamAlt: 'צוות השיפוצים שלנו בשטח',
-    doneHeading: 'שיפוצים שביצענו',
-    designsHeading: 'עיצובים שעשינו',
-    designsSoon: 'פרויקטי עיצוב יתווספו כאן בקרוב.',
-    designEyebrow: 'פרויקט עיצוב',
-    designAlt: (n, i) => `${n}, תמונה ${i}`,
-    devHeading: 'פרויקטים בפיתוח',
-    devEyebrow: 'פרויקט בפיתוח',
-    fBuilding: 'בניין',
-    fType: 'סוג',
-    done1eyebrow: 'פרויקט שהושלם',
-    done1type: 'פנטהאוז',
-    done2type: 'מיני פנטהאוז',
-    done2layout: 'סטודיו',
-    done3type: 'דירה',
-    done3layout: '2 חדרי שינה',
-    done3alts: ['מטבח מודרני עם תנור אינטגרלי וכירי זכוכית', 'אי מטבח עם תאורת תלייה', 'חדר שינה עם מאוורר תקרה ודלת מרפסת', 'חדר שינה שני עם מאוורר תקרה', 'כיור מונח עם ברז פליז', 'סלון עם דלתות מרפסת'],
-    done3body: 'דירה בשטח 70 מ״ר בפסירי, עם שני חדרי שינה ומטבח וחדר רחצה מודרניים.',
-    done4body: 'שיפוץ דירה בשטח 55 מ״ר.',
-    done4alts: ['מטבח משופץ עם ארונות בגוון ירוק מרווה', 'ארונות מטבח וכיריים אינדוקציה', 'חדר עם רצפת פרקט חדשה בדוגמת הירינגבון', 'חדר רחצה משופץ עם מראה עם תאורה אחורית ומקלחון', 'מקלחון עם אריחים ירוקים כהים'],
-    done5type: 'דירת אירוח (Airbnb)',
-    done5body: 'ליד האקרופוליס.',
-    done5alts: ['חדר שינה עם משענת ראש מקש וגופי תאורה תלויים', 'חדר רחצה עם מראה עגולה עם תאורה אחורית ומקלחון', 'מטבח עם קיר אריחים כחולים ופינת קפה', 'סלון עם סלי קיר דקורטיביים ומאוורר תקרה', 'סלון עם ספה פינתית ומטבח פתוח'],
-    done6body: 'שיפוץ דירה בשטח 50 מ״ר. הפכנו את המטבח לחדר שינה ויצרנו שני חדרי שינה במקום אחד.',
-    done6alts: ['מטבח עם ארונות לבנים ומבט אל אזור המגורים', 'מטבח ופרוזדור כניסה', 'חדר רחצה עם מראה עם תאורה אחורית ואסלה תלויה', 'מקלחון עם מחיצת זכוכית', 'חדר שינה עם דלת מרפסת ורצפת פרקט', 'חדר שינה עם ארון קיר ורצפת פרקט'],
-    done2alts: ['אזור מגורים בסטודיו', 'חדר שינה עם מיטה זוגית', 'מרפסת פרטית עם כורסאות ושמשייה', 'דלפק מטבח ותנור', 'מקלחת גשם בחדר הרחצה'],
-    done1body: 'פנטהאוז בשטח 60 מ״ר בקליתאה. הדירה הייתה דירת חדר שינה אחד, ויצרנו בה שני חדרי שינה.',
-    done1alts: ['ארונות מובנים בחדר השינה', 'מטבח מקביל עם ארונות לבנים', 'מראה עגולה עם תאורה אחורית מעל כיור האמבטיה', 'חדר רחצה עם מקלחון', 'חדר שינה עם מסגרת מיטה חדשה', 'חדר שינה עם מזגן', 'מסדרון לכיוון אזור המגורים', 'מקרר משולב בארון'],
-    fApartments: 'דירות',
-    devBody: 'בניין בשטח 350 מ״ר בפטראלונה, שיחולק ל-8 דירות בביצוע באיכות גבוהה. בגג יהיו פינות ישיבה משותפות, ציוד כושר וג׳קוזי. בבניין תימכר גם דירת גולדן ויזה אחת.',
-    devAlt: 'פרויקט הפיתוח בפטראלונה',
-    devAltRender: 'הדמיית עיצוב של הבניין המוכן',
-    devAltToday: 'הבניין בפטראלונה כפי שהוא כיום',
-    devAltComposite: 'הדמיית עיצוב לפני ואחרי',
-    devCapViz: 'הדמיית עיצוב',
-    devCapToday: 'הבניין כיום',
-    comingSoon: 'פרטים בקרוב.',
-    servicesHeading: 'מה אנחנו עושים',
-    introPhone: 'רפאל נדל״ן היא חברת יזמות בתחום הנדל״ן ביוון, עם התמקדות באתונה והסביבה. כבר חמש שנים שאנחנו מאתרים עסקאות למשקיעים, ומשפצים ומעצבים דירות עם צוות משלנו. לצידנו עורך דין, נוטריון, מהנדס, אדריכל ומעצב, כך שכל שלב מטופל על ידי איש מקצוע. אצלנו הכול פשוט ואישי: ספרו לנו מה אתם מחפשים ונלווה אתכם בדרך.',
-    services5: [
-      { name: 'יזמות בתחום המלונאות והדיור' },
-      { name: 'איתור עסקאות למשקיעים' },
-      { name: 'שיפוצים' },
-      { name: 'עיצוב פנים וסטיילינג' },
-      { name: 'ניהול נכסים לטווח ארוך' },
-    ],
-    services: [
-      { name: 'לווי משקיעים' },
-      { name: 'איתור עסקאות ומכירת נכסים' },
-      { name: 'שיפוצים ועיצוב פנים' },
-    ],
-    contactHeading: 'דברו איתנו',
-    contactBody: 'ספרו לנו מה אתם מחפשים או שאלו על נכס, ונענה בוואטסאפ.',
-    contactButton: 'שליחת וואטסאפ',
-    closing: 'פורסם ב-29 בנובמבר 2026. נכסים נוספים בדרך.',
-    instagram: 'אינסטגרם',
-  },
   el: {
     brandTag: 'Ακίνητα στην Αθήνα',
     langLabel: 'Γλώσσα',
@@ -959,12 +828,12 @@ const T = {
 };
 
 let lang = (new URLSearchParams(location.search).get('lang') || 'en');
-if (!T[lang]) lang = 'en';
+if (!T[lang]) lang = 'en';  // unknown or removed languages (e.g. he) fall back to English
 
 function t(key) { return T[lang][key]; }
 
 function render() {
-  const dir = lang === 'he' ? 'rtl' : 'ltr';
+  const dir = 'ltr';
   document.documentElement.lang = lang;
   document.documentElement.dir = dir;
 

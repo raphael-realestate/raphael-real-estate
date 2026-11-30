@@ -930,14 +930,13 @@ let lang = (new URLSearchParams(location.search).get('lang') || 'en');
 if (!T[lang]) lang = 'en';
 
 function t(key) { return T[lang][key]; }
-function tEn(key) { return T.en[key]; } // headings are always English
 
 function render() {
   const dir = lang === 'he' ? 'rtl' : 'ltr';
   document.documentElement.lang = lang;
   document.documentElement.dir = dir;
 
-  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = /^H[1-6]$/.test(el.tagName) ? tEn(el.dataset.i18n) : t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.alt = t(el.dataset.i18nAlt); });
   document.querySelectorAll('#team-collage img').forEach(img => {
     if (!img.dataset.lb) { img.dataset.lb = '1'; img.addEventListener('click', () => openLightbox(img.src, img.alt)); }
@@ -1019,13 +1018,13 @@ function render() {
     const groups = sec.groups.filter(g => g.items.length);
     if (!groups.length) return;
     const h = document.createElement('h2');
-    h.textContent = tEn(sec.headingKey);
+    h.textContent = t(sec.headingKey);
     wrap.appendChild(h);
     groups.forEach(grp => {
       if (grp.titleKey) {
         const h3 = document.createElement('h3');
         h3.className = 'cat';
-        h3.textContent = tEn(grp.titleKey);
+        h3.textContent = t(grp.titleKey);
         wrap.appendChild(h3);
       }
       const scroller = document.createElement('div');
@@ -1061,7 +1060,7 @@ function render() {
 
   const svc = document.getElementById('services');
   svc.innerHTML = '';
-  T.en.services.forEach(s => {
+  t('services').forEach(s => {
     const div = document.createElement('div');
     div.className = 'svc';
     const n = document.createElement('div'); n.className = 'svcname'; n.textContent = s.name;

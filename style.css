@@ -218,6 +218,6 @@ main > section.intro {
   padding: 8px 4px 12px;
 }
 
-/* All headings: English, capital letters */
-h1, h2, h3, .cardtitle, h3.cat, #services .svcname { text-transform: uppercase; letter-spacing: 0.04em; }
-h1 { letter-spacing: 0.01em; }
+/* Headings in capital letters (English mode only) */
+html[lang="en"] h1, html[lang="en"] h2, html[lang="en"] h3, html[lang="en"] .cardtitle, html[lang="en"] #services .svcname { text-transform: uppercase; letter-spacing: 0.04em; }
+html[lang="en"] h1 { letter-spacing: 0.01em; }

@@ -1267,3 +1267,23 @@ if (location.hash === '#privacy') openPrivacy();
   document.getElementById('langbtns').addEventListener('click', () => l.setAttribute('aria-label', lbl[lang] || lbl.en));
   document.getElementById('menupanel').addEventListener('click', () => l.setAttribute('aria-label', lbl[lang] || lbl.en));
 })();
+
+// Desktop listing-row arrows: keep them vertically centred in the visible part of each row.
+(function () {
+  function place() {
+    const wide = window.innerWidth >= 1100;
+    document.querySelectorAll('.lscroll').forEach(s => {
+      const r = s.getBoundingClientRect();
+      const btns = s.querySelectorAll(':scope > .carbtn');
+      if (!wide || r.height === 0) { btns.forEach(b => { b.style.top = ''; }); return; }
+      const mid = window.innerHeight / 2;
+      const y = Math.min(Math.max(mid, r.top + 40), r.bottom - 40) - r.top;
+      btns.forEach(b => { b.style.top = y + 'px'; });
+    });
+  }
+  window.addEventListener('scroll', place, { passive: true });
+  window.addEventListener('resize', place);
+  window.addEventListener('load', place);
+  document.getElementById('menupanel').addEventListener('click', () => setTimeout(place, 50));
+  setTimeout(place, 300);
+})();

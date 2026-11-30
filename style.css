@@ -270,7 +270,14 @@ html[lang="en"] #services5 .svcname { text-transform: uppercase; letter-spacing:
 }
 
 /* Apartments for sale and rent page */
-.lscroll > .carbtn { display: none !important; }
+/* Listing-row arrows: wide desktop only, in the dark margins left and right of the panel (outside the cards). */
+.lscroll > .carbtn { display: none; }
+@media (min-width: 1100px) {
+  .lscroll > .carbtn { display: block; z-index: 2; }
+  .lscroll > .carbtn[disabled] { display: none; }
+  .lscroll > .carbtn.prev { inset-inline-start: -68px; }
+  .lscroll > .carbtn.next { inset-inline-end: -68px; }
+}
 .track, .ltrack { cursor: grab; }
 #view-sale > section { background: rgba(56, 88, 170, 0.13); border: none; box-shadow: none; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
 h3.cat { white-space: pre-line; font-size: 26px; line-height: 1.25; margin: 36px 0 16px; color: var(--ink); }

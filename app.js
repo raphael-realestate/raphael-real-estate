@@ -506,15 +506,15 @@ const DESIGN15 = {
 };
 
 const DESIGN16 = {
-  title: 'Studio with terrace',
+  title: 'Neos Kosmos',
   dir: 'design16',
   photos: ['p1','p2','p3','p4','p5','p6'],
   altsKey: 'designAlt',
-  altsTitle: 'Studio with terrace',
+  altsTitle: 'Neos Kosmos',
   eyebrowKey: 'designEyebrow',
   noteKey: null,
   facts: l => [
-    [l.fNeigh, 'Athens'],
+    [l.fNeigh, 'Neos Kosmos'],
   ],
 };
 

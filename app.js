@@ -589,6 +589,7 @@ const T = {
     l3note: 'Front-facing living room and rear-facing bedroom. 2 balconies.',
     aboutHeading: 'About us',
     locHeading: 'Our locations',
+    locGo: 'Go to project',
     aboutBody: 'Our team has 5 years of experience in the Greek real estate market. We source deals for investors and have our own renovation team. Our team includes a lawyer, a notary, an engineer, an architect and a designer, so every stage of the purchase is handled by a professional.',
     teamAlt: 'Our renovation team on site',
     doneHeading: 'Renovation portfolio',
@@ -742,6 +743,7 @@ const T = {
     l3note: 'Μπροστινό σαλόνι και πίσω υπνοδωμάτιο. 2 μπαλκόνια.',
     aboutHeading: 'Σχετικά με εμάς',
     locHeading: 'Οι τοποθεσίες μας',
+    locGo: 'Μετάβαση στο έργο',
     aboutBody: 'Η ομάδα μας έχει 5 χρόνια εμπειρίας στην ελληνική αγορά ακινήτων. Εντοπίζουμε ευκαιρίες για επενδυτές και διαθέτουμε δική μας ομάδα ανακαινίσεων. Η ομάδα μας περιλαμβάνει δικηγόρο, συμβολαιογράφο, μηχανικό, αρχιτέκτονα και διακοσμητή, ώστε κάθε στάδιο της αγοράς να γίνεται από επαγγελματία.',
     teamAlt: 'Η ομάδα ανακαινίσεών μας στο εργοτάξιο',
     doneHeading: 'Χαρτοφυλάκιο ανακαινίσεων',
@@ -895,6 +897,7 @@ const T = {
     l3note: 'Séjour côté rue et chambre côté cour. 2 balcons.',
     aboutHeading: 'À propos de nous',
     locHeading: 'Nos emplacements',
+    locGo: 'Voir le projet',
     aboutBody: 'Notre équipe compte 5 ans d’expérience sur le marché immobilier grec. Nous dénichons des opportunités pour les investisseurs et disposons de notre propre équipe de rénovation. Notre équipe comprend un avocat, un notaire, un ingénieur, un architecte et un décorateur, afin que chaque étape de l’achat soit menée par un professionnel.',
     teamAlt: 'Notre équipe de rénovation sur le chantier',
     doneHeading: 'Portfolio de rénovations',
@@ -1247,8 +1250,16 @@ function initLocMap() {
         anchor = 'p-' + pr.item.dir;
       }
       const m = L.circleMarker([lat, lon], locDot(pr.kind)).addTo(locMap);
-      m.bindTooltip(title, { direction: 'top', offset: [0, -6], className: 'loclabel', sticky: false });
-      m.on('click', () => goToProject(pr.view, anchor));
+      m.bindPopup(() => {
+        const box = document.createElement('div');
+        box.className = 'locpop';
+        const h = document.createElement('div'); h.className = 'locpop-h'; h.textContent = title; box.appendChild(h);
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'locgo'; btn.textContent = t('locGo');
+        btn.addEventListener('click', () => { m.closePopup(); goToProject(pr.view, anchor); });
+        box.appendChild(btn);
+        return box;
+      }, { className: 'locpopup', closeButton: false, offset: [0, -4], autoPanPadding: [30, 30] });
     });
     L.marker([p[1] + (n > 1 ? 0.0026 : 0.0016), p[2]], {
       interactive: false, keyboard: false,

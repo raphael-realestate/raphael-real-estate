@@ -279,10 +279,9 @@ html[lang="en"] #services5 .svcname { text-transform: uppercase; letter-spacing:
   .lscroll > .carbtn.next { inset-inline-end: -68px; }
 }
 .track, .ltrack { cursor: grab; }
-#view-sale > section { background: rgba(56, 88, 170, 0.13); border: none; box-shadow: none; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+#view-sale > section { background: none; border: none; box-shadow: none; border-radius: 0; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 8px 0 20px; }
 h3.cat { white-space: pre-line; font-size: 26px; line-height: 1.25; margin: 36px 0 16px; color: var(--ink); }
 @media (max-width: 600px) {
-  #view-sale > section { padding: 8px 10px 16px; }
   h3.cat { font-size: 22px; }
   .ltrack { gap: 8px; padding: 2px calc((100% - 56vw) / 2); scroll-padding: 0 calc((100% - 56vw) / 2); }
   .ltrack > .card { flex: 0 0 56vw; width: 56vw; scroll-snap-align: center; box-sizing: border-box; padding: 12px; border-radius: 14px; }

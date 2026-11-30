@@ -8,7 +8,7 @@ const LISTINGS = [
     photos: ['living', 'living3', 'kitchen', 'bed1', 'bed2', 'bath2', 'balcony2', 'hall'],
     altsKey: 'l1alts',
     eyebrowKey: 'l1eyebrow',
-    noteKey: 'l1note',
+    noteKey: null,
     facts: l => [
       [l.fNeigh, 'Ambelokipi'],
       [l.fFloor, l.l1floor],
@@ -25,7 +25,7 @@ const LISTINGS = [
     photos: ['living', 'living2', 'kitchen', 'bedroom', 'patio', 'patio2'],
     altsKey: 'l2alts',
     eyebrowKey: 'l2eyebrow',
-    noteKey: 'l2note',
+    noteKey: null,
     facts: l => [
       [l.fNeigh, 'Petralona'],
       [l.fFloor, l.l2floor],
@@ -41,7 +41,7 @@ const LISTINGS = [
     photos: ['living', 'living2', 'living3', 'dining', 'kitchen', 'bathroom', 'hall'],
     altsKey: 'l3alts',
     eyebrowKey: 'l3eyebrow',
-    noteKey: 'l3note',
+    noteKey: null,
     facts: l => [
       [l.fNeigh, 'Kallithea'],
       [l.fFloor, l.l1floor],

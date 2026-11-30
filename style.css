@@ -285,5 +285,5 @@ h3.cat { white-space: pre-line; font-size: 26px; line-height: 1.25; margin: 36px
 .logolink { display:inline-block; line-height:0; cursor:pointer; border-radius:10px; }
 .logolink:focus-visible { outline:2px solid #CDE4F8; outline-offset:3px; }
 
-/* Design portfolio page: no outer frame or background, cards sit on the page */
-#view-designs > section { background: none; border: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; padding: 8px 0 20px; }
+/* Design, Renovation and Development pages: no outer frame or background, cards sit on the page */
+#view-designs > section, #view-done > section, #view-dev > section { background: none; border: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; padding: 8px 0 20px; }

@@ -560,9 +560,9 @@ const T = {
     comingSoon: 'Details coming soon.',
     servicesHeading: 'What we do',
     services: [
-      { name: 'Apartment sales', detail: 'Homes for sale in central Athens, from the first viewing to the notary.' },
-      { name: 'Investor guidance', detail: 'Yield estimates, renovation potential and Golden Visa eligible properties.' },
-      { name: 'Selling your property', detail: 'Pricing, photography and marketing in Greek, English and Hebrew.' },
+      { name: 'Investor guidance' },
+      { name: 'Deal sourcing and property sales' },
+      { name: 'Renovation and interior design' },
     ],
     contactHeading: 'Talk to us',
     contactBody: 'Tell us what you are looking for, or ask about a listing, and we will reply on WhatsApp.',
@@ -675,9 +675,9 @@ const T = {
     comingSoon: 'פרטים בקרוב.',
     servicesHeading: 'מה אנחנו עושים',
     services: [
-      { name: 'מכירת דירות', detail: 'דירות למכירה במרכז אתונה, מהצפייה הראשונה ועד להשלמת העסקה.' },
-      { name: 'ליווי משקיעים', detail: 'הערכות תשואה, פוטנציאל שיפוץ ונכסים שמתאימים לגולדן ויזה.' },
-      { name: 'מכירת הנכס שלכם', detail: 'תמחור, צילום ושיווק ביוונית, באנגלית ובעברית.' },
+      { name: 'לווי משקיעים' },
+      { name: 'איתור עסקאות ומכירת נכסים' },
+      { name: 'שיפוצים ועיצוב פנים' },
     ],
     contactHeading: 'דברו איתנו',
     contactBody: 'ספרו לנו מה אתם מחפשים או שאלו על נכס, ונענה בוואטסאפ.',
@@ -790,9 +790,9 @@ const T = {
     comingSoon: 'Λεπτομέρειες σύντομα.',
     servicesHeading: 'Τι κάνουμε',
     services: [
-      { name: 'Πωλήσεις διαμερισμάτων', detail: 'Διαμερίσματα προς πώληση στο κέντρο της Αθήνας, από την πρώτη επίσκεψη έως το συμβόλαιο.' },
-      { name: 'Καθοδήγηση επενδυτών', detail: 'Εκτιμήσεις απόδοσης, δυνατότητες ανακαίνισης και ακίνητα κατάλληλα για Χρυσή Βίζα.' },
-      { name: 'Πώληση του ακινήτου σας', detail: 'Τιμολόγηση, φωτογράφηση και προβολή στα ελληνικά, αγγλικά και εβραϊκά.' },
+      { name: 'Καθοδήγηση επενδυτών' },
+      { name: 'Εντοπισμός ευκαιριών και πώληση ακινήτων' },
+      { name: 'Ανακαινίσεις και διακόσμηση' },
     ],
     contactHeading: 'Μιλήστε μαζί μας',
     contactBody: 'Πείτε μας τι ψάχνετε ή ρωτήστε για ένα ακίνητο και θα απαντήσουμε στο WhatsApp.',
@@ -905,9 +905,9 @@ const T = {
     comingSoon: 'Détails à venir.',
     servicesHeading: 'Ce que nous faisons',
     services: [
-      { name: 'Vente d’appartements', detail: 'Appartements à vendre au centre d’Athènes, de la première visite au notaire.' },
-      { name: 'Conseil aux investisseurs', detail: 'Estimations de rendement, potentiel de rénovation et biens éligibles au Golden Visa.' },
-      { name: 'Vendre votre bien', detail: 'Prix, photographie et marketing en grec, anglais et hébreu.' },
+      { name: 'Accompagnement des investisseurs' },
+      { name: 'Recherche d’opportunités et vente de biens' },
+      { name: 'Rénovation et décoration d’intérieur' },
     ],
     contactHeading: 'Parlez-nous',
     contactBody: 'Dites-nous ce que vous cherchez ou posez une question sur un bien, nous répondons sur WhatsApp.',
@@ -1055,8 +1055,7 @@ function render() {
     const div = document.createElement('div');
     div.className = 'svc';
     const n = document.createElement('div'); n.className = 'svcname'; n.textContent = s.name;
-    const d = document.createElement('div'); d.className = 'svcdetail'; d.textContent = s.detail;
-    div.appendChild(n); div.appendChild(d);
+    div.appendChild(n);
     svc.appendChild(div);
   });
 }

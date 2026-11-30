@@ -119,10 +119,10 @@ h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size
 .facts dt { color: var(--ink2); font-size: 14px; margin: 0; flex-shrink: 0; }
 .facts dd { margin: 0; font-size: 14px; text-align: end; color: var(--ink); }
 
-#services .svc { padding: 12px 0; border-bottom: 1px solid var(--hairline); }
-#services .svc:last-child { border-bottom: none; }
-#services .svcname { font-weight: 600; font-size: 15px; }
-#services .svcdetail { color: var(--ink2); font-size: 14px; margin-top: 2px; }
+#services { display: flex; justify-content: center; gap: 16px; flex-wrap: nowrap; margin-top: 16px; }
+#services .svc { flex: 1 1 0; max-width: 200px; aspect-ratio: 1 / 1; border-radius: 50%; border: 1px solid var(--hairline); display: flex; align-items: center; justify-content: center; text-align: center; padding: 14px; box-sizing: border-box; }
+#services .svcname { font-weight: 700; font-size: 15px; line-height: 1.3; }
+@media (max-width: 600px) { #services { gap: 8px; } #services .svc { padding: 6px; } #services .svcname { font-size: 11.5px; } }
 
 .wa {
   display: inline-flex; align-items: center; gap: 8px;

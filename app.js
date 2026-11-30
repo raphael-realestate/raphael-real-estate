@@ -55,16 +55,16 @@ const LISTINGS = [
 const SALE_SHEET = [
   { hood: 'Kallithea', price: 75000, slug: 'sale01', size: 28, floor: '2', beds: 'studio', outdoor: 'balcony', renovated: 1, estRent: 400 },
   { hood: 'Gizi', price: 78000, slug: 'sale02', size: 54, floor: 'G', beds: '1', estRent: 450 },
-  { hood: 'Exarchia', price: 105000, size: 40, floor: 'SB', beds: '1', outdoor: 'yard', renovated: 1 },
+  { hood: 'Exarchia', price: 105000, slug: 'sale10', size: 40, floor: 'SB', beds: '1', outdoor: 'yard', renovated: 1 },
   { hood: 'Metaxourgeio', price: 110000, slug: 'sale03', size: 45, floor: '5', outdoor: 'balcony', estRent: 650, renovated: 1 },
   { hood: 'Kypseli', price: 128500, size: 42, floor: '2', beds: '1', renovated: 1 },
   { hood: 'Kypseli', price: 130000, size: 49, floor: 'G', slug: 'sale04', outdoor: 'balcony', renovated: 1 },
-  { hood: 'Kypseli', price: 130000, size: 49, floor: 'RG', beds: '1', outdoor: 'balcony', renovated: 1 },
+  { hood: 'Kypseli', price: 130000, slug: 'sale11', size: 49, floor: 'RG', beds: '1', outdoor: 'balcony', renovated: 1 },
   { hood: 'Egaleo', price: 138000, slug: 'sale05', size: 37, floor: '1', beds: 'studio', outdoor: 'balcony', renovated: 1 },
-  { hood: 'Kypseli', price: 145000, size: 70, floor: '3', beds: '2', outdoor: 'balcony', renovated: 0 },
+  { hood: 'Kypseli', price: 145000, slug: 'sale12', size: 70, floor: '3', beds: '2', outdoor: 'balcony', renovated: 0 },
   { hood: 'Kypseli', price: 149000, slug: 'sale06', size: 66, floor: '3', beds: '1', outdoor: 'balcony', renovated: 0 },
   { hood: 'Pagrati', price: 149000, slug: 'sale07', size: 30, floor: '2', beds: 'studio', outdoor: 'balcony', furnished: 'yes', estRent: 650, renovated: 1 },
-  { hood: 'Zografou', price: 180000, size: 97, floor: '3', beds: '3', outdoor: 'balcony', renovated: 0 },
+  { hood: 'Zografou', price: 180000, slug: 'sale13', size: 97, floor: '3', beds: '3', outdoor: 'balcony', renovated: 0 },
   { hood: 'Exarchia', price: 250000, slug: 'sale09', size: 48, floor: '2', beds: '1', renovated: 1 },
 ];
 
@@ -171,6 +171,10 @@ const SHEET_PHOTOS = {
   sale06: ['p1', 'p2', 'p3', 'p4'],
   sale07: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9'],
   sale09: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'],
+  sale10: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10', 'p11', 'p12'],
+  sale11: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7'],
+  sale12: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10', 'p11', 'p12', 'p13'],
+  sale13: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9'],
   rent02: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'],
   bldg01: ['p1', 'p2', 'p3', 'p4'],
   bldg02: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'],
@@ -189,6 +193,11 @@ const PHOTO_ALTS = {
   bldg02: {"en": ["Studio with sofa and bed", "Studio apartment", "Living area with kitchenette", "Bedroom with mural wall", "Two-bed room", "Bedroom"], "he": ["סטודיו עם ספה ומיטה", "דירת סטודיו", "אזור מגורים עם מטבחון", "חדר שינה עם קיר ציור", "חדר עם שתי מיטות", "חדר שינה"], "el": ["Στούντιο με καναπέ και κρεβάτι", "Διαμέρισμα στούντιο", "Καθιστικό με κουζινάκι", "Υπνοδωμάτιο με τοιχογραφία", "Δωμάτιο με δύο κρεβάτια", "Υπνοδωμάτιο"], "fr": ["Studio avec canapé et lit", "Appartement studio", "Séjour avec kitchenette", "Chambre avec mur peint", "Chambre avec deux lits", "Chambre"]},
 };
 
+const GENERIC_ALT = { en: 'Apartment photo', he: 'תמונת דירה', el: 'Φωτογραφία διαμερίσματος', fr: 'Photo de l’appartement' };
+['sale10', 'sale11', 'sale12', 'sale13'].forEach(k => {
+  PHOTO_ALTS[k] = {};
+  Object.keys(GENERIC_ALT).forEach(lg => { PHOTO_ALTS[k][lg] = SHEET_PHOTOS[k].map((_, i) => GENERIC_ALT[lg] + ' ' + (i + 1)); });
+});
 const SALE_ITEMS = SALE_SHEET.map(e => ({
   price: e.price,
   title: e.hood, dir: e.slug, photos: SHEET_PHOTOS[e.slug] || [], alts: PHOTO_ALTS[e.slug], eyebrowKey: 'saleEyebrow', noteKey: null, facts: sheetFacts(e, 'sale'),
@@ -921,13 +930,14 @@ let lang = (new URLSearchParams(location.search).get('lang') || 'en');
 if (!T[lang]) lang = 'en';
 
 function t(key) { return T[lang][key]; }
+function tEn(key) { return T.en[key]; } // headings are always English
 
 function render() {
   const dir = lang === 'he' ? 'rtl' : 'ltr';
   document.documentElement.lang = lang;
   document.documentElement.dir = dir;
 
-  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = /^H[1-6]$/.test(el.tagName) ? tEn(el.dataset.i18n) : t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.alt = t(el.dataset.i18nAlt); });
   document.querySelectorAll('#team-collage img').forEach(img => {
     if (!img.dataset.lb) { img.dataset.lb = '1'; img.addEventListener('click', () => openLightbox(img.src, img.alt)); }
@@ -1009,13 +1019,13 @@ function render() {
     const groups = sec.groups.filter(g => g.items.length);
     if (!groups.length) return;
     const h = document.createElement('h2');
-    h.textContent = t(sec.headingKey);
+    h.textContent = tEn(sec.headingKey);
     wrap.appendChild(h);
     groups.forEach(grp => {
       if (grp.titleKey) {
         const h3 = document.createElement('h3');
         h3.className = 'cat';
-        h3.textContent = t(grp.titleKey);
+        h3.textContent = tEn(grp.titleKey);
         wrap.appendChild(h3);
       }
       const scroller = document.createElement('div');
@@ -1051,7 +1061,7 @@ function render() {
 
   const svc = document.getElementById('services');
   svc.innerHTML = '';
-  t('services').forEach(s => {
+  T.en.services.forEach(s => {
     const div = document.createElement('div');
     div.className = 'svc';
     const n = document.createElement('div'); n.className = 'svcname'; n.textContent = s.name;

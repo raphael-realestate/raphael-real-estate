@@ -217,3 +217,7 @@ main > section.intro {
   backdrop-filter: none;
   padding: 8px 4px 12px;
 }
+
+/* All headings: English, capital letters */
+h1, h2, h3, .cardtitle, h3.cat, #services .svcname { text-transform: uppercase; letter-spacing: 0.04em; }
+h1 { letter-spacing: 0.01em; }

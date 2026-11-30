@@ -221,3 +221,22 @@ main > section.intro {
 /* Headings in capital letters (English mode only) */
 html[lang="en"] h1, html[lang="en"] h2, html[lang="en"] h3, html[lang="en"] .cardtitle, html[lang="en"] #services .svcname { text-transform: uppercase; letter-spacing: 0.04em; }
 html[lang="en"] h1 { letter-spacing: 0.01em; }
+
+/* Phone-only changes */
+.introphone, #services5, .menulang { display: none; }
+@media (max-width: 600px) {
+  .hero { background: none; border: none; padding: 8px 0 0; margin-bottom: 8px; }
+  .logo { height: 200px; }
+  .langrow { display: none; }
+  .menulang { display: flex; gap: 8px; margin-top: 4px; }
+  .menulang button { flex: 1; }
+  .menulang button.active { border-color: var(--teal); color: var(--teal); }
+  main > section.intro h1, main > section.intro .fact, main > section.intro p:not(.introphone) { display: none; }
+  .introphone { display: block; margin: 0; }
+  #services { display: none; }
+  #services5 { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
+  #services5 .svc { flex: 0 0 calc(50% - 8px); max-width: 150px; aspect-ratio: 1 / 1; border-radius: 50%; border: 1px solid var(--hairline); display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; box-sizing: border-box; }
+  #services5 .svcname { font-weight: 700; font-size: 12px; line-height: 1.25; }
+  .devgallery figure:nth-child(n+2) { display: none; }
+}
+html[lang="en"] #services5 .svcname { text-transform: uppercase; letter-spacing: 0.01em; }

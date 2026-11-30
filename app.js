@@ -568,6 +568,14 @@ const T = {
     devCapToday: 'The building today',
     comingSoon: 'Details coming soon.',
     servicesHeading: 'What we do',
+    introPhone: 'Raphael Real Estate is a development company working in Greek real estate, with a focus on Athens and the surrounding area. For five years we have sourced deals for investors and renovated and designed apartments with our own team. A lawyer, a notary, an engineer, an architect and a designer work alongside us, so every step is handled by a professional. We like to keep it simple and personal: tell us what you are looking for and we will guide you through it.',
+    services5: [
+      { name: 'Hospitality and residential development' },
+      { name: 'Deal sourcing for investors' },
+      { name: 'Renovations' },
+      { name: 'Interior design and styling' },
+      { name: 'Long-term property management' },
+    ],
     services: [
       { name: 'Investor guidance' },
       { name: 'Deal sourcing and property sales' },
@@ -683,6 +691,14 @@ const T = {
     devCapToday: 'הבניין כיום',
     comingSoon: 'פרטים בקרוב.',
     servicesHeading: 'מה אנחנו עושים',
+    introPhone: 'רפאל נדל״ן היא חברת יזמות בתחום הנדל״ן ביוון, עם התמקדות באתונה והסביבה. כבר חמש שנים שאנחנו מאתרים עסקאות למשקיעים, ומשפצים ומעצבים דירות עם צוות משלנו. לצידנו עורך דין, נוטריון, מהנדס, אדריכל ומעצב, כך שכל שלב מטופל על ידי איש מקצוע. אצלנו הכול פשוט ואישי: ספרו לנו מה אתם מחפשים ונלווה אתכם בדרך.',
+    services5: [
+      { name: 'יזמות בתחום המלונאות והדיור' },
+      { name: 'איתור עסקאות למשקיעים' },
+      { name: 'שיפוצים' },
+      { name: 'עיצוב פנים וסטיילינג' },
+      { name: 'ניהול נכסים לטווח ארוך' },
+    ],
     services: [
       { name: 'לווי משקיעים' },
       { name: 'איתור עסקאות ומכירת נכסים' },
@@ -798,6 +814,14 @@ const T = {
     devCapToday: 'Το κτίριο σήμερα',
     comingSoon: 'Λεπτομέρειες σύντομα.',
     servicesHeading: 'Τι κάνουμε',
+    introPhone: 'Η Raphael Real Estate είναι εταιρεία ανάπτυξης ακινήτων στην Ελλάδα, με επίκεντρο την Αθήνα και τα περίχωρα. Εδώ και πέντε χρόνια εντοπίζουμε ευκαιρίες για επενδυτές και ανακαινίζουμε και σχεδιάζουμε διαμερίσματα με τη δική μας ομάδα. Δίπλα μας είναι δικηγόρος, συμβολαιογράφος, μηχανικός, αρχιτέκτονας και διακοσμητής, ώστε κάθε στάδιο να γίνεται από επαγγελματία. Μας αρέσει να τα κρατάμε απλά και προσωπικά: πείτε μας τι ψάχνετε και θα σας καθοδηγήσουμε.',
+    services5: [
+      { name: 'Ανάπτυξη έργων φιλοξενίας και κατοικίας' },
+      { name: 'Εντοπισμός ευκαιριών για επενδυτές' },
+      { name: 'Ανακαινίσεις' },
+      { name: 'Εσωτερική διακόσμηση και styling' },
+      { name: 'Διαχείριση ακινήτων μακράς διάρκειας' },
+    ],
     services: [
       { name: 'Καθοδήγηση επενδυτών' },
       { name: 'Εντοπισμός ευκαιριών και πώληση ακινήτων' },
@@ -913,6 +937,14 @@ const T = {
     devCapToday: 'L’immeuble aujourd’hui',
     comingSoon: 'Détails à venir.',
     servicesHeading: 'Ce que nous faisons',
+    introPhone: 'Raphael Real Estate est une société de développement immobilier en Grèce, centrée sur Athènes et sa région. Depuis cinq ans, nous trouvons des opportunités pour les investisseurs et nous rénovons et aménageons des appartements avec notre propre équipe. Un avocat, un notaire, un ingénieur, un architecte et un décorateur travaillent à nos côtés, pour que chaque étape soit confiée à un professionnel. Chez nous, tout reste simple et personnel : dites-nous ce que vous cherchez et nous vous guidons pas à pas.',
+    services5: [
+      { name: 'Développement hôtelier et résidentiel' },
+      { name: 'Recherche d’opportunités pour investisseurs' },
+      { name: 'Rénovations' },
+      { name: 'Design d’intérieur et stylisme' },
+      { name: 'Gestion locative longue durée' },
+    ],
     services: [
       { name: 'Accompagnement des investisseurs' },
       { name: 'Recherche d’opportunités et vente de biens' },
@@ -942,7 +974,7 @@ function render() {
     if (!img.dataset.lb) { img.dataset.lb = '1'; img.addEventListener('click', () => openLightbox(img.src, img.alt)); }
   });
 
-  document.querySelectorAll('#langbtns button').forEach(b => {
+  document.querySelectorAll('#langbtns button, #menulang button').forEach(b => {
     b.classList.toggle('active', b.dataset.lang === lang);
   });
 
@@ -1067,6 +1099,15 @@ function render() {
     div.appendChild(n);
     svc.appendChild(div);
   });
+  const svc5 = document.getElementById('services5');
+  svc5.innerHTML = '';
+  t('services5').forEach(s => {
+    const div = document.createElement('div');
+    div.className = 'svc';
+    const n = document.createElement('div'); n.className = 'svcname'; n.textContent = s.name;
+    div.appendChild(n);
+    svc5.appendChild(div);
+  });
 }
 
 function scrollTrack(track, dir) {
@@ -1122,7 +1163,9 @@ document.getElementById('menubtn').addEventListener('click', () => {
 });
 document.getElementById('menupanel').addEventListener('click', e => {
   const b = e.target.closest('button');
-  if (b) setView(b.dataset.view);
+  if (!b) return;
+  if (b.dataset.lang) { lang = b.dataset.lang; render(); return; }
+  setView(b.dataset.view);
 });
 document.getElementById('langbtns').addEventListener('click', e => {
   const b = e.target.closest('button');

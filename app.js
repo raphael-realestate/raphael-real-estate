@@ -505,7 +505,20 @@ const DESIGN15 = {
   ],
 };
 
-const DESIGNS = [DESIGN11, DESIGN15, DESIGN9, DESIGN4, DESIGN12, DESIGN3, DESIGN6, DESIGN7, DESIGN10, DESIGN5, DESIGN1, DESIGN13, DESIGN2, DESIGN14, DESIGN8];
+const DESIGN16 = {
+  title: 'Studio with terrace',
+  dir: 'design16',
+  photos: ['p1','p2','p3','p4','p5','p6'],
+  altsKey: 'designAlt',
+  altsTitle: 'Studio with terrace',
+  eyebrowKey: 'designEyebrow',
+  noteKey: null,
+  facts: l => [
+    [l.fNeigh, 'Athens'],
+  ],
+};
+
+const DESIGNS = [DESIGN11, DESIGN15, DESIGN9, DESIGN4, DESIGN12, DESIGN3, DESIGN6, DESIGN7, DESIGN10, DESIGN5, DESIGN16, DESIGN1, DESIGN13, DESIGN2, DESIGN14, DESIGN8];
 
 const T = {
   en: {

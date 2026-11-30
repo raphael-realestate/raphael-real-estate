@@ -326,7 +326,7 @@ const DESIGN1 = {
 const DESIGN2 = {
   title: 'Kolonos 2',
   dir: 'design2',
-  photos: ['p4','p1','p2','p3','p5','p6'],
+  photos: ['p4','p5','p2','p1','p3','p6'],
   altsKey: 'designAlt',
   altsTitle: 'Kolonos 2',
   eyebrowKey: 'designEyebrow',
@@ -339,7 +339,7 @@ const DESIGN2 = {
 const DESIGN3 = {
   title: 'Filopappou, Small Apartment',
   dir: 'design3',
-  photos: ['p1','p2','p3','p4','p5','p6'],
+  photos: ['p7','p2','p5','p1','p3','p4','p6'],
   altsKey: 'designAlt',
   altsTitle: 'Filopappou, Small Apartment',
   eyebrowKey: 'designEyebrow',
@@ -352,7 +352,7 @@ const DESIGN3 = {
 const DESIGN4 = {
   title: 'Filopappou, Large Apartments',
   dir: 'design4',
-  photos: ['p1','p2','p3','p4','p5','p6','p7'],
+  photos: ['p3','p6','p8','p1','p2','p4','p5','p7'],
   altsKey: 'designAlt',
   altsTitle: 'Filopappou, Large Apartments',
   eyebrowKey: 'designEyebrow',
@@ -391,7 +391,7 @@ const DESIGN6 = {
 const DESIGN7 = {
   title: 'Thiseio 2',
   dir: 'design7',
-  photos: ['p1','p2','p3','p4','p5','p6','p7'],
+  photos: ['p5','p4','p1','p2','p3','p6','p7'],
   altsKey: 'designAlt',
   altsTitle: 'Thiseio 2',
   eyebrowKey: 'designEyebrow',
@@ -441,11 +441,11 @@ const DESIGN10 = {
 };
 
 const DESIGN11 = {
-  title: 'Pagrati',
+  title: 'Pagrati 1',
   dir: 'design11',
-  photos: ['p1','p2','p3','p4','p5','p6','p7'],
+  photos: ['p5','p1','p4','p2','p3','p6','p7'],
   altsKey: 'designAlt',
-  altsTitle: 'Pagrati',
+  altsTitle: 'Pagrati 1',
   eyebrowKey: 'designEyebrow',
   noteKey: null,
   facts: l => [
@@ -453,7 +453,46 @@ const DESIGN11 = {
   ],
 };
 
-const DESIGNS = [DESIGN9, DESIGN6, DESIGN10, DESIGN5, DESIGN1, DESIGN2, DESIGN11, DESIGN3, DESIGN4, DESIGN7, DESIGN8];
+const DESIGN12 = {
+  title: 'Kato Petralona',
+  dir: 'design12',
+  photos: ['p1','p2','p3','p4','p5','p6','p7','p8'],
+  altsKey: 'designAlt',
+  altsTitle: 'Kato Petralona',
+  eyebrowKey: 'designEyebrow',
+  noteKey: null,
+  facts: l => [
+    [l.fNeigh, 'Kato Petralona'],
+  ],
+};
+
+const DESIGN13 = {
+  title: 'Kolonos 3',
+  dir: 'design13',
+  photos: ['p1','p2','p3','p4','p5','p6'],
+  altsKey: 'designAlt',
+  altsTitle: 'Kolonos 3',
+  eyebrowKey: 'designEyebrow',
+  noteKey: null,
+  facts: l => [
+    [l.fNeigh, 'Kolonos'],
+  ],
+};
+
+const DESIGN14 = {
+  title: 'Pagrati 2',
+  dir: 'design14',
+  photos: ['p1','p2','p3','p4','p5','p6'],
+  altsKey: 'designAlt',
+  altsTitle: 'Pagrati 2',
+  eyebrowKey: 'designEyebrow',
+  noteKey: null,
+  facts: l => [
+    [l.fNeigh, 'Pagrati'],
+  ],
+};
+
+const DESIGNS = [DESIGN11, DESIGN9, DESIGN4, DESIGN12, DESIGN3, DESIGN6, DESIGN7, DESIGN10, DESIGN5, DESIGN1, DESIGN13, DESIGN2, DESIGN14, DESIGN8];
 
 const T = {
   en: {

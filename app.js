@@ -472,9 +472,9 @@ const T = {
     heroAlt: 'The Acropolis of Athens seen from Philopappos Hill',
     credit: 'Acropolis from Philopappos Hill. Photo: A.Savin, CC BY-SA 3.0, via Wikimedia Commons.',
     listingsHeading: 'For sale',
-    catA: 'Apartments up to €150,000',
-    catB: 'Apartments €150,000–€250,000',
-    catC: 'Buildings and premium apartments over €250,000',
+    catA: 'Apartments\nup to €150,000',
+    catB: 'Apartments\n€150,000–€250,000',
+    catC: 'Buildings and premium apartments\nover €250,000',
     rentHeading: 'Apartments for rent',
     buildingsHeading: 'Buildings for sale',
     saleEyebrow: 'Apartment for sale',
@@ -603,9 +603,9 @@ const T = {
     heroAlt: 'Η Ακρόπολη της Αθήνας από τον λόφο του Φιλοπάππου',
     credit: 'Η Ακρόπολη από τον λόφο του Φιλοπάππου. Φωτογραφία: A.Savin, CC BY-SA 3.0, Wikimedia Commons.',
     listingsHeading: 'Προς πώληση',
-    catA: 'Διαμερίσματα έως €150.000',
-    catB: 'Διαμερίσματα €150.000–€250.000',
-    catC: 'Κτίρια και διαμερίσματα premium άνω των €250.000',
+    catA: 'Διαμερίσματα\nέως €150.000',
+    catB: 'Διαμερίσματα\n€150.000–€250.000',
+    catC: 'Κτίρια και διαμερίσματα premium\nάνω των €250.000',
     rentHeading: 'Διαμερίσματα προς ενοικίαση',
     buildingsHeading: 'Κτίρια προς πώληση',
     saleEyebrow: 'Διαμέρισμα προς πώληση',
@@ -734,9 +734,9 @@ const T = {
     heroAlt: 'L’Acropole d’Athènes vue de la colline de Philopappos',
     credit: 'L’Acropole vue de la colline de Philopappos. Photo : A.Savin, CC BY-SA 3.0, Wikimedia Commons.',
     listingsHeading: 'À vendre',
-    catA: 'Appartements jusqu’à 150 000 €',
-    catB: 'Appartements 150 000 €–250 000 €',
-    catC: 'Immeubles et appartements premium à plus de 250 000 €',
+    catA: 'Appartements\njusqu’à 150 000 €',
+    catB: 'Appartements\n150 000 €–250 000 €',
+    catC: 'Immeubles et appartements premium\nà plus de 250 000 €',
     rentHeading: 'Appartements à louer',
     buildingsHeading: 'Immeubles à vendre',
     saleEyebrow: 'Appartement à vendre',
@@ -1236,3 +1236,23 @@ document.querySelectorAll('.privopen').forEach(b => b.addEventListener('click', 
 document.getElementById('privClose').addEventListener('click', closePrivacy);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.getElementById('privacy').hidden) closePrivacy(); });
 if (location.hash === '#privacy') openPrivacy();
+
+// Mouse drag to scroll photo and listing rows (arrows removed; touch swipe works natively).
+(function () {
+  let el = null, startX = 0, startLeft = 0, moved = false;
+  document.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    el = e.target.closest('.track, .ltrack'); if (!el) return;
+    startX = e.clientX; startLeft = el.scrollLeft; moved = false;
+  });
+  document.addEventListener('pointermove', e => {
+    if (!el) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 4) { moved = true; el.style.scrollSnapType = 'none'; el.style.cursor = 'grabbing'; }
+    if (moved) el.scrollLeft = startLeft - dx;
+  });
+  function end() { if (!el) return; const t = el; el = null; t.style.cursor = ''; setTimeout(() => { t.style.scrollSnapType = ''; }, 50); }
+  document.addEventListener('pointerup', end);
+  document.addEventListener('pointercancel', end);
+  document.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+})();

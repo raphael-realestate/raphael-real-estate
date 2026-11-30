@@ -317,3 +317,12 @@ h3.cat { white-space: pre-line; font-size: 26px; line-height: 1.25; margin: 36px
 .leaflet-tooltip.loclabel { background: rgba(4,6,13,.85); color: #CDE4F8; border: 1px solid rgba(205,228,248,.3); border-radius: 6px; font-size: 12px; padding: 2px 6px; box-shadow: none; }
 .leaflet-tooltip.loclabel:before { display: none; }
 @media (max-width: 640px) { #locmap { height: 420px; } }
+
+.leaflet-popup.locpopup .leaflet-popup-content-wrapper { background: #0A1C5C; color: #fff; border: 1px solid rgba(205,228,248,.35); border-radius: 10px; }
+.leaflet-popup.locpopup .leaflet-popup-tip { background: #0A1C5C; }
+.leaflet-popup.locpopup a.leaflet-popup-close-button { color: #CDE4F8; }
+.locpop { min-width: 150px; font-size: 14px; line-height: 1.5; }
+.locpop-h { font-weight: 700; color: #CDE4F8; margin-bottom: 4px; }
+.locpop-g { margin-top: 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
+.locpop a { display: block; color: #fff; text-decoration: underline; text-underline-offset: 3px; padding: 2px 0; }
+#view-designs .card, #view-done .card { scroll-margin-top: 16px; }

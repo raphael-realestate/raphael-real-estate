@@ -1107,11 +1107,11 @@ function render() {
   });
 
   const dsgn = document.getElementById('designs');
-  if (dsgn) { dsgn.innerHTML = ''; DESIGNS.forEach((item, idx) => { dsgn.appendChild(buildCard(item, idx)); }); }
+  if (dsgn) { dsgn.innerHTML = ''; DESIGNS.forEach((item, idx) => { const c = buildCard(item, idx); c.id = 'p-' + item.dir; dsgn.appendChild(c); }); }
 
   const dwrap = document.getElementById('done');
   dwrap.innerHTML = '';
-  [DONE3, DONE5, DONE1, DONE2, DONE4, DONE6].forEach((item, idx) => { dwrap.appendChild(buildCard(item, idx)); });
+  [DONE3, DONE5, DONE1, DONE2, DONE4, DONE6].forEach((item, idx) => { const c = buildCard(item, idx); c.id = 'p-' + item.dir; dwrap.appendChild(c); });
 
   document.querySelectorAll('.devgallery img').forEach(img => {
     if (!img.dataset.lb) { img.dataset.lb = '1'; img.addEventListener('click', () => openLightbox(img.src, img.alt)); }
@@ -1190,11 +1190,48 @@ function closeLightbox() { document.getElementById('lightbox').hidden = true; }
 
 // Locations map: neighbourhood-level markers only, never street addresses.
 const LOC_POINTS = [
-  ['Koukaki', 37.9635, 23.7213, 'bottom'], ['Thiseio', 37.9750, 23.7171, 'top'], ['Filopappou', 37.9648, 23.7192, 'right'],
-  ['Petralona', 37.9672, 23.7092, 'left'], ['Ano Petralona', 37.9683, 23.7115, 'top'], ['Kolonos', 37.9945, 23.7130, 'top'],
-  ['Pagrati', 37.9678, 23.7470, 'top'], ['Kolonaki', 37.9782, 23.7449, 'top'], ['Neos Kosmos', 37.9569, 23.7246, 'bottom'],
-  ['Kallithea', 37.9559, 23.7021, 'bottom'], ['Psyri', 37.9784, 23.7248, 'top'],
+  ['Koukaki', 37.9635, 23.7213, 'bottom', [DESIGN9, DESIGN10, DESIGN15], [DONE5]],
+  ['Thiseio', 37.9750, 23.7171, 'top', [DESIGN6, DESIGN7], []],
+  ['Filopappou', 37.9648, 23.7192, 'right', [DESIGN3, DESIGN4], []],
+  ['Petralona', 37.9672, 23.7092, 'left', [DESIGN12], [], true],
+  ['Ano Petralona', 37.9683, 23.7115, 'top', [DESIGN5], [DONE6]],
+  ['Kolonos', 37.9945, 23.7130, 'top', [DESIGN1, DESIGN2, DESIGN13], []],
+  ['Pagrati', 37.9678, 23.7470, 'top', [DESIGN11, DESIGN14], []],
+  ['Kolonaki', 37.9782, 23.7449, 'top', [DESIGN8], []],
+  ['Neos Kosmos', 37.9569, 23.7246, 'bottom', [DESIGN16], [DONE2, DONE4]],
+  ['Kallithea', 37.9559, 23.7021, 'bottom', [], [DONE1]],
+  ['Psyri', 37.9784, 23.7248, 'top', [], [DONE3]],
 ];
+function goToProject(view, anchor) {
+  setView(view);
+  setTimeout(() => {
+    const el = document.getElementById(anchor);
+    if (el) el.scrollIntoView({ block: 'start' });
+  }, 60);
+}
+function locPopup(p) {
+  const box = document.createElement('div');
+  box.className = 'locpop';
+  const h = document.createElement('div'); h.className = 'locpop-h'; h.textContent = p[0]; box.appendChild(h);
+  const groups = [[t('navDesigns'), 'designs', p[4]], [t('navDone'), 'done', p[5]]];
+  groups.forEach(g => {
+    if (!g[2].length) return;
+    const gh = document.createElement('div'); gh.className = 'locpop-g'; gh.textContent = g[0]; box.appendChild(gh);
+    g[2].forEach((item, i) => {
+      const same = g[2].filter(x => x.title === item.title);
+      const a = document.createElement('a'); a.href = '#'; a.textContent = same.length > 1 ? item.title + ' ' + (same.indexOf(item) + 1) : item.title;
+      a.addEventListener('click', e => { e.preventDefault(); goToProject(g[1], 'p-' + item.dir); });
+      box.appendChild(a);
+    });
+  });
+  if (p[6]) {
+    const gh = document.createElement('div'); gh.className = 'locpop-g'; gh.textContent = t('navDev'); box.appendChild(gh);
+    const a = document.createElement('a'); a.href = '#'; a.textContent = 'Petralona';
+    a.addEventListener('click', e => { e.preventDefault(); goToProject('dev', 'devarticle'); });
+    box.appendChild(a);
+  }
+  return box;
+}
 let locMap = null;
 function initLocMap() {
   const el = document.getElementById('locmap');
@@ -1204,13 +1241,18 @@ function initLocMap() {
   LOC_POINTS.forEach(p => {
     const off = p[3] === 'top' ? [0, -8] : p[3] === 'bottom' ? [0, 8] : p[3] === 'left' ? [-8, 0] : [8, 0];
     L.circleMarker([p[1], p[2]], { radius: 8, color: '#CDE4F8', weight: 2, fillColor: '#3858AA', fillOpacity: 0.95 })
-      .addTo(locMap).bindTooltip(p[0], { permanent: true, direction: p[3], offset: off, className: 'loclabel' });
+      .addTo(locMap).bindTooltip(p[0], { permanent: true, direction: p[3], offset: off, className: 'loclabel' })
+      .bindPopup(() => locPopup(p), { className: 'locpopup', closeButton: true });
   });
   locMap.fitBounds(LOC_POINTS.map(p => [p[1], p[2]]), { padding: [40, 40], maxZoom: 14 });
 }
 initLocMap();
 
-function setView(v) {
+function setView(v, fromHistory) {
+  if (!fromHistory) {
+    const cur = (history.state && history.state.view) || 'home';
+    if (cur !== v) history.pushState({ view: v }, '', location.pathname + location.search + (v === 'home' ? '' : '#' + v));
+  }
   document.querySelectorAll('[data-view-section]').forEach(m => { m.hidden = m.dataset.viewSection !== v; });
   const dev = document.getElementById('devarticle');
   const slot = document.getElementById(v === 'dev' ? 'devslot-view' : 'devslot-home');
@@ -1222,6 +1264,22 @@ function setView(v) {
   updateAllCarButtons();
   if (locMap) setTimeout(() => locMap.invalidateSize(), 0);
 }
+
+// Browser Back/Forward move between site pages (each page is pushed onto the history).
+const SITE_VIEWS = ['home', 'sale', 'done', 'designs', 'dev', 'manage', 'invest'];
+window.addEventListener('popstate', () => {
+  if (location.hash === '#privacy') return;
+  const h = location.hash.slice(1);
+  const v = (history.state && history.state.view) || (SITE_VIEWS.includes(h) ? h : 'home');
+  setView(v, true);
+});
+(function () {
+  const h = location.hash.slice(1);
+  const v = SITE_VIEWS.includes(h) ? h : 'home';
+  history.replaceState({ view: v }, '', location.href);
+  if (v !== 'home') setView(v, true);
+})();
+
 document.getElementById('menubtn').addEventListener('click', () => {
   const pnl = document.getElementById('menupanel');
   pnl.hidden = !pnl.hidden;

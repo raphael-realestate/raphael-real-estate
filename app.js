@@ -562,11 +562,32 @@ const T = {
     servicesHeading: 'What we do',
     introPhone: 'Raphael Real Estate is a real estate development company in Greece, focusing on Athens and the surrounding area. With us everything is simple and personal: tell us what you are looking for and we will guide you along the way.',
     services5: [
-      { name: 'Hospitality and residential development' },
-      { name: 'Deal sourcing for investors' },
-      { name: 'Renovations' },
-      { name: 'Interior design and styling' },
-      { name: 'Long-term property management' },
+      { name: 'Hospitality and residential development', view: 'dev' },
+      { name: 'Deal sourcing for investors', view: 'sale' },
+      { name: 'Renovations', view: 'done' },
+      { name: 'Interior design and styling', view: 'designs' },
+      { name: 'Long-term property management', view: 'manage' },
+      { name: 'Investor guidance', view: 'invest' },
+    ],
+    navManage: 'Property management',
+    navInvest: 'Investor guidance',
+    atmosAlt: 'A bright, warmly styled Athens apartment designed by our team',
+    manageHeading: 'Property management',
+    manageIntro: 'We look after your Athens property so you can own it from anywhere. From finding the right tenant to handling everyday issues, one local team stays in touch with everyone involved.',
+    investHeading: 'Investor guidance',
+    investIntro: 'Investing in Athens from abroad? We guide you from the first search to the signing at the notary.',
+    manageItems: [
+      { t: 'Finding the right tenant', d: 'We search for a reliable tenant for a long-term lease and bring you suitable candidates.' },
+      { t: 'Lease support', d: 'We connect you with a trusted local lawyer to prepare a lease that follows Greek practice.' },
+      { t: 'Ongoing communication', d: 'We stay in regular contact with your tenant and with the building management, so you do not have to.' },
+      { t: 'Maintenance and repairs', d: 'When something needs fixing, our local professionals take care of it quickly, with costs handled as agreed with you.' },
+      { t: 'If a tenant leaves', d: 'We help find a replacement tenant so your property keeps working for you.' },
+    ],
+    investItems: [
+      { t: 'Finding the right deal', d: 'We source and analyse opportunities in good Athens neighbourhoods, comparing prices with the market and checking that each one suits your investor profile.' },
+      { t: 'Clear data for your decision', d: 'We present the key facts and numbers for each property, so you can decide with confidence.' },
+      { t: 'Your local professional team', d: 'We coordinate the engineer, lawyer, notary and translator, covering inspection, building checks, tax number, bank account, power of attorney and due diligence.' },
+      { t: 'Support through to signing', d: 'We stay beside you until the sale contract is signed at the notary.' },
     ],
     services: [
       { name: 'Investor guidance' },
@@ -693,11 +714,32 @@ const T = {
     servicesHeading: 'Τι κάνουμε',
     introPhone: 'Η Raphael Real Estate είναι εταιρεία ανάπτυξης ακινήτων στην Ελλάδα, με επίκεντρο την Αθήνα και τα περίχωρα. Μαζί μας όλα είναι απλά και προσωπικά: πείτε μας τι ψάχνετε και θα σας καθοδηγήσουμε στην πορεία.',
     services5: [
-      { name: 'Ανάπτυξη έργων φιλοξενίας και κατοικίας' },
-      { name: 'Εντοπισμός ευκαιριών για επενδυτές' },
-      { name: 'Ανακαινίσεις' },
-      { name: 'Εσωτερική διακόσμηση και styling' },
-      { name: 'Διαχείριση ακινήτων μακράς διάρκειας' },
+      { name: 'Ανάπτυξη έργων φιλοξενίας και κατοικίας', view: 'dev' },
+      { name: 'Εντοπισμός ευκαιριών για επενδυτές', view: 'sale' },
+      { name: 'Ανακαινίσεις', view: 'done' },
+      { name: 'Εσωτερική διακόσμηση και styling', view: 'designs' },
+      { name: 'Διαχείριση ακινήτων μακράς διάρκειας', view: 'manage' },
+      { name: 'Καθοδήγηση επενδυτών', view: 'invest' },
+    ],
+    navManage: 'Διαχείριση ακινήτων',
+    navInvest: 'Καθοδήγηση επενδυτών',
+    atmosAlt: 'Φωτεινό διαμέρισμα στην Αθήνα με ζεστό styling, σχεδιασμένο από την ομάδα μας',
+    manageHeading: 'Διαχείριση ακινήτων',
+    manageIntro: 'Φροντίζουμε το ακίνητό σας στην Αθήνα ώστε να το κατέχετε από οπουδήποτε. Από την εύρεση του κατάλληλου ενοικιαστή έως τα καθημερινά ζητήματα, μία τοπική ομάδα επικοινωνεί με όλους τους εμπλεκόμενους.',
+    investHeading: 'Καθοδήγηση επενδυτών',
+    investIntro: 'Επενδύετε στην Αθήνα από το εξωτερικό; Σας καθοδηγούμε από την πρώτη αναζήτηση έως την υπογραφή στον συμβολαιογράφο.',
+    manageItems: [
+      { t: 'Εύρεση του κατάλληλου ενοικιαστή', d: 'Αναζητούμε αξιόπιστο ενοικιαστή για μακροχρόνια μίσθωση και σας φέρνουμε κατάλληλους υποψήφιους.' },
+      { t: 'Υποστήριξη στη μίσθωση', d: 'Σας συνδέουμε με έμπιστο τοπικό δικηγόρο για ένα μισθωτήριο σύμφωνο με την ελληνική πρακτική.' },
+      { t: 'Διαρκής επικοινωνία', d: 'Επικοινωνούμε τακτικά με τον ενοικιαστή και τη διαχείριση της πολυκατοικίας, ώστε να μη χρειάζεται εσείς.' },
+      { t: 'Συντήρηση και επισκευές', d: 'Όταν κάτι χρειάζεται επισκευή, οι τοπικοί επαγγελματίες μας το αναλαμβάνουν γρήγορα, με τα κόστη να αντιμετωπίζονται όπως έχει συμφωνηθεί μαζί σας.' },
+      { t: 'Αν ο ενοικιαστής αποχωρήσει', d: 'Βοηθούμε στην εύρεση νέου ενοικιαστή ώστε το ακίνητό σας να συνεχίζει να αποδίδει.' },
+    ],
+    investItems: [
+      { t: 'Εύρεση της σωστής ευκαιρίας', d: 'Εντοπίζουμε και αναλύουμε ευκαιρίες σε καλές γειτονιές της Αθήνας, συγκρίνοντας τις τιμές με την αγορά και ελέγχοντας ότι ταιριάζουν στο προφίλ σας ως επενδυτή.' },
+      { t: 'Καθαρά στοιχεία για την απόφασή σας', d: 'Παρουσιάζουμε τα βασικά στοιχεία και τους αριθμούς κάθε ακινήτου, ώστε να αποφασίσετε με σιγουριά.' },
+      { t: 'Η τοπική ομάδα επαγγελματιών σας', d: 'Συντονίζουμε μηχανικό, δικηγόρο, συμβολαιογράφο και μεταφραστή, καλύπτοντας αυτοψία, έλεγχο κτιρίου, ΑΦΜ, τραπεζικό λογαριασμό, πληρεξούσιο και νομικό έλεγχο.' },
+      { t: 'Υποστήριξη έως την υπογραφή', d: 'Είμαστε δίπλα σας μέχρι την υπογραφή του συμβολαίου πώλησης στον συμβολαιογράφο.' },
     ],
     services: [
       { name: 'Καθοδήγηση επενδυτών' },
@@ -824,11 +866,32 @@ const T = {
     servicesHeading: 'Ce que nous faisons',
     introPhone: 'Raphael Real Estate est une société de développement immobilier en Grèce, centrée sur Athènes et sa région. Avec nous, tout est simple et personnel : dites-nous ce que vous cherchez et nous vous guiderons tout au long du chemin.',
     services5: [
-      { name: 'Développement hôtelier et résidentiel' },
-      { name: 'Recherche d’opportunités pour investisseurs' },
-      { name: 'Rénovations' },
-      { name: 'Design d’intérieur et stylisme' },
-      { name: 'Gestion locative longue durée' },
+      { name: 'Développement hôtelier et résidentiel', view: 'dev' },
+      { name: 'Recherche d’opportunités pour investisseurs', view: 'sale' },
+      { name: 'Rénovations', view: 'done' },
+      { name: 'Design d’intérieur et stylisme', view: 'designs' },
+      { name: 'Gestion locative longue durée', view: 'manage' },
+      { name: 'Accompagnement des investisseurs', view: 'invest' },
+    ],
+    navManage: 'Gestion immobilière',
+    navInvest: 'Accompagnement des investisseurs',
+    atmosAlt: 'Un appartement lumineux d’Athènes, décoré avec chaleur par notre équipe',
+    manageHeading: 'Gestion immobilière',
+    manageIntro: 'Nous prenons soin de votre bien à Athènes pour que vous puissiez le posséder de n’importe où. De la recherche du bon locataire aux imprévus du quotidien, une équipe locale reste en contact avec tous les intervenants.',
+    investHeading: 'Accompagnement des investisseurs',
+    investIntro: 'Vous investissez à Athènes depuis l’étranger ? Nous vous guidons de la première recherche jusqu’à la signature chez le notaire.',
+    manageItems: [
+      { t: 'Trouver le bon locataire', d: 'Nous recherchons un locataire fiable pour un bail longue durée et vous présentons des candidats adaptés.' },
+      { t: 'Accompagnement du bail', d: 'Nous vous mettons en relation avec un avocat local de confiance pour un bail conforme à la pratique grecque.' },
+      { t: 'Communication continue', d: 'Nous restons en contact régulier avec le locataire et avec la gestion de l’immeuble, pour que vous n’ayez pas à le faire.' },
+      { t: 'Entretien et réparations', d: 'Quand quelque chose doit être réparé, nos professionnels locaux s’en occupent rapidement, avec des coûts gérés comme convenu avec vous.' },
+      { t: 'Si un locataire part', d: 'Nous aidons à trouver un nouveau locataire pour que votre bien continue de travailler pour vous.' },
+    ],
+    investItems: [
+      { t: 'Trouver la bonne opportunité', d: 'Nous repérons et analysons des opportunités dans de bons quartiers d’Athènes, en comparant les prix au marché et en vérifiant qu’elles correspondent à votre profil d’investisseur.' },
+      { t: 'Des données claires pour décider', d: 'Nous présentons les faits et chiffres clés de chaque bien, pour que vous décidiez en confiance.' },
+      { t: 'Votre équipe de professionnels locaux', d: 'Nous coordonnons ingénieur, avocat, notaire et traducteur : inspection, vérifications du bâtiment, numéro fiscal, compte bancaire, procuration et due diligence.' },
+      { t: 'Un soutien jusqu’à la signature', d: 'Nous restons à vos côtés jusqu’à la signature du contrat de vente chez le notaire.' },
     ],
     services: [
       { name: 'Accompagnement des investisseurs' },
@@ -998,11 +1061,25 @@ function render() {
   const svc5 = document.getElementById('services5');
   svc5.innerHTML = '';
   t('services5').forEach(s => {
-    const div = document.createElement('div');
+    const div = document.createElement('button');
+    div.type = 'button';
     div.className = 'svc';
-    const n = document.createElement('div'); n.className = 'svcname'; n.textContent = s.name;
+    div.addEventListener('click', () => setView(s.view));
+    const n = document.createElement('span'); n.className = 'svcname'; n.textContent = s.name;
     div.appendChild(n);
     svc5.appendChild(div);
+  });
+  [['manage-body', 'manage'], ['invest-body', 'invest']].forEach(([id, p]) => {
+    const box = document.getElementById(id);
+    box.innerHTML = '';
+    const lead = document.createElement('p'); lead.className = 'infolead'; lead.textContent = t(p + 'Intro');
+    box.appendChild(lead);
+    t(p + 'Items').forEach(it => {
+      const row = document.createElement('div'); row.className = 'infoitem';
+      const h = document.createElement('h3'); h.textContent = it.t;
+      const q = document.createElement('p'); q.textContent = it.d;
+      row.appendChild(h); row.appendChild(q); box.appendChild(row);
+    });
   });
 }
 
@@ -1017,6 +1094,7 @@ function scrollTrack(track, dir) {
 
 function updateCarButtons(track) {
   const carousel = track.parentElement;
+  if (!carousel) return;
   const prev = carousel.querySelector('.prev');
   const next = carousel.querySelector('.next');
   if (!prev || !next) return;

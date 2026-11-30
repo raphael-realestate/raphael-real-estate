@@ -240,6 +240,7 @@ html[lang="en"] h1 { letter-spacing: 0.01em; }
   #services5 .svcname { font-weight: 700; font-size: 12px; line-height: 1.25; }
   .devgallery figure:nth-child(n+2) { display: none; }
 }
+html[lang="en"] #view-manage h3, html[lang="en"] #view-invest h3 { text-transform: none; letter-spacing: 0; }
 html[lang="en"] #services5 .svcname { text-transform: uppercase; letter-spacing: 0.01em; }
 
 /* Cookie consent bar */
@@ -260,7 +261,7 @@ html[lang="en"] #services5 .svcname { text-transform: uppercase; letter-spacing:
 .privpanel p { margin: 0; line-height: 1.55; font-size: 15px; color: var(--ink2); }
 
 @media (min-width: 601px) {
-  #services5 .svc { flex: 0 0 150px; }
+  #services5 .svc { flex: 0 0 140px; }
   .devgallery { grid-template-columns: 1fr; }
   .devgallery img { height: 380px; }
 }
@@ -292,8 +293,19 @@ h3.cat { white-space: pre-line; font-size: 26px; line-height: 1.25; margin: 36px
 .logolink:focus-visible { outline:2px solid #CDE4F8; outline-offset:3px; }
 
 /* Design, Renovation and Development pages: no outer frame or background, cards sit on the page */
-#view-designs > section, #view-done > section, #view-dev > section { background: none; border: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; padding: 8px 0 20px; }
+#view-designs > section, #view-done > section, #view-dev > section, #view-manage > section, #view-invest > section { background: none; border: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; padding: 8px 0 20px; }
 
 /* Sale and rent listings: landscape photos fill the card width and show whole; portrait photos keep their height and never exceed the card */
 #view-sale .track img { max-width: 100%; object-fit: cover; }
 #view-sale .track img.land { flex: 0 0 100%; width: 100%; height: auto; }
+
+/* Circles as links, atmosphere image, info pages */
+#services5 button.svc { font: inherit; color: inherit; background: none; cursor: pointer; transition: border-color .2s, background .2s; }
+#services5 button.svc:hover, #services5 button.svc:focus-visible { border-color: var(--teal); background: rgba(205, 228, 248, 0.06); outline: none; }
+.intro .atmos { display: block; width: 100%; height: auto; max-width: 760px; aspect-ratio: 16 / 9; object-fit: cover; margin: 0 auto 18px; border-radius: 16px; -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%); mask-image: linear-gradient(to bottom, #000 62%, transparent 100%); }
+.infobody { max-width: 760px; margin: 0 auto; }
+.infolead { font-size: 18px; line-height: 1.55; color: var(--ink); margin: 0 0 18px; }
+.infoitem { border-top: 1px solid var(--hairline); padding: 14px 0; }
+.infoitem h3 { text-align: start; margin: 0 0 6px; font-size: 16px; color: var(--ink); }
+.infoitem p { margin: 0; line-height: 1.55; font-size: 15px; color: var(--ink2); }
+#view-manage .wa, #view-invest .wa { margin-top: 18px; }

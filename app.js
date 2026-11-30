@@ -1193,7 +1193,7 @@ const LOC_POINTS = [
   ['Koukaki', 37.9635, 23.7213, 'bottom', [DESIGN9, DESIGN10, DESIGN15], [DONE5]],
   ['Thiseio', 37.9750, 23.7171, 'top', [DESIGN6, DESIGN7], []],
   ['Filopappou', 37.9648, 23.7192, 'right', [DESIGN3, DESIGN4], []],
-  ['Petralona', 37.9672, 23.7092, 'left', [DESIGN12], [], true],
+  ['Petralona', 37.9663, 23.7078, 'left', [DESIGN12], [], true],
   ['Ano Petralona', 37.9683, 23.7115, 'top', [DESIGN5], [DONE6]],
   ['Kolonos', 37.9945, 23.7130, 'top', [DESIGN1, DESIGN2, DESIGN13], []],
   ['Pagrati', 37.9678, 23.7470, 'top', [DESIGN11, DESIGN14], []],
@@ -1209,42 +1209,45 @@ function goToProject(view, anchor) {
     if (el) el.scrollIntoView({ block: 'start' });
   }, 60);
 }
-function locPopup(p) {
-  const box = document.createElement('div');
-  box.className = 'locpop';
-  const h = document.createElement('div'); h.className = 'locpop-h'; h.textContent = p[0]; box.appendChild(h);
-  const groups = [[t('navDesigns'), 'designs', p[4]], [t('navDone'), 'done', p[5]]];
-  groups.forEach(g => {
-    if (!g[2].length) return;
-    const gh = document.createElement('div'); gh.className = 'locpop-g'; gh.textContent = g[0]; box.appendChild(gh);
-    g[2].forEach((item, i) => {
-      const same = g[2].filter(x => x.title === item.title);
-      const a = document.createElement('a'); a.href = '#'; a.textContent = same.length > 1 ? item.title + ' ' + (same.indexOf(item) + 1) : item.title;
-      a.addEventListener('click', e => { e.preventDefault(); goToProject(g[1], 'p-' + item.dir); });
-      box.appendChild(a);
-    });
-  });
-  if (p[6]) {
-    const gh = document.createElement('div'); gh.className = 'locpop-g'; gh.textContent = t('navDev'); box.appendChild(gh);
-    const a = document.createElement('a'); a.href = '#'; a.textContent = 'Petralona';
-    a.addEventListener('click', e => { e.preventDefault(); goToProject('dev', 'devarticle'); });
-    box.appendChild(a);
-  }
-  return box;
-}
 let locMap = null;
+function locDot(kind) {
+  const c = kind === 'design' ? ['#7FB2FF', '#1F4FB8'] : kind === 'done' ? ['#FFC857', '#B7791F'] : ['#FFFFFF', '#6B7A99'];
+  return { radius: 7, color: c[0], weight: 2, fillColor: c[1], fillOpacity: 1, className: 'locdot' };
+}
 function initLocMap() {
   const el = document.getElementById('locmap');
   if (!el || typeof L === 'undefined') return;
   locMap = L.map(el, { scrollWheelZoom: false, attributionControl: true });
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '&copy; OpenStreetMap contributors' }).addTo(locMap);
   LOC_POINTS.forEach(p => {
-    const off = p[3] === 'top' ? [0, -8] : p[3] === 'bottom' ? [0, 8] : p[3] === 'left' ? [-8, 0] : [8, 0];
-    L.circleMarker([p[1], p[2]], { radius: 8, color: '#CDE4F8', weight: 2, fillColor: '#3858AA', fillOpacity: 0.95 })
-      .addTo(locMap).bindTooltip(p[0], { permanent: true, direction: p[3], offset: off, className: 'loclabel' })
-      .bindPopup(() => locPopup(p), { className: 'locpopup', closeButton: true });
+    const projects = [];
+    p[4].forEach(item => projects.push({ kind: 'design', view: 'designs', item }));
+    p[5].forEach(item => projects.push({ kind: 'done', view: 'done', item }));
+    if (p[6]) projects.push({ kind: 'dev', view: 'dev', anchor: 'devarticle', title: 'Petralona' });
+    const n = projects.length;
+    const r = n === 1 ? 0 : n === 2 ? 0.0007 : 0.0010;
+    projects.forEach((pr, i) => {
+      const ang = -Math.PI / 2 + (2 * Math.PI * i) / n;
+      const lat = p[1] + r * Math.sin(ang);
+      const lon = p[2] + (r * Math.cos(ang)) / 0.79;
+      let title = pr.title;
+      let anchor = pr.anchor;
+      if (pr.item) {
+        const group = pr.kind === 'design' ? p[4] : p[5];
+        const same = group.filter(x => x.title === pr.item.title);
+        title = same.length > 1 ? pr.item.title + ' ' + (same.indexOf(pr.item) + 1) : pr.item.title;
+        anchor = 'p-' + pr.item.dir;
+      }
+      const m = L.circleMarker([lat, lon], locDot(pr.kind)).addTo(locMap);
+      m.bindTooltip(title, { direction: 'top', offset: [0, -6], className: 'loclabel', sticky: false });
+      m.on('click', () => goToProject(pr.view, anchor));
+    });
+    L.marker([p[1] + (n > 1 ? 0.0026 : 0.0016), p[2]], {
+      interactive: false, keyboard: false,
+      icon: L.divIcon({ className: 'locname', html: '<span>' + p[0] + '</span>', iconSize: [0, 0] }),
+    }).addTo(locMap);
   });
-  locMap.fitBounds(LOC_POINTS.map(p => [p[1], p[2]]), { padding: [40, 40], maxZoom: 14 });
+  locMap.fitBounds(LOC_POINTS.map(p => [p[1], p[2]]), { padding: [50, 50], maxZoom: 14 });
 }
 initLocMap();
 

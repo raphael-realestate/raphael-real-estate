@@ -576,6 +576,14 @@ const T = {
     contactHeading: 'Talk to us',
     contactBody: 'Tell us what you are looking for, or ask about a listing, and we will reply on WhatsApp.',
     contactButton: 'Chat on WhatsApp',
+    consentText: "We use analytics cookies.",
+    consentAccept: "Accept",
+    consentOn: "Analytics cookies are on.",
+    consentOff: "Turn off",
+    consentSettings: 'Cookie settings',
+    privLink: "Privacy and cookies",
+    privTitle: "Privacy and Cookies",
+    privClose: "Close",
     closing: 'Listed 29 Nov 2026. More properties are being added.',
     instagram: 'Instagram',
   },
@@ -699,6 +707,14 @@ const T = {
     contactHeading: 'Μιλήστε μαζί μας',
     contactBody: 'Πείτε μας τι ψάχνετε ή ρωτήστε για ένα ακίνητο και θα απαντήσουμε στο WhatsApp.',
     contactButton: 'Συνομιλία στο WhatsApp',
+    consentText: "Χρησιμοποιούμε cookies analytics.",
+    consentAccept: "Αποδοχή",
+    consentOn: "Τα cookies analytics είναι ενεργά.",
+    consentOff: "Απενεργοποίηση",
+    consentSettings: 'Ρυθμίσεις cookies',
+    privLink: "Απόρρητο και cookies",
+    privTitle: "Απόρρητο και Cookies",
+    privClose: "Κλείσιμο",
     closing: 'Δημοσιεύτηκε στις 29 Νοε 2026. Περισσότερα ακίνητα προστίθενται.',
     instagram: 'Instagram',
   },
@@ -822,6 +838,14 @@ const T = {
     contactHeading: 'Parlez-nous',
     contactBody: 'Dites-nous ce que vous cherchez ou posez une question sur un bien, nous répondons sur WhatsApp.',
     contactButton: 'Discuter sur WhatsApp',
+    consentText: "Nous utilisons des cookies d’analyse.",
+    consentAccept: "Accepter",
+    consentOn: "Les cookies d’analyse sont activés.",
+    consentOff: "Désactiver",
+    consentSettings: 'Paramètres des cookies',
+    privLink: "Confidentialité et cookies",
+    privTitle: "Confidentialité et cookies",
+    privClose: "Fermer",
     closing: 'Publié le 29 nov. 2026. D’autres biens arrivent.',
     instagram: 'Instagram',
   },
@@ -839,6 +863,7 @@ function render() {
 
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.alt = t(el.dataset.i18nAlt); });
+  if (window.privRender) window.privRender();
   document.querySelectorAll('#team-collage img').forEach(img => {
     if (!img.dataset.lb) { img.dataset.lb = '1'; img.addEventListener('click', () => openLightbox(img.src, img.alt)); }
   });
@@ -1049,3 +1074,165 @@ window.addEventListener('resize', updateAllCarButtons);
 render();
 
 if (!SHOW_DESIGNS) { document.querySelectorAll('[data-view="designs"], #view-designs').forEach(e => e.remove()); }
+
+
+// Cookie consent and analytics. Nothing loads or tracks before the visitor accepts.
+// Replace the placeholder with the real Google Analytics 4 measurement ID (G-KB85PFHMPP).
+const GA_MEASUREMENT_ID = 'G-KB85PFHMPP';
+const CONSENT_KEY = 'rr_consent';
+function getConsent() { try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; } }
+function setConsent(v) { try { localStorage.setItem(CONSENT_KEY, v); } catch (e) {} }
+function loadAnalytics() {
+  if (window.__gaLoaded || !/^G-[A-Z0-9]{6,}$/.test(GA_MEASUREMENT_ID)) return;
+  window.__gaLoaded = true;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', GA_MEASUREMENT_ID, { anonymize_ip: true });
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_MEASUREMENT_ID;
+  document.head.appendChild(s);
+}
+function showBanner(show) { document.getElementById('consent').hidden = !show; }
+function setBannerMode() {
+  const on = getConsent() === 'granted';
+  document.getElementById('consentMsg').dataset.i18n = on ? 'consentOn' : 'consentText';
+  document.getElementById('consentAccept').dataset.i18n = on ? 'consentOff' : 'consentAccept';
+  document.getElementById('consentMsg').textContent = t(on ? 'consentOn' : 'consentText');
+  document.getElementById('consentAccept').textContent = t(on ? 'consentOff' : 'consentAccept');
+}
+document.getElementById('consentAccept').addEventListener('click', () => {
+  if (getConsent() === 'granted') {
+    // Turn off: remember the choice, remove Google Analytics cookies, reload so nothing keeps running.
+    setConsent('denied');
+    document.cookie.split(';').forEach(c => { const n = c.split('=')[0].trim(); if (n === '_ga' || n.indexOf('_ga_') === 0) { document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'; document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=.' + location.hostname.replace(/^www\./, ''); } });
+    location.reload();
+    return;
+  }
+  setConsent('granted'); showBanner(false); loadAnalytics();
+});
+document.getElementById('consentSettings').addEventListener('click', () => { setBannerMode(); showBanner(true); });
+if (getConsent() === 'granted') loadAnalytics();
+else if (getConsent() !== 'denied') showBanner(true);
+
+window.PRIV = {
+ "en": [
+  [
+   "Who we are",
+   "The controller of your data is Raphael Real Estate. To contact us about your data, message us on WhatsApp using the link in the Contact section of this site."
+  ],
+  [
+   "What we collect",
+   "If you only browse this site, we collect nothing about you unless you accept analytics cookies. If you accept, Google Analytics records how the site is used: pages viewed, approximate location, device and browser type, and a random identifier stored in cookies (named _ga and _ga_ followed by an ID). Your IP address is anonymised. We do not use forms, accounts or advertising cookies. We keep your choice in your browser (local storage, key rr_consent)."
+  ],
+  [
+   "Why, and on what basis",
+   "To understand how many people visit the site and which parts are useful, so we can improve it. The legal basis is your consent (GDPR art. 6(1)(a) and the ePrivacy rules). Without consent nothing is loaded."
+  ],
+  [
+   "How long",
+   "Analytics cookies last up to 2 years. Analytics data is kept in Google Analytics for a limited period, no longer than 14 months. Your cookie choice stays in your browser until you clear it or change it."
+  ],
+  [
+   "Who receives data",
+   "Google (Google Ireland Ltd), our analytics provider, only if you accept. Data may be processed outside the EU under the safeguards Google applies (such as standard contractual clauses). The WhatsApp and Instagram links on this site lead to services run by Meta, which have their own privacy policies. If you click them, they handle your data, not us."
+  ],
+  [
+   "Your rights",
+   "You can ask us for access to your data, correction, deletion, restriction, objection and portability, and you can withdraw consent at any time. Withdrawing does not affect what happened before. Contact us on WhatsApp to use these rights."
+  ],
+  [
+   "Complaints",
+   "You can complain to the Hellenic Data Protection Authority (www.dpa.gr), Kifissias 1-3, 115 23 Athens."
+  ],
+  [
+   "Change your cookie choice",
+   "Use the \"Cookie settings\" link at the bottom of any page to accept or decline again. You can also delete cookies in your browser settings."
+  ]
+ ],
+ "el": [
+  [
+   "Ποιοι είμαστε",
+   "Υπεύθυνος επεξεργασίας των δεδομένων σας είναι η Raphael Real Estate. Για θέματα που αφορούν τα δεδομένα σας, στείλτε μας μήνυμα στο WhatsApp από τον σύνδεσμο στην ενότητα Επικοινωνία του ιστότοπου."
+  ],
+  [
+   "Τι συλλέγουμε",
+   "Αν απλώς περιηγηθείτε στον ιστότοπο, δεν συλλέγουμε τίποτα για εσάς, εκτός αν αποδεχτείτε τα cookies analytics. Αν αποδεχτείτε, το Google Analytics καταγράφει πώς χρησιμοποιείται ο ιστότοπος: σελίδες που προβλήθηκαν, κατά προσέγγιση τοποθεσία, τύπος συσκευής και προγράμματος περιήγησης, και ένα τυχαίο αναγνωριστικό σε cookies (με όνομα _ga και _ga_ ακολουθούμενο από ένα ID). Η διεύθυνση IP ανωνυμοποιείται. Δεν χρησιμοποιούμε φόρμες, λογαριασμούς ή διαφημιστικά cookies. Η επιλογή σας αποθηκεύεται στο πρόγραμμα περιήγησής σας (local storage, κλειδί rr_consent)."
+  ],
+  [
+   "Σκοπός και νομική βάση",
+   "Για να καταλαβαίνουμε πόσοι επισκέπτονται τον ιστότοπο και ποια μέρη είναι χρήσιμα, ώστε να τον βελτιώνουμε. Νομική βάση είναι η συγκατάθεσή σας (άρθρο 6 παρ. 1 στοιχ. α΄ ΓΚΠΔ και κανόνες ePrivacy). Χωρίς συγκατάθεση δεν φορτώνεται τίποτα."
+  ],
+  [
+   "Πόσο διατηρούνται",
+   "Τα cookies analytics διαρκούν έως 2 χρόνια. Τα δεδομένα διατηρούνται στο Google Analytics για περιορισμένο διάστημα, έως 14 μήνες. Η επιλογή σας παραμένει στο πρόγραμμα περιήγησής σας μέχρι να τη διαγράψετε ή να την αλλάξετε."
+  ],
+  [
+   "Ποιος λαμβάνει δεδομένα",
+   "Η Google (Google Ireland Ltd), ο πάροχος analytics, μόνο αν αποδεχτείτε. Τα δεδομένα μπορεί να υποβάλλονται σε επεξεργασία εκτός ΕΕ με τις εγγυήσεις που εφαρμόζει η Google (π.χ. τυποποιημένες συμβατικές ρήτρες). Οι σύνδεσμοι WhatsApp και Instagram οδηγούν σε υπηρεσίες της Meta, με δική τους πολιτική απορρήτου. Αν τους ανοίξετε, τα δεδομένα σας τα χειρίζονται εκείνες, όχι εμείς."
+  ],
+  [
+   "Τα δικαιώματά σας",
+   "Μπορείτε να ζητήσετε πρόσβαση, διόρθωση, διαγραφή, περιορισμό, εναντίωση και φορητότητα των δεδομένων σας, και να ανακαλέσετε τη συγκατάθεσή σας οποιαδήποτε στιγμή. Η ανάκληση δεν επηρεάζει ό,τι έγινε πριν. Για να ασκήσετε τα δικαιώματά σας, επικοινωνήστε μαζί μας στο WhatsApp."
+  ],
+  [
+   "Καταγγελίες",
+   "Μπορείτε να υποβάλετε καταγγελία στην Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (www.dpa.gr), Κηφισίας 1-3, 115 23 Αθήνα."
+  ],
+  [
+   "Αλλαγή της επιλογής για cookies",
+   "Χρησιμοποιήστε τον σύνδεσμο «Ρυθμίσεις cookies» στο κάτω μέρος οποιασδήποτε σελίδας για να αποδεχτείτε ή να απορρίψετε ξανά. Μπορείτε επίσης να διαγράψετε τα cookies από τις ρυθμίσεις του προγράμματος περιήγησης."
+  ]
+ ],
+ "fr": [
+  [
+   "Qui nous sommes",
+   "Le responsable du traitement de vos données est Raphael Real Estate. Pour toute question sur vos données, écrivez-nous sur WhatsApp via le lien de la section Contact de ce site."
+  ],
+  [
+   "Ce que nous collectons",
+   "Si vous ne faites que consulter ce site, nous ne collectons rien sur vous, sauf si vous acceptez les cookies d’analyse. Si vous acceptez, Google Analytics enregistre l’usage du site : pages vues, localisation approximative, type d’appareil et de navigateur, et un identifiant aléatoire stocké dans des cookies (nommés _ga et _ga_ suivi d’un ID). Votre adresse IP est anonymisée. Nous n’utilisons ni formulaires, ni comptes, ni cookies publicitaires. Votre choix est conservé dans votre navigateur (stockage local, clé rr_consent)."
+  ],
+  [
+   "Pourquoi, et base légale",
+   "Pour savoir combien de personnes visitent le site et quelles parties sont utiles, afin de l’améliorer. La base légale est votre consentement (RGPD art. 6, par. 1, point a, et règles ePrivacy). Sans consentement, rien n’est chargé."
+  ],
+  [
+   "Durée de conservation",
+   "Les cookies d’analyse durent jusqu’à 2 ans. Les données sont conservées dans Google Analytics pour une durée limitée, au maximum 14 mois. Votre choix reste dans votre navigateur jusqu’à ce que vous l’effaciez ou le changiez."
+  ],
+  [
+   "Qui reçoit les données",
+   "Google (Google Ireland Ltd), notre prestataire d’analyse, uniquement si vous acceptez. Les données peuvent être traitées hors de l’UE avec les garanties appliquées par Google (par exemple des clauses contractuelles types). Les liens WhatsApp et Instagram mènent à des services de Meta, qui ont leur propre politique de confidentialité. Si vous les ouvrez, ce sont eux qui traitent vos données, pas nous."
+  ],
+  [
+   "Vos droits",
+   "Vous pouvez demander l’accès, la rectification, l’effacement, la limitation, l’opposition et la portabilité de vos données, et retirer votre consentement à tout moment. Le retrait n’affecte pas ce qui s’est passé avant. Pour exercer ces droits, contactez-nous sur WhatsApp."
+  ],
+  [
+   "Réclamation",
+   "Vous pouvez déposer une réclamation auprès de l’Autorité hellénique de protection des données (www.dpa.gr), Kifissias 1-3, 115 23 Athènes."
+  ],
+  [
+   "Modifier votre choix",
+   "Utilisez le lien « Paramètres des cookies » en bas de n’importe quelle page pour accepter ou refuser à nouveau. Vous pouvez aussi supprimer les cookies dans les réglages de votre navigateur."
+  ]
+ ]
+};
+window.privRender = function () {
+  const box = document.getElementById('privBody'); if (!box) return;
+  box.innerHTML = '';
+  const h = document.createElement('h2'); h.textContent = t('privTitle'); box.appendChild(h);
+  window.PRIV[lang].forEach(s => {
+    const h3 = document.createElement('h3'); h3.textContent = s[0]; box.appendChild(h3);
+    const p = document.createElement('p'); p.textContent = s[1]; box.appendChild(p);
+  });
+  document.getElementById('privClose').setAttribute('aria-label', t('privClose'));
+};
+function openPrivacy() { window.privRender(); document.getElementById('privacy').hidden = false; document.getElementById('privacy').scrollTop = 0; document.body.style.overflow = 'hidden'; showBanner(false); }
+function closePrivacy() { document.getElementById('privacy').hidden = true; document.body.style.overflow = ''; if (!getConsent()) showBanner(true); if (location.hash === '#privacy') history.replaceState(null, '', location.pathname + location.search); }
+document.querySelectorAll('.privopen').forEach(b => b.addEventListener('click', e => { e.preventDefault(); openPrivacy(); }));
+document.getElementById('privClose').addEventListener('click', closePrivacy);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.getElementById('privacy').hidden) closePrivacy(); });
+if (location.hash === '#privacy') openPrivacy();

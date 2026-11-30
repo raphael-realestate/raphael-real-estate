@@ -240,3 +240,20 @@ html[lang="en"] h1 { letter-spacing: 0.01em; }
   .devgallery figure:nth-child(n+2) { display: none; }
 }
 html[lang="en"] #services5 .svcname { text-transform: uppercase; letter-spacing: 0.01em; }
+
+/* Cookie consent bar */
+.consent[hidden] { display: none; }
+.consent { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; padding: 8px 14px; background: rgba(10, 17, 36, 0.97); border-top: 1px solid rgba(88, 118, 200, 0.35); font-size: 13px; color: var(--ink2); }
+.consent .linkbtn { font-size: 13px; }
+.consentbtn { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 16px; border-radius: 8px; border: none; cursor: pointer; background: #CDE4F8; color: #0A1C5C; }
+.linkbtn { font: inherit; font-size: 14px; background: none; border: none; padding: 0; color: var(--ink2); text-decoration: underline; cursor: pointer; }
+@media (max-width: 600px) { .consentbtn { flex: 1; } }
+
+/* Privacy and cookies overlay */
+.privacy[hidden] { display: none; }
+.privacy { position: fixed; inset: 0; z-index: 60; background: rgba(4, 6, 13, 0.9); overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 24px 14px; }
+.privpanel { position: relative; max-width: 720px; margin: 0 auto; background: rgba(10, 17, 36, 0.96); border: 1px solid rgba(88, 118, 200, 0.35); border-radius: 16px; padding: 28px 24px 24px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); }
+.privpanel .lbclose { top: 12px; inset-inline-end: 12px; }
+.privpanel h2 { margin: 0 44px 12px 0; }
+.privpanel h3 { margin: 20px 0 6px; font-size: 16px; color: var(--ink); }
+.privpanel p { margin: 0; line-height: 1.55; font-size: 15px; color: var(--ink2); }

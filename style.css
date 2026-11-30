@@ -206,5 +206,5 @@ main > section > h2:first-child, main > section > h1:first-child { margin-top: 1
 @media (max-width: 600px) {
   .hero { justify-content: center; padding: 24px; }
   .herotext { display: none; }
-  .logo { height: 160px; border-radius: 0; }
+  .logo { height: 220px; border-radius: 0; }
 }

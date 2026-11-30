@@ -899,7 +899,9 @@ function render() {
         img.src = 'photos/' + item.dir + '/' + item.photos[i] + '.jpg';
         img.alt = alt;
         img.addEventListener('click', () => openLightbox(img.src, img.alt));
-        img.addEventListener('load', () => updateCarButtons(track));
+        const markLand = () => { if (img.naturalWidth > img.naturalHeight) img.classList.add('land'); updateCarButtons(track); };
+        img.addEventListener('load', markLand);
+        if (img.complete && img.naturalWidth) markLand();
         track.appendChild(img);
       });
       const prev = document.createElement('button');

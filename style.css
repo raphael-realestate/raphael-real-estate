@@ -293,3 +293,7 @@ h3.cat { white-space: pre-line; font-size: 26px; line-height: 1.25; margin: 36px
 
 /* Design, Renovation and Development pages: no outer frame or background, cards sit on the page */
 #view-designs > section, #view-done > section, #view-dev > section { background: none; border: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; padding: 8px 0 20px; }
+
+/* Sale and rent listings: landscape photos fill the card width and show whole; portrait photos keep their height and never exceed the card */
+#view-sale .track img { max-width: 100%; object-fit: cover; }
+#view-sale .track img.land { flex: 0 0 100%; width: 100%; height: auto; }

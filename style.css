@@ -233,7 +233,7 @@ html[lang="en"] h1 { letter-spacing: 0.01em; }
   .menulang button { flex: 1; }
   .menulang button.active { border-color: var(--teal); color: var(--teal); }
   main > section.intro h1, main > section.intro .fact, main > section.intro p:not(.introphone) { display: none; }
-  .introphone { display: block; margin: 0; }
+  .intro .introphone { display: block; margin: 0; text-align: center; font-size: 19px; line-height: 1.55; font-weight: 500; letter-spacing: 0.005em; color: var(--ink); max-width: 760px; margin-inline: auto; }
   #services { display: none; }
   #services5 { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
   #services5 .svc { flex: 0 0 calc(50% - 8px); max-width: 150px; aspect-ratio: 1 / 1; border-radius: 50%; border: 1px solid var(--hairline); display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; box-sizing: border-box; }
@@ -263,4 +263,8 @@ html[lang="en"] #services5 .svcname { text-transform: uppercase; letter-spacing:
   #services5 .svc { flex: 0 0 150px; }
   .devgallery { grid-template-columns: 1fr; }
   .devgallery img { height: 380px; }
+}
+
+@media (max-width: 600px) {
+  .intro .introphone { font-size: 17px; line-height: 1.55; }
 }

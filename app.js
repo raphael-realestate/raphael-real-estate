@@ -313,7 +313,7 @@ const SECTIONS = [
 const DESIGN1 = {
   title: 'Kolonos 1',
   dir: 'design1',
-  photos: ['p1','p2','p3','p4','p5','p6'],
+  photos: ['p5','p1','p6','p2','p3','p4'],
   altsKey: 'designAlt',
   altsTitle: 'Kolonos 1',
   eyebrowKey: 'designEyebrow',
@@ -326,7 +326,7 @@ const DESIGN1 = {
 const DESIGN2 = {
   title: 'Kolonos 2',
   dir: 'design2',
-  photos: ['p1','p2','p3','p4','p5','p6'],
+  photos: ['p4','p1','p2','p3','p5','p6'],
   altsKey: 'designAlt',
   altsTitle: 'Kolonos 2',
   eyebrowKey: 'designEyebrow',
@@ -365,7 +365,7 @@ const DESIGN4 = {
 const DESIGN5 = {
   title: 'Ano Petralona',
   dir: 'design5',
-  photos: ['p1','p2','p3','p4','p5','p6'],
+  photos: ['p2','p1','p3','p4','p5','p6'],
   altsKey: 'designAlt',
   altsTitle: 'Ano Petralona',
   eyebrowKey: 'designEyebrow',
@@ -378,7 +378,7 @@ const DESIGN5 = {
 const DESIGN6 = {
   title: 'Thiseio 1',
   dir: 'design6',
-  photos: ['p1','p2','p3','p4','p5','p6'],
+  photos: ['p6','p2','p1','p3','p4','p5'],
   altsKey: 'designAlt',
   altsTitle: 'Thiseio 1',
   eyebrowKey: 'designEyebrow',
@@ -417,7 +417,7 @@ const DESIGN8 = {
 const DESIGN9 = {
   title: 'Koukaki 1',
   dir: 'design9',
-  photos: ['p1','p2','p3','p4','p5','p6'],
+  photos: ['p2','p5','p1','p3','p4','p6'],
   altsKey: 'designAlt',
   altsTitle: 'Koukaki 1',
   eyebrowKey: 'designEyebrow',
@@ -430,7 +430,7 @@ const DESIGN9 = {
 const DESIGN10 = {
   title: 'Koukaki 2',
   dir: 'design10',
-  photos: ['p1','p2','p3','p4','p5','p6'],
+  photos: ['p5','p2','p3','p1','p4','p6'],
   altsKey: 'designAlt',
   altsTitle: 'Koukaki 2',
   eyebrowKey: 'designEyebrow',
@@ -453,7 +453,7 @@ const DESIGN11 = {
   ],
 };
 
-const DESIGNS = [DESIGN11, DESIGN3, DESIGN4, DESIGN9, DESIGN10, DESIGN1, DESIGN2, DESIGN5, DESIGN6, DESIGN7, DESIGN8];
+const DESIGNS = [DESIGN9, DESIGN6, DESIGN10, DESIGN5, DESIGN1, DESIGN2, DESIGN11, DESIGN3, DESIGN4, DESIGN7, DESIGN8];
 
 const T = {
   en: {

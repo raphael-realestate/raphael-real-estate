@@ -208,3 +208,12 @@ main > section > h2:first-child, main > section > h1:first-child { margin-top: 1
   .herotext { display: none; }
   .logo { height: 220px; border-radius: 0; }
 }
+
+/* Hero/opening section: no frame or panel */
+main > section.intro {
+  background: none;
+  border: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  padding: 8px 4px 12px;
+}

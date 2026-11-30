@@ -253,7 +253,8 @@ const DONE4 = {
 };
 
 const DONE5 = {
-  title: 'Koukaki',
+  title: 'Zacharitsa',
+  pos: [37.9665, 23.7246],
   dir: 'done5',
   photos: ['p4','p5','p3','p2','p1'],
   altsKey: 'done5alts',
@@ -428,11 +429,12 @@ const DESIGN9 = {
 };
 
 const DESIGN10 = {
-  title: 'Koukaki 2',
+  title: 'Misaraliotou',
+  pos: [37.9674, 23.7269],
   dir: 'design10',
   photos: ['p5','p2','p3','p1','p4','p6'],
   altsKey: 'designAlt',
-  altsTitle: 'Koukaki 2',
+  altsTitle: 'Misaraliotou',
   eyebrowKey: 'designEyebrow',
   noteKey: null,
   facts: l => [
@@ -493,11 +495,11 @@ const DESIGN14 = {
 };
 
 const DESIGN15 = {
-  title: 'Koukaki 3',
+  title: 'Zacharitsa',
   dir: 'design15',
   photos: ['p1','p2','p3','p4','p5','p6','p7','p8','p9','p10'],
   altsKey: 'designAlt',
-  altsTitle: 'Koukaki 3',
+  altsTitle: 'Zacharitsa',
   eyebrowKey: 'designEyebrow',
   noteKey: null,
   facts: l => [
@@ -1190,7 +1192,7 @@ function closeLightbox() { document.getElementById('lightbox').hidden = true; }
 
 // Locations map: neighbourhood-level markers only, never street addresses.
 const LOC_POINTS = [
-  ['Koukaki', 37.9635, 23.7213, 'bottom', [DESIGN9, DESIGN10, DESIGN15], [DONE5]],
+  ['Koukaki', 37.9635, 23.7213, 'bottom', [DESIGN9, DESIGN10], [DONE5]],
   ['Thiseio', 37.9750, 23.7171, 'top', [DESIGN6, DESIGN7], []],
   ['Filopappou', 37.9648, 23.7192, 'right', [DESIGN3, DESIGN4], []],
   ['Petralona', 37.9663, 23.7078, 'left', [DESIGN12], [], true],
@@ -1198,7 +1200,7 @@ const LOC_POINTS = [
   ['Kolonos', 37.9945, 23.7130, 'top', [DESIGN1, DESIGN2, DESIGN13], []],
   ['Pagrati', 37.9678, 23.7470, 'top', [DESIGN11, DESIGN14], []],
   ['Kolonaki', 37.9782, 23.7449, 'top', [DESIGN8], []],
-  ['Neos Kosmos', 37.9569, 23.7246, 'bottom', [DESIGN16], [DONE2, DONE4]],
+  ['Neos Kosmos', 37.9569, 23.7246, 'bottom', [], [DONE2, DONE4]],
   ['Kallithea', 37.9559, 23.7021, 'bottom', [], [DONE1]],
   ['Psyri', 37.9784, 23.7248, 'top', [], [DONE3]],
 ];
@@ -1224,18 +1226,24 @@ function initLocMap() {
     p[4].forEach(item => projects.push({ kind: 'design', view: 'designs', item }));
     p[5].forEach(item => projects.push({ kind: 'done', view: 'done', item }));
     if (p[6]) projects.push({ kind: 'dev', view: 'dev', anchor: 'devarticle', title: 'Petralona' });
-    const n = projects.length;
+    const ringed = projects.filter(pr => !(pr.item && pr.item.pos));
+    const n = ringed.length;
     const r = n === 1 ? 0 : n === 2 ? 0.0007 : 0.0010;
-    projects.forEach((pr, i) => {
-      const ang = -Math.PI / 2 + (2 * Math.PI * i) / n;
-      const lat = p[1] + r * Math.sin(ang);
-      const lon = p[2] + (r * Math.cos(ang)) / 0.79;
+    projects.forEach((pr) => {
+      let lat, lon;
+      if (pr.item && pr.item.pos) { lat = pr.item.pos[0]; lon = pr.item.pos[1]; }
+      else {
+        const ang = -Math.PI / 2 + (2 * Math.PI * ringed.indexOf(pr)) / n;
+        lat = p[1] + r * Math.sin(ang);
+        lon = p[2] + (r * Math.cos(ang)) / 0.79;
+      }
       let title = pr.title;
       let anchor = pr.anchor;
       if (pr.item) {
         const group = pr.kind === 'design' ? p[4] : p[5];
         const same = group.filter(x => x.title === pr.item.title);
         title = same.length > 1 ? pr.item.title + ' ' + (same.indexOf(pr.item) + 1) : pr.item.title;
+        if (pr.item.pos) title += ' (' + p[0] + ')';
         anchor = 'p-' + pr.item.dir;
       }
       const m = L.circleMarker([lat, lon], locDot(pr.kind)).addTo(locMap);

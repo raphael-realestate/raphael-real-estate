@@ -309,6 +309,151 @@ const SECTIONS = [
 ];
 
 
+const DESIGN1 = {
+  title: 'Kolonos 1',
+  dir: 'design1',
+  photos: ['p1','p2','p3','p4','p5','p6'],
+  altsKey: 'designAlt',
+  altsTitle: 'Kolonos 1',
+  eyebrowKey: 'designEyebrow',
+  noteKey: null,
+  facts: l => [
+    [l.fNeigh, 'Kolonos'],
+  ],
+};
+
+const DESIGN2 = {
+  title: 'Kolonos 2',
+  dir: 'design2',
+  photos: ['p1','p2','p3','p4','p5','p6'],
+  altsKey: 'designAlt',
+  altsTitle: 'Kolonos 2',
+  eyebrowKey: 'designEyebrow',
+  noteKey: null,
+  facts: l => [
+    [l.fNeigh, 'Kolonos'],
+  ],
+};
+
+const DESIGN3 = {
+  title: 'Filopappou, Small Apartment',
+  dir: 'design3',
+  photos: ['p1','p2','p3','p4','p5','p6'],
+  altsKey: 'designAlt',
+  altsTitle: 'Filopappou, Small Apartment',
+  eyebrowKey: 'designEyebrow',
+  noteKey: null,
+  facts: l => [
+    [l.fNeigh, 'Filopappou'],
+  ],
+};
+
+const DESIGN4 = {
+  title: 'Filopappou, Large Apartments',
+  dir: 'design4',
+  photos: ['p1','p2','p3','p4','p5','p6','p7'],
+  altsKey: 'designAlt',
+  altsTitle: 'Filopappou, Large Apartments',
+  eyebrowKey: 'designEyebrow',
+  noteKey: null,
+  facts: l => [
+    [l.fNeigh, 'Filopappou'],
+  ],
+};
+
+const DESIGN5 = {
+  title: 'Ano Petralona',
+  dir: 'design5',
+  photos: ['p1','p2','p3','p4','p5','p6'],
+  altsKey: 'designAlt',
+  altsTitle: 'Ano Petralona',
+  eyebrowKey: 'designEyebrow',
+  noteKey: null,
+  facts: l => [
+    [l.fNeigh, 'Ano Petralona'],
+  ],
+};
+
+const DESIGN6 = {
+  title: 'Thiseio 1',
+  dir: 'design6',
+  photos: ['p1','p2','p3','p4','p5','p6'],
+  altsKey: 'designAlt',
+  altsTitle: 'Thiseio 1',
+  eyebrowKey: 'designEyebrow',
+  noteKey: null,
+  facts: l => [
+    [l.fNeigh, 'Thiseio'],
+  ],
+};
+
+const DESIGN7 = {
+  title: 'Thiseio 2',
+  dir: 'design7',
+  photos: ['p1','p2','p3','p4','p5','p6','p7'],
+  altsKey: 'designAlt',
+  altsTitle: 'Thiseio 2',
+  eyebrowKey: 'designEyebrow',
+  noteKey: null,
+  facts: l => [
+    [l.fNeigh, 'Thiseio'],
+  ],
+};
+
+const DESIGN8 = {
+  title: 'Kolonaki',
+  dir: 'design8',
+  photos: ['p1','p2','p3','p4','p5'],
+  altsKey: 'designAlt',
+  altsTitle: 'Kolonaki',
+  eyebrowKey: 'designEyebrow',
+  noteKey: null,
+  facts: l => [
+    [l.fNeigh, 'Kolonaki'],
+  ],
+};
+
+const DESIGN9 = {
+  title: 'Koukaki 1',
+  dir: 'design9',
+  photos: ['p1','p2','p3','p4','p5','p6'],
+  altsKey: 'designAlt',
+  altsTitle: 'Koukaki 1',
+  eyebrowKey: 'designEyebrow',
+  noteKey: null,
+  facts: l => [
+    [l.fNeigh, 'Koukaki'],
+  ],
+};
+
+const DESIGN10 = {
+  title: 'Koukaki 2',
+  dir: 'design10',
+  photos: ['p1','p2','p3','p4','p5','p6'],
+  altsKey: 'designAlt',
+  altsTitle: 'Koukaki 2',
+  eyebrowKey: 'designEyebrow',
+  noteKey: null,
+  facts: l => [
+    [l.fNeigh, 'Koukaki'],
+  ],
+};
+
+const DESIGN11 = {
+  title: 'Pagrati',
+  dir: 'design11',
+  photos: ['p1','p2','p3','p4','p5','p6','p7'],
+  altsKey: 'designAlt',
+  altsTitle: 'Pagrati',
+  eyebrowKey: 'designEyebrow',
+  noteKey: null,
+  facts: l => [
+    [l.fNeigh, 'Pagrati'],
+  ],
+};
+
+const DESIGNS = [DESIGN11, DESIGN3, DESIGN4, DESIGN9, DESIGN10, DESIGN1, DESIGN2, DESIGN5, DESIGN6, DESIGN7, DESIGN8];
+
 const T = {
   en: {
     brandTag: 'Real estate in Athens',
@@ -380,6 +525,8 @@ const T = {
     doneHeading: 'Renovations by us',
     designsHeading: 'Designs by us',
     designsSoon: 'Design projects will be added here soon.',
+    designEyebrow: 'Design project',
+    designAlt: (n, i) => `${n}, photo ${i}`,
     devHeading: 'Projects in development',
     devEyebrow: 'Development project',
     fBuilding: 'Building',
@@ -493,6 +640,8 @@ const T = {
     doneHeading: 'שיפוצים שביצענו',
     designsHeading: 'עיצובים שעשינו',
     designsSoon: 'פרויקטי עיצוב יתווספו כאן בקרוב.',
+    designEyebrow: 'פרויקט עיצוב',
+    designAlt: (n, i) => `${n}, תמונה ${i}`,
     devHeading: 'פרויקטים בפיתוח',
     devEyebrow: 'פרויקט בפיתוח',
     fBuilding: 'בניין',
@@ -606,6 +755,8 @@ const T = {
     doneHeading: 'Ανακαινίσεις από εμάς',
     designsHeading: 'Σχεδιασμοί από εμάς',
     designsSoon: 'Τα έργα σχεδιασμού θα προστεθούν εδώ σύντομα.',
+    designEyebrow: 'Έργο σχεδιασμού',
+    designAlt: (n, i) => `${n}, φωτογραφία ${i}`,
     devHeading: 'Έργα σε εξέλιξη',
     devEyebrow: 'Έργο σε ανάπτυξη',
     fBuilding: 'Κτίριο',
@@ -719,6 +870,8 @@ const T = {
     doneHeading: 'Rénovations par nos soins',
     designsHeading: 'Designs par nos soins',
     designsSoon: 'Les projets de design seront ajoutés ici prochainement.',
+    designEyebrow: 'Projet de design',
+    designAlt: (n, i) => `${n}, photo ${i}`,
     devHeading: 'Projets en développement',
     devEyebrow: 'Projet en développement',
     fBuilding: 'Immeuble',
@@ -805,7 +958,7 @@ function render() {
       carousel.className = 'carousel';
       const track = document.createElement('div');
       track.className = 'track';
-      const altList = item.alts ? item.alts[lang] : t(item.altsKey);
+      const altList = item.alts ? item.alts[lang] : (typeof t(item.altsKey) === 'function' ? item.photos.map((_, i) => t(item.altsKey)(item.altsTitle, i + 1)) : t(item.altsKey));
       altList.forEach((alt, i) => {
         const img = document.createElement('img');
         img.src = 'photos/' + item.dir + '/' + item.photos[i] + '.jpg';
@@ -884,6 +1037,9 @@ function render() {
       requestAnimationFrame(() => updateCarButtons(ltrack));
     });
   });
+
+  const dsgn = document.getElementById('designs');
+  if (dsgn) { dsgn.innerHTML = ''; DESIGNS.forEach((item, idx) => { dsgn.appendChild(buildCard(item, idx)); }); }
 
   const dwrap = document.getElementById('done');
   dwrap.innerHTML = '';

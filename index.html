@@ -6,13 +6,13 @@
 <title>Raphael Real Estate | Homes and investments in central Athens</title>
 <meta name="description" content="Raphael Real Estate is an Athens brokerage. We help Greek and international buyers find, value and buy apartments in the city's central neighbourhoods.">
 <link rel="icon" type="image/png" href="photos/logo.png">
-<link rel="stylesheet" href="style.css?v=20261129-27">
+<link rel="stylesheet" href="style.css?v=20261130-29">
 </head>
 <body>
 <div class="page">
   <header class="hero">
-    <img src="photos/logo.png" alt="Raphael Real Estate logo" class="logo">
-    <div>
+    <picture><source media="(max-width: 600px)" srcset="photos/logo-mark.png"><img src="photos/logo.png" alt="Raphael Real Estate logo" class="logo"></picture>
+    <div class="herotext">
       <div class="brand">Raphael Real Estate</div>
       <div class="tag" data-i18n="brandTag"></div>
     </div>
@@ -47,10 +47,6 @@
     <p data-i18n="headerIntro"></p>
   </section>
 
-  <figure class="herofig">
-    <img src="photos/athens-hero.jpg" alt="" data-i18n-alt="heroAlt">
-    <figcaption data-i18n="credit"></figcaption>
-  </figure>
 
   <section>
     <h2 data-i18n="aboutHeading"></h2>
@@ -118,7 +114,7 @@
   <main id="view-designs" data-view-section="designs" hidden>
   <section>
     <h2 data-i18n="designsHeading"></h2>
-    <p data-i18n="designsSoon"></p>
+    <div id="designs"></div>
   </section>
   </main>
 
@@ -138,6 +134,6 @@
   <img id="lbimg" src="" alt="">
 </div>
 
-<script src="app.js?v=20261129-27"></script>
+<script src="app.js?v=20261130-29"></script>
 </body>
 </html>

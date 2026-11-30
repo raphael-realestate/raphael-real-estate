@@ -1,25 +1,30 @@
 :root {
-  --blue: #3b58a8;
-  --ink: #f2f3f5;
-  --ink2: #b9bdc7;
-  --hairline: #2a2d34;
-  --teal: #7fb8ad;
-  --card: #131417;
-  --field: #141518;
+  --blue: #3858AA;
+  --deep: #0A1C5C;
+  --navy: #0C2054;
+  --sky: #CDE4F8;
+  --ink: #ffffff;
+  --ink2: #CDE4F8;
+  --hairline: #3858AA;
+  --teal: #CDE4F8;
+  --card: #0A1C5C;
+  --field: #0C2054;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body {
+  background-image: radial-gradient(circle at 15% 10%, rgba(56,88,170,0.55), transparent 45%), radial-gradient(circle at 85% 60%, rgba(205,228,248,0.18), transparent 40%);
+  background-attachment: fixed;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   color: var(--ink);
-  background: #000000;
+  background: var(--navy);
   line-height: 1.55;
 }
 .page { max-width: 1040px; margin: 0 auto; padding: 24px 24px 48px; }
 @media (min-width: 768px) { .page { padding: 36px 36px 64px; } }
 
 .hero {
-  background: var(--blue);
+  background: var(--deep);
   border-radius: 20px;
   padding: 20px 24px;
   display: flex;
@@ -44,7 +49,7 @@ body {
   cursor: pointer;
   padding: 4px 12px;
 }
-.langbtns button.active { background: var(--teal); border-color: var(--teal); color: #0b0c0e; font-weight: 600; }
+.langbtns button.active { background: var(--teal); border-color: var(--teal); color: var(--navy); font-weight: 600; }
 
 h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 30px; letter-spacing: -0.02em; margin: 24px 0 8px; color: var(--ink); }
 @media (min-width: 768px) { h1 { font-size: 36px; } }
@@ -97,7 +102,7 @@ h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size
 .carbtn {
   position: absolute; top: 50%; transform: translateY(-50%);
   width: 40px; height: 40px; border-radius: 50%;
-  border: 1px solid var(--hairline); background: rgba(19,20,23,0.92);
+  border: 1px solid var(--hairline); background: rgba(10,28,92,0.92);
   font-size: 20px; line-height: 1; cursor: pointer; color: var(--ink);
 }
 .carbtn.prev { inset-inline-start: 8px; }
@@ -121,7 +126,7 @@ h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size
 
 .wa {
   display: inline-flex; align-items: center; gap: 8px;
-  background: var(--ink); color: #0b0c0e;
+  background: var(--sky); color: var(--navy);
   padding: 10px 18px; border-radius: 8px;
   text-decoration: none; font-size: 15px;
   margin-top: 4px;
@@ -179,3 +184,27 @@ h3.cat { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-
 
 .social { margin: 8px 0 24px; font-size: 13px; }
 .social a { color: var(--ink2); text-decoration: underline; display: inline-flex; align-items: center; gap: 6px; }
+
+/* Centered headings */
+h1, h2, h3, .cardtitle, h3.cat { text-align: center; }
+
+h1, h2, h3, .cardtitle, h3.cat { font-weight: 700; }
+
+/* Blurred section panels */
+main > section {
+  background: rgba(10, 28, 92, 0.45);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(205, 228, 248, 0.18);
+  border-radius: 20px;
+  padding: 8px 20px 20px;
+  margin-bottom: 20px;
+}
+main > section > h2:first-child, main > section > h1:first-child { margin-top: 16px; }
+
+/* Phone: big mark-only logo, no text */
+@media (max-width: 600px) {
+  .hero { justify-content: center; padding: 24px; }
+  .herotext { display: none; }
+  .logo { height: 160px; border-radius: 0; }
+}

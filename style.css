@@ -222,10 +222,11 @@ main > section.intro {
 html[lang="en"] h1, html[lang="en"] h2, html[lang="en"] h3, html[lang="en"] .cardtitle, html[lang="en"] #services .svcname { text-transform: uppercase; letter-spacing: 0.04em; }
 html[lang="en"] h1 { letter-spacing: 0.01em; }
 
-/* Phone-only changes */
+/* Phone edits, now applied on desktop too */
 .introphone, #services5, .menulang { display: none; }
-@media (max-width: 600px) {
-  .hero { background: none; border: none; padding: 8px 0 0; margin-bottom: 8px; }
+@media (min-width: 0px) {
+  .herotext { display: none; }
+  .hero { justify-content: center; background: none; border: none; padding: 8px 0 0; margin-bottom: 8px; }
   .logo { height: 200px; }
   .langrow { display: none; }
   .menulang { display: flex; gap: 8px; margin-top: 4px; }
@@ -257,3 +258,9 @@ html[lang="en"] #services5 .svcname { text-transform: uppercase; letter-spacing:
 .privpanel h2 { margin: 0 44px 12px 0; }
 .privpanel h3 { margin: 20px 0 6px; font-size: 16px; color: var(--ink); }
 .privpanel p { margin: 0; line-height: 1.55; font-size: 15px; color: var(--ink2); }
+
+@media (min-width: 601px) {
+  #services5 .svc { flex: 0 0 150px; }
+  .devgallery { grid-template-columns: 1fr; }
+  .devgallery img { height: 380px; }
+}

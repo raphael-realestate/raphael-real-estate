@@ -1256,3 +1256,14 @@ if (location.hash === '#privacy') openPrivacy();
   document.addEventListener('pointercancel', end);
   document.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
 })();
+
+(function () {
+  const l = document.getElementById('logohome');
+  if (!l) return;
+  const lbl = { en: 'Raphael Real Estate, home', el: 'Raphael Real Estate, αρχική', fr: 'Raphael Real Estate, accueil' };
+  const orig = render;
+  l.addEventListener('click', e => { e.preventDefault(); setView('home'); });
+  l.setAttribute('aria-label', lbl[lang] || lbl.en);
+  document.getElementById('langbtns').addEventListener('click', () => l.setAttribute('aria-label', lbl[lang] || lbl.en));
+  document.getElementById('menupanel').addEventListener('click', () => l.setAttribute('aria-label', lbl[lang] || lbl.en));
+})();

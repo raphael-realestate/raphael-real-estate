@@ -398,3 +398,6 @@ h3.cat { white-space: pre-line; font-size: 26px; line-height: 1.25; margin: 36px
 /* "I'm interested" button on sale and rent listing cards */
 .interest { display: block; text-align: center; margin-top: 16px; padding: 12px 18px; border-radius: 10px; background: var(--sky); color: var(--navy); font-weight: 700; font-size: 15px; text-decoration: none; }
 @media (max-width: 600px) { .interest { margin-top: 12px; padding: 10px 14px; font-size: 14px; } }
+
+/* Desktop: smaller opening image */
+@media (min-width: 768px) { .intro .atmos { max-width: 100%; aspect-ratio: 21 / 9; } }

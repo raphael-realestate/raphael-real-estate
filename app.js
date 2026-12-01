@@ -56,14 +56,14 @@ const SALE_SHEET = [
   { hood: 'Kallithea', price: 75000, slug: 'sale01', size: 28, floor: '2', beds: 'studio', outdoor: 'balcony', renovated: 1, estRent: 400 },
   { hood: 'Gizi', price: 78000, slug: 'sale02', size: 54, floor: 'G', beds: '1', estRent: 450 },
   { hood: 'Exarchia', price: 105000, slug: 'sale10', size: 40, floor: 'SB', beds: '1', outdoor: 'yard', renovated: 1 },
-  { hood: 'Metaxourgeio', price: 109000, slug: 'sale03', size: 45, floor: '5', outdoor: 'balcony', estRent: 650, renovated: 1 },
+  { hood: 'Metaxourgeio', price: 109000, slug: 'sale03', size: 45, floor: '5', beds: '1', outdoor: 'balcony', estRent: 650, renovated: 1 },
   { hood: 'Kypseli', price: 128500, size: 42, floor: '2', beds: '1', renovated: 1 },
   { hood: 'Kypseli', price: 130000, size: 49, floor: 'G', slug: 'sale04', outdoor: 'balcony', renovated: 1 },
   { hood: 'Kypseli', price: 130000, slug: 'sale11', size: 49, floor: 'RG', beds: '1', outdoor: 'balcony', renovated: 1 },
   { hood: 'Egaleo', price: 138000, slug: 'sale05', size: 37, floor: '1', beds: 'studio', outdoor: 'balcony', renovated: 1 },
   { hood: 'Kypseli', price: 145000, slug: 'sale12', size: 70, floor: '3', beds: '2', outdoor: 'balcony', renovated: 0 },
   { hood: 'Kypseli', price: 149000, slug: 'sale06', size: 66, floor: '3', beds: '1', outdoor: 'balcony', renovated: 0 },
-  { hood: 'Pagrati', price: 149000, slug: 'sale07', size: 30, floor: '2', beds: 'studio', outdoor: 'balcony', furnished: 'yes', estRent: 650, renovated: 1 },
+  { hood: 'Pagrati', price: 149000, slug: 'sale07', size: 30, floor: '2', beds: 'studio', outdoor: 'balcony', furnished: 'yes', estRent: 650, renovated: 2 },
   { hood: 'Zografou', price: 180000, slug: 'sale13', size: 97, floor: '3', beds: '3', outdoor: 'balcony', renovated: 0 },
   { hood: 'Exarchia', price: 250000, slug: 'sale09', size: 48, floor: '2', beds: '1', renovated: 1 },
 ];
@@ -100,9 +100,9 @@ const OUTDOOR_LABELS = {
   fr: { balcony: 'Balcon', yard: 'Cour', '2balcony': '2 balcons', roof: 'Toit-terrasse avec balcon' },
 };
 const CONDITION_LABELS = {
-  en: { 1: 'Renovated', 0: 'Not renovated' },
-  el: { 1: 'Ανακαινισμένο', 0: 'Μη ανακαινισμένο' },
-  fr: { 1: 'Rénové', 0: 'Non rénové' },
+  en: { 1: 'Renovated', 0: 'Not renovated', 2: 'New built (2024)' },
+  el: { 1: 'Ανακαινισμένο', 0: 'Μη ανακαινισμένο', 2: 'Νεόδμητο (2024)' },
+  fr: { 1: 'Rénové', 0: 'Non rénové', 2: 'Neuf (2024)' },
 };
 const FURNISHED_LABELS = {
   en: { yes: 'Furnished', half: 'Partly furnished', no: 'Unfurnished' },

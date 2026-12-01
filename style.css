@@ -133,7 +133,6 @@ h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size
 }
 .wa::after { content: " \2197"; }
 
-.closing { color: var(--ink2); font-size: 13px; margin-top: 48px; }
 
 .lightbox[hidden] { display: none; }
 .lightbox {
@@ -343,3 +342,4 @@ h3.cat { white-space: pre-line; font-size: 26px; line-height: 1.25; margin: 36px
 .locpop-h { font-size: 15px; margin-bottom: 8px; }
 .locgo { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 8px; border: none; cursor: pointer; background: #CDE4F8; color: #0A1C5C; }
 .locgo:active { opacity: .8; }
+.social:has(#igLink) { margin-top: 48px; }

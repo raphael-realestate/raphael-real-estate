@@ -281,16 +281,17 @@ const DONE6 = {
   ],
 };
 
+const byPrice = arr => arr.slice().sort((a, b) => a.price - b.price);
 const SECTIONS = [
   {
     headingKey: 'listingsHeading',
     target: 'listings-sale',
     groups: [
-      { titleKey: 'catA', items: [LISTINGS[1]].concat(SALE_ITEMS.filter(x => x.price <= 150000)) },
-      { titleKey: 'catB', items: [LISTINGS[2], LISTINGS[0]].concat(SALE_ITEMS.filter(x => x.price > 150000 && x.price <= 250000)) },
+      { titleKey: 'catA', items: byPrice([Object.assign(LISTINGS[1], { price: 150000 })].concat(SALE_ITEMS.filter(x => x.price <= 150000))) },
+      { titleKey: 'catB', items: byPrice([Object.assign(LISTINGS[2], { price: 190000 }), Object.assign(LISTINGS[0], { price: 220000 })].concat(SALE_ITEMS.filter(x => x.price > 150000 && x.price <= 250000))) },
       {
         titleKey: 'catC',
-        items: BUILD_SHEET.map(e => ({
+        items: BUILD_SHEET.slice().sort((a, b) => a.price - b.price).map(e => ({
           title: e.hood, dir: e.slug, photos: SHEET_PHOTOS[e.slug] || [], alts: PHOTO_ALTS[e.slug], eyebrowKey: 'buildEyebrow', noteKey: null, facts: sheetFacts(e, 'build'),
         })),
       },
@@ -302,7 +303,7 @@ const SECTIONS = [
     groups: [
       {
         titleKey: null,
-        items: RENT_SHEET.map(e => ({
+        items: RENT_SHEET.slice().sort((a, b) => a.rent - b.rent).map(e => ({
           title: e.hood, dir: e.slug, photos: SHEET_PHOTOS[e.slug] || [], alts: PHOTO_ALTS[e.slug], eyebrowKey: 'rentEyebrow', noteKey: null, facts: sheetFacts(e, 'rent'),
         })),
       },
@@ -674,7 +675,6 @@ const T = {
     privLink: "Privacy and cookies",
     privTitle: "Privacy and Cookies",
     privClose: "Close",
-    closing: 'Listed 29 Nov 2026. More properties are being added.',
     instagram: 'Instagram',
   },
   el: {
@@ -828,7 +828,6 @@ const T = {
     privLink: "Απόρρητο και cookies",
     privTitle: "Απόρρητο και Cookies",
     privClose: "Κλείσιμο",
-    closing: 'Δημοσιεύτηκε στις 29 Νοε 2026. Περισσότερα ακίνητα προστίθενται.',
     instagram: 'Instagram',
   },
   fr: {
@@ -982,7 +981,6 @@ const T = {
     privLink: "Confidentialité et cookies",
     privTitle: "Confidentialité et cookies",
     privClose: "Fermer",
-    closing: 'Publié le 29 nov. 2026. D’autres biens arrivent.',
     instagram: 'Instagram',
   },
 };

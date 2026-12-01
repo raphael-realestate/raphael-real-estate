@@ -646,7 +646,7 @@ const T = {
     cpSub: 'Tell us what you are looking for. We reply fast.',
     cpAdi: 'Adi, Greece',
     cpGuy: 'Guy, Greece',
-    cpGuyWa: 'Guy, WhatsApp (Israel)',
+    cpGuyWa: 'Guy, Viber',
     cpEmail: 'Email',
     cpEmailNote: 'Company address',
     cpFollow: 'Follow us',
@@ -692,8 +692,8 @@ const T = {
     how4t: 'Manage',
     how4b: 'Long-term property management, so you can own it from anywhere.',
     contactHeading: 'Talk to us',
-    contactBody: 'Tell us what you are looking for, or ask about a listing, and we will reply on WhatsApp.',
-    contactButton: 'Chat on WhatsApp',
+    contactBody: 'Tell us what you are looking for, or ask about a listing, and we will reply on Viber.',
+    contactButton: 'Chat on Viber',
     phoneLabel: 'Phone',
     callButton: 'Call us',
     consentText: "We love cookies, how about you?",
@@ -828,7 +828,7 @@ const T = {
     cpSub: 'Πείτε μας τι ψάχνετε. Απαντάμε γρήγορα.',
     cpAdi: 'Adi, Ελλάδα',
     cpGuy: 'Guy, Ελλάδα',
-    cpGuyWa: 'Guy, WhatsApp (Ισραήλ)',
+    cpGuyWa: 'Guy, Viber',
     cpEmail: 'Email',
     cpEmailNote: 'Διεύθυνση της εταιρείας',
     cpFollow: 'Ακολουθήστε μας',
@@ -874,8 +874,8 @@ const T = {
     how4t: 'Διαχείριση',
     how4b: 'Μακροπρόθεσμη διαχείριση ακινήτων, ώστε να έχετε το ακίνητο από όπου κι αν βρίσκεστε.',
     contactHeading: 'Μιλήστε μαζί μας',
-    contactBody: 'Πείτε μας τι ψάχνετε ή ρωτήστε για ένα ακίνητο και θα απαντήσουμε στο WhatsApp.',
-    contactButton: 'Συνομιλία στο WhatsApp',
+    contactBody: 'Πείτε μας τι ψάχνετε ή ρωτήστε για ένα ακίνητο και θα απαντήσουμε στο Viber.',
+    contactButton: 'Συνομιλία στο Viber',
     phoneLabel: 'Τηλέφωνο',
     callButton: 'Καλέστε μας',
     consentText: "Αγαπάμε τα cookies, εσύ;",
@@ -1010,7 +1010,7 @@ const T = {
     cpSub: 'Dites-nous ce que vous cherchez. Nous répondons vite.',
     cpAdi: 'Adi, Grèce',
     cpGuy: 'Guy, Grèce',
-    cpGuyWa: 'Guy, WhatsApp (Israël)',
+    cpGuyWa: 'Guy, Viber',
     cpEmail: 'E-mail',
     cpEmailNote: 'Adresse de la société',
     cpFollow: 'Suivez-nous',
@@ -1056,8 +1056,8 @@ const T = {
     how4t: 'Gérer',
     how4b: 'Gestion locative et immobilière à long terme, pour posséder depuis n’importe où.',
     contactHeading: 'Parlez-nous',
-    contactBody: 'Dites-nous ce que vous cherchez ou posez une question sur un bien, nous répondons sur WhatsApp.',
-    contactButton: 'Discuter sur WhatsApp',
+    contactBody: 'Dites-nous ce que vous cherchez ou posez une question sur un bien, nous répondons sur Viber.',
+    contactButton: 'Discuter sur Viber',
     phoneLabel: 'Téléphone',
     callButton: 'Appelez-nous',
     consentText: "On adore les cookies, et vous ?",
@@ -1162,7 +1162,7 @@ function render() {
     return card;
   }
 
-  const WA_NUMBER = '972507555439';
+  const VIBER_URL = 'viber://chat?number=%2B306947778955';
   const INTEREST = {
     en: { btn: "I'm interested", apt: (h, p) => 'Hi! I saw the listing for the apartment in ' + h + ' at the price ' + p + ", I'd love to hear more details.", bldg: (h, p) => 'Hi! I saw the listing for the building in ' + h + ' at the price ' + p + ", I'd love to hear more details." },
     el: { btn: 'Ενδιαφέρομαι', apt: (h, p) => 'Γεια σας! Είδα την αγγελία για το διαμέρισμα στην περιοχή ' + h + ' με τιμή ' + p + ', θα ήθελα να μάθω περισσότερες λεπτομέρειες.', bldg: (h, p) => 'Γεια σας! Είδα την αγγελία για το κτίριο στην περιοχή ' + h + ' με τιμή ' + p + ', θα ήθελα να μάθω περισσότερες λεπτομέρειες.' },
@@ -1175,8 +1175,7 @@ function render() {
     const L = INTEREST[lang];
     const a = document.createElement('a');
     a.className = 'interest';
-    a.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(L[kind](hood, price));
-    a.target = '_blank'; a.rel = 'noopener';
+    a.href = VIBER_URL;
     a.textContent = L.btn;
     card.appendChild(a);
   }
@@ -1488,7 +1487,7 @@ window.PRIV = {
  "en": [
   [
    "Who we are",
-   "The controller of your data is Raphael Group. To contact us about your data, message us on WhatsApp using the link in the Contact section of this site."
+   "The controller of your data is Raphael Group. To contact us about your data, message us on Viber using the link in the Contact section of this site."
   ],
   [
    "What we collect",
@@ -1504,7 +1503,7 @@ window.PRIV = {
   ],
   [
    "Who receives data",
-   "Google (Google Ireland Ltd), our analytics provider, only if you accept. Data may be processed outside the EU under the safeguards Google applies (such as standard contractual clauses). The WhatsApp and Instagram links on this site lead to services run by Meta, which have their own privacy policies. If you click them, they handle your data, not us."
+   "Google (Google Ireland Ltd), our analytics provider, only if you accept. Data may be processed outside the EU under the safeguards Google applies (such as standard contractual clauses). The Viber and Instagram links on this site lead to services run by Meta, which have their own privacy policies. If you click them, they handle your data, not us."
   ],
   [
    "Map on the home page",
@@ -1512,7 +1511,7 @@ window.PRIV = {
   ],
   [
    "Your rights",
-   "You can ask us for access to your data, correction, deletion, restriction, objection and portability, and you can withdraw consent at any time. Withdrawing does not affect what happened before. Contact us on WhatsApp to use these rights."
+   "You can ask us for access to your data, correction, deletion, restriction, objection and portability, and you can withdraw consent at any time. Withdrawing does not affect what happened before. Contact us on Viber to use these rights."
   ],
   [
    "Complaints",
@@ -1526,7 +1525,7 @@ window.PRIV = {
  "el": [
   [
    "Ποιοι είμαστε",
-   "Υπεύθυνος επεξεργασίας των δεδομένων σας είναι η Raphael Group. Για θέματα που αφορούν τα δεδομένα σας, στείλτε μας μήνυμα στο WhatsApp από τον σύνδεσμο στην ενότητα Επικοινωνία του ιστότοπου."
+   "Υπεύθυνος επεξεργασίας των δεδομένων σας είναι η Raphael Group. Για θέματα που αφορούν τα δεδομένα σας, στείλτε μας μήνυμα στο Viber από τον σύνδεσμο στην ενότητα Επικοινωνία του ιστότοπου."
   ],
   [
    "Τι συλλέγουμε",
@@ -1542,7 +1541,7 @@ window.PRIV = {
   ],
   [
    "Ποιος λαμβάνει δεδομένα",
-   "Η Google (Google Ireland Ltd), ο πάροχος analytics, μόνο αν αποδεχτείτε. Τα δεδομένα μπορεί να υποβάλλονται σε επεξεργασία εκτός ΕΕ με τις εγγυήσεις που εφαρμόζει η Google (π.χ. τυποποιημένες συμβατικές ρήτρες). Οι σύνδεσμοι WhatsApp και Instagram οδηγούν σε υπηρεσίες της Meta, με δική τους πολιτική απορρήτου. Αν τους ανοίξετε, τα δεδομένα σας τα χειρίζονται εκείνες, όχι εμείς."
+   "Η Google (Google Ireland Ltd), ο πάροχος analytics, μόνο αν αποδεχτείτε. Τα δεδομένα μπορεί να υποβάλλονται σε επεξεργασία εκτός ΕΕ με τις εγγυήσεις που εφαρμόζει η Google (π.χ. τυποποιημένες συμβατικές ρήτρες). Οι σύνδεσμοι Viber και Instagram οδηγούν σε υπηρεσίες της Meta, με δική τους πολιτική απορρήτου. Αν τους ανοίξετε, τα δεδομένα σας τα χειρίζονται εκείνες, όχι εμείς."
   ],
   [
    "Χάρτης στην αρχική σελίδα",
@@ -1550,7 +1549,7 @@ window.PRIV = {
   ],
   [
    "Τα δικαιώματά σας",
-   "Μπορείτε να ζητήσετε πρόσβαση, διόρθωση, διαγραφή, περιορισμό, εναντίωση και φορητότητα των δεδομένων σας, και να ανακαλέσετε τη συγκατάθεσή σας οποιαδήποτε στιγμή. Η ανάκληση δεν επηρεάζει ό,τι έγινε πριν. Για να ασκήσετε τα δικαιώματά σας, επικοινωνήστε μαζί μας στο WhatsApp."
+   "Μπορείτε να ζητήσετε πρόσβαση, διόρθωση, διαγραφή, περιορισμό, εναντίωση και φορητότητα των δεδομένων σας, και να ανακαλέσετε τη συγκατάθεσή σας οποιαδήποτε στιγμή. Η ανάκληση δεν επηρεάζει ό,τι έγινε πριν. Για να ασκήσετε τα δικαιώματά σας, επικοινωνήστε μαζί μας στο Viber."
   ],
   [
    "Καταγγελίες",
@@ -1564,7 +1563,7 @@ window.PRIV = {
  "fr": [
   [
    "Qui nous sommes",
-   "Le responsable du traitement de vos données est Raphael Group. Pour toute question sur vos données, écrivez-nous sur WhatsApp via le lien de la section Contact de ce site."
+   "Le responsable du traitement de vos données est Raphael Group. Pour toute question sur vos données, écrivez-nous sur Viber via le lien de la section Contact de ce site."
   ],
   [
    "Ce que nous collectons",
@@ -1580,7 +1579,7 @@ window.PRIV = {
   ],
   [
    "Qui reçoit les données",
-   "Google (Google Ireland Ltd), notre prestataire d’analyse, uniquement si vous acceptez. Les données peuvent être traitées hors de l’UE avec les garanties appliquées par Google (par exemple des clauses contractuelles types). Les liens WhatsApp et Instagram mènent à des services de Meta, qui ont leur propre politique de confidentialité. Si vous les ouvrez, ce sont eux qui traitent vos données, pas nous."
+   "Google (Google Ireland Ltd), notre prestataire d’analyse, uniquement si vous acceptez. Les données peuvent être traitées hors de l’UE avec les garanties appliquées par Google (par exemple des clauses contractuelles types). Les liens Viber et Instagram mènent à des services de Meta, qui ont leur propre politique de confidentialité. Si vous les ouvrez, ce sont eux qui traitent vos données, pas nous."
   ],
   [
    "Carte de la page d’accueil",
@@ -1588,7 +1587,7 @@ window.PRIV = {
   ],
   [
    "Vos droits",
-   "Vous pouvez demander l’accès, la rectification, l’effacement, la limitation, l’opposition et la portabilité de vos données, et retirer votre consentement à tout moment. Le retrait n’affecte pas ce qui s’est passé avant. Pour exercer ces droits, contactez-nous sur WhatsApp."
+   "Vous pouvez demander l’accès, la rectification, l’effacement, la limitation, l’opposition et la portabilité de vos données, et retirer votre consentement à tout moment. Le retrait n’affecte pas ce qui s’est passé avant. Pour exercer ces droits, contactez-nous sur Viber."
   ],
   [
    "Réclamation",

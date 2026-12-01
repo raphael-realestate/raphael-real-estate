@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://raphael-realestate.com/sitemap.xml

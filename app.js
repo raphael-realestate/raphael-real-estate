@@ -1195,9 +1195,9 @@ function closeLightbox() { document.getElementById('lightbox').hidden = true; }
 // Locations map: neighbourhood-level markers only, never street addresses.
 const LOC_POINTS = [
   ['Koukaki', 37.9635, 23.7213, 'bottom', [DESIGN9, DESIGN10], [DONE5]],
-  ['Thiseio', 37.9750, 23.7171, 'top', [DESIGN6, DESIGN7], []],
+  ['Thiseio', 37.9750, 23.7171, 'left', [DESIGN6, DESIGN7], []],
   ['Filopappou', 37.9648, 23.7192, 'right', [DESIGN3, DESIGN4], []],
-  ['Petralona', 37.9663, 23.7078, 'left', [DESIGN12], [], true],
+  ['Petralona', 37.9663, 23.7078, 'bottom', [DESIGN12], [], true],
   ['Ano Petralona', 37.9683, 23.7115, 'top', [DESIGN5], [DONE6]],
   ['Kolonos', 37.9945, 23.7130, 'top', [DESIGN1, DESIGN2, DESIGN13], []],
   ['Pagrati', 37.9678, 23.7470, 'top', [DESIGN11, DESIGN14], []],
@@ -1221,7 +1221,7 @@ function locDot(kind) {
 function initLocMap() {
   const el = document.getElementById('locmap');
   if (!el || typeof L === 'undefined') return;
-  locMap = L.map(el, { scrollWheelZoom: false, attributionControl: true });
+  locMap = L.map(el, { scrollWheelZoom: false, attributionControl: true, zoomSnap: 0.1 });
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '&copy; OpenStreetMap contributors' }).addTo(locMap);
   LOC_POINTS.forEach(p => {
     const projects = [];
@@ -1260,12 +1260,23 @@ function initLocMap() {
         return box;
       }, { className: 'locpopup', closeButton: false, offset: [0, -4], autoPanPadding: [30, 30] });
     });
-    L.marker([p[1] + (n > 1 ? 0.0026 : 0.0016), p[2]], {
+    const dir = p[3] || 'top';
+    const offV = n > 1 ? 0.0026 : 0.0016, offH = (n > 1 ? 0.0034 : 0.0024) / 0.79;
+    const lpos = dir === 'bottom' ? [p[1] - offV + 0.0006, p[2]] : dir === 'left' ? [p[1], p[2] - offH] : dir === 'right' ? [p[1], p[2] + offH] : [p[1] + offV, p[2]];
+    L.marker(lpos, {
       interactive: false, keyboard: false,
-      icon: L.divIcon({ className: 'locname', html: '<span>' + p[0] + '</span>', iconSize: [0, 0] }),
+      icon: L.divIcon({ className: 'locname ln-' + dir, html: '<span>' + p[0] + '</span>', iconSize: [0, 0] }),
     }).addTo(locMap);
   });
-  locMap.fitBounds(LOC_POINTS.map(p => [p[1], p[2]]), { padding: [50, 50], maxZoom: 14 });
+  const fitLoc = () => {
+    locMap.invalidateSize();
+    const nar = el.clientWidth < 600;
+    locMap.fitBounds(LOC_POINTS.map(p => [p[1], p[2]]), { paddingTopLeft: [nar ? 62 : 60, 64], paddingBottomRight: [nar ? 82 : 60, 52], maxZoom: 14, animate: false });
+  };
+  fitLoc();
+  window.addEventListener('load', fitLoc);
+  window.addEventListener('resize', fitLoc);
+  setTimeout(fitLoc, 600);
 }
 initLocMap();
 
@@ -1390,6 +1401,10 @@ window.PRIV = {
    "Google (Google Ireland Ltd), our analytics provider, only if you accept. Data may be processed outside the EU under the safeguards Google applies (such as standard contractual clauses). The WhatsApp and Instagram links on this site lead to services run by Meta, which have their own privacy policies. If you click them, they handle your data, not us."
   ],
   [
+   "Map on the home page",
+   "The map on the home page shows map tiles from OpenStreetMap (OpenStreetMap Foundation). When the map loads, your browser contacts their servers and sends your IP address and browser details, so they can deliver the tiles. This happens even if you decline analytics cookies. We do not receive this data. Their policy: https://osmfoundation.org/wiki/Privacy_Policy"
+  ],
+  [
    "Your rights",
    "You can ask us for access to your data, correction, deletion, restriction, objection and portability, and you can withdraw consent at any time. Withdrawing does not affect what happened before. Contact us on WhatsApp to use these rights."
   ],
@@ -1424,6 +1439,10 @@ window.PRIV = {
    "Η Google (Google Ireland Ltd), ο πάροχος analytics, μόνο αν αποδεχτείτε. Τα δεδομένα μπορεί να υποβάλλονται σε επεξεργασία εκτός ΕΕ με τις εγγυήσεις που εφαρμόζει η Google (π.χ. τυποποιημένες συμβατικές ρήτρες). Οι σύνδεσμοι WhatsApp και Instagram οδηγούν σε υπηρεσίες της Meta, με δική τους πολιτική απορρήτου. Αν τους ανοίξετε, τα δεδομένα σας τα χειρίζονται εκείνες, όχι εμείς."
   ],
   [
+   "Χάρτης στην αρχική σελίδα",
+   "Ο χάρτης στην αρχική σελίδα εμφανίζει πλακίδια χάρτη από το OpenStreetMap (OpenStreetMap Foundation). Όταν φορτώνει ο χάρτης, ο browser σας επικοινωνεί με τους διακομιστές τους και στέλνει τη διεύθυνση IP και στοιχεία του browser σας, ώστε να παραδοθούν τα πλακίδια. Αυτό γίνεται ακόμη κι αν απορρίψετε τα cookies analytics. Εμείς δεν λαμβάνουμε αυτά τα δεδομένα. Η πολιτική τους: https://osmfoundation.org/wiki/Privacy_Policy"
+  ],
+  [
    "Τα δικαιώματά σας",
    "Μπορείτε να ζητήσετε πρόσβαση, διόρθωση, διαγραφή, περιορισμό, εναντίωση και φορητότητα των δεδομένων σας, και να ανακαλέσετε τη συγκατάθεσή σας οποιαδήποτε στιγμή. Η ανάκληση δεν επηρεάζει ό,τι έγινε πριν. Για να ασκήσετε τα δικαιώματά σας, επικοινωνήστε μαζί μας στο WhatsApp."
   ],
@@ -1456,6 +1475,10 @@ window.PRIV = {
   [
    "Qui reçoit les données",
    "Google (Google Ireland Ltd), notre prestataire d’analyse, uniquement si vous acceptez. Les données peuvent être traitées hors de l’UE avec les garanties appliquées par Google (par exemple des clauses contractuelles types). Les liens WhatsApp et Instagram mènent à des services de Meta, qui ont leur propre politique de confidentialité. Si vous les ouvrez, ce sont eux qui traitent vos données, pas nous."
+  ],
+  [
+   "Carte de la page d’accueil",
+   "La carte de la page d’accueil affiche des tuiles OpenStreetMap (OpenStreetMap Foundation). Au chargement de la carte, votre navigateur contacte leurs serveurs et envoie votre adresse IP et des informations sur le navigateur, afin de recevoir les tuiles. Cela se produit même si vous refusez les cookies d’analyse. Nous ne recevons pas ces données. Leur politique : https://osmfoundation.org/wiki/Privacy_Policy"
   ],
   [
    "Vos droits",

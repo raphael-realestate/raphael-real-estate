@@ -351,3 +351,35 @@ h3.cat { white-space: pre-line; font-size: 26px; line-height: 1.25; margin: 36px
 .social:has(#igLink) { margin-top: 48px; }
 .phoneline { margin: 12px 0 0; font-size: 15px; color: var(--ink2); }
 .phoneline a { color: var(--ink); text-decoration: underline; }
+
+/* Clear spacing between stacked project cards (phone and desktop) */
+#view-designs .card, #view-done .card, #view-dev .card { margin: 0 0 22px; }
+#view-designs .card:last-child, #view-done .card:last-child, #view-dev .card:last-child { margin-bottom: 0; }
+@media (max-width: 600px) { #view-designs .card, #view-done .card, #view-dev .card { margin-bottom: 28px; } }
+
+/* Featured projects and How we work (home page) */
+.featsub { text-align: center; color: var(--ink2); margin: -4px 0 20px; }
+.feat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.fcard { display: block; position: relative; border: 1px solid var(--hairline); border-radius: 16px; overflow: hidden; background: var(--card); color: var(--ink); text-decoration: none; }
+.fcard .fim { display: block; aspect-ratio: 4 / 3; background-size: cover; background-position: center; }
+.fcard .ftx { display: block; padding: 14px 18px 18px; }
+.fcard .ftag { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #CDE4F8; }
+.fcard .fname { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 22px; margin: 4px 0 6px; }
+.fcard .fgo { display: block; font-size: 14px; color: #CDE4F8; }
+.fcard .farrow { display: none; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.step { background: var(--card); border: 1px solid var(--hairline); border-radius: 16px; padding: 20px; }
+.step i { font: 400 32px Georgia, serif; color: #3858AA; font-style: normal; }
+.step h3 { font-size: 18px; margin: 6px 0; text-align: left; text-transform: none; letter-spacing: 0; font-weight: 400; }
+.step p { margin: 0; color: var(--ink2); font-size: 14px; }
+@media (max-width: 600px) {
+  .feat { grid-template-columns: 1fr; gap: 14px; }
+  .fcard { display: flex; align-items: center; gap: 14px; padding: 8px; border-radius: 14px; }
+  .fcard .fim { width: 92px; height: 76px; aspect-ratio: auto; flex: none; border-radius: 10px; }
+  .fcard .ftx { padding: 0; flex: 1; min-width: 0; }
+  .fcard .fgo { display: none; }
+  .fcard .ftag { font-size: 10px; }
+  .fcard .fname { font-size: 18px; margin: 2px 0 0; }
+  .fcard .farrow { display: block; color: #CDE4F8; font-size: 22px; padding-right: 8px; }
+  .steps { grid-template-columns: 1fr; }
+}

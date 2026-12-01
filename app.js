@@ -535,7 +535,7 @@ const T = {
     navDev: 'Projects in development',
     headerTitle: 'Homes and investments in central Athens',
     headerFact: 'Athens, Greece',
-    headerIntro: 'Raphael Real Estate is a real estate development company in Greece, focusing on Athens and the surrounding area. With us everything is simple and personal: tell us what you are looking for and we will guide you along the way.',
+    headerIntro: 'Raphael Group is a real estate development company in Greece, focusing on Athens and the surrounding area. With us everything is simple and personal: tell us what you are looking for and we will guide you along the way.',
     heroAlt: 'The Acropolis of Athens seen from Philopappos Hill',
     credit: 'Acropolis from Philopappos Hill. Photo: A.Savin, CC BY-SA 3.0, via Wikimedia Commons.',
     listingsHeading: 'For sale',
@@ -629,7 +629,7 @@ const T = {
     devCapToday: 'The building today',
     comingSoon: 'Details coming soon.',
     servicesHeading: 'What we do',
-    introPhone: 'Raphael Real Estate is a real estate development company in Greece, focusing on Athens and the surrounding area. With us everything is simple and personal: tell us what you are looking for and we will guide you along the way.',
+    introPhone: 'Raphael Group is a real estate development company in Greece, focusing on Athens and the surrounding area. With us everything is simple and personal: tell us what you are looking for and we will guide you along the way.',
     services5: [
       { name: 'Hospitality and residential development', view: 'dev' },
       { name: 'Deal sourcing for investors', view: 'sale' },
@@ -689,7 +689,7 @@ const T = {
     navDev: 'Έργα σε εξέλιξη',
     headerTitle: 'Κατοικίες και επενδύσεις στο κέντρο της Αθήνας',
     headerFact: 'Αθήνα, Ελλάδα',
-    headerIntro: 'Η Raphael Real Estate είναι εταιρεία ανάπτυξης ακινήτων στην Ελλάδα, με επίκεντρο την Αθήνα και τα περίχωρα. Μαζί μας όλα είναι απλά και προσωπικά: πείτε μας τι ψάχνετε και θα σας καθοδηγήσουμε στην πορεία.',
+    headerIntro: 'Η Raphael Group είναι εταιρεία ανάπτυξης ακινήτων στην Ελλάδα, με επίκεντρο την Αθήνα και τα περίχωρα. Μαζί μας όλα είναι απλά και προσωπικά: πείτε μας τι ψάχνετε και θα σας καθοδηγήσουμε στην πορεία.',
     heroAlt: 'Η Ακρόπολη της Αθήνας από τον λόφο του Φιλοπάππου',
     credit: 'Η Ακρόπολη από τον λόφο του Φιλοπάππου. Φωτογραφία: A.Savin, CC BY-SA 3.0, Wikimedia Commons.',
     listingsHeading: 'Προς πώληση',
@@ -783,7 +783,7 @@ const T = {
     devCapToday: 'Το κτίριο σήμερα',
     comingSoon: 'Λεπτομέρειες σύντομα.',
     servicesHeading: 'Τι κάνουμε',
-    introPhone: 'Η Raphael Real Estate είναι εταιρεία ανάπτυξης ακινήτων στην Ελλάδα, με επίκεντρο την Αθήνα και τα περίχωρα. Μαζί μας όλα είναι απλά και προσωπικά: πείτε μας τι ψάχνετε και θα σας καθοδηγήσουμε στην πορεία.',
+    introPhone: 'Η Raphael Group είναι εταιρεία ανάπτυξης ακινήτων στην Ελλάδα, με επίκεντρο την Αθήνα και τα περίχωρα. Μαζί μας όλα είναι απλά και προσωπικά: πείτε μας τι ψάχνετε και θα σας καθοδηγήσουμε στην πορεία.',
     services5: [
       { name: 'Ανάπτυξη έργων φιλοξενίας και κατοικίας', view: 'dev' },
       { name: 'Εντοπισμός ευκαιριών για επενδυτές', view: 'sale' },
@@ -843,7 +843,7 @@ const T = {
     navDev: 'Projets en développement',
     headerTitle: 'Logements et investissements au centre d’Athènes',
     headerFact: 'Athènes, Grèce',
-    headerIntro: 'Raphael Real Estate est une société de développement immobilier en Grèce, centrée sur Athènes et sa région. Avec nous, tout est simple et personnel : dites-nous ce que vous cherchez et nous vous guiderons tout au long du chemin.',
+    headerIntro: 'Raphael Group est une société de développement immobilier en Grèce, centrée sur Athènes et sa région. Avec nous, tout est simple et personnel : dites-nous ce que vous cherchez et nous vous guiderons tout au long du chemin.',
     heroAlt: 'L’Acropole d’Athènes vue de la colline de Philopappos',
     credit: 'L’Acropole vue de la colline de Philopappos. Photo : A.Savin, CC BY-SA 3.0, Wikimedia Commons.',
     listingsHeading: 'À vendre',
@@ -937,7 +937,7 @@ const T = {
     devCapToday: 'L’immeuble aujourd’hui',
     comingSoon: 'Détails à venir.',
     servicesHeading: 'Ce que nous faisons',
-    introPhone: 'Raphael Real Estate est une société de développement immobilier en Grèce, centrée sur Athènes et sa région. Avec nous, tout est simple et personnel : dites-nous ce que vous cherchez et nous vous guiderons tout au long du chemin.',
+    introPhone: 'Raphael Group est une société de développement immobilier en Grèce, centrée sur Athènes et sa région. Avec nous, tout est simple et personnel : dites-nous ce que vous cherchez et nous vous guiderons tout au long du chemin.',
     services5: [
       { name: 'Développement hôtelier et résidentiel', view: 'dev' },
       { name: 'Recherche d’opportunités pour investisseurs', view: 'sale' },
@@ -1372,7 +1372,7 @@ window.PRIV = {
  "en": [
   [
    "Who we are",
-   "The controller of your data is Raphael Real Estate. To contact us about your data, message us on WhatsApp using the link in the Contact section of this site."
+   "The controller of your data is Raphael Group. To contact us about your data, message us on WhatsApp using the link in the Contact section of this site."
   ],
   [
    "What we collect",
@@ -1406,7 +1406,7 @@ window.PRIV = {
  "el": [
   [
    "Ποιοι είμαστε",
-   "Υπεύθυνος επεξεργασίας των δεδομένων σας είναι η Raphael Real Estate. Για θέματα που αφορούν τα δεδομένα σας, στείλτε μας μήνυμα στο WhatsApp από τον σύνδεσμο στην ενότητα Επικοινωνία του ιστότοπου."
+   "Υπεύθυνος επεξεργασίας των δεδομένων σας είναι η Raphael Group. Για θέματα που αφορούν τα δεδομένα σας, στείλτε μας μήνυμα στο WhatsApp από τον σύνδεσμο στην ενότητα Επικοινωνία του ιστότοπου."
   ],
   [
    "Τι συλλέγουμε",
@@ -1440,7 +1440,7 @@ window.PRIV = {
  "fr": [
   [
    "Qui nous sommes",
-   "Le responsable du traitement de vos données est Raphael Real Estate. Pour toute question sur vos données, écrivez-nous sur WhatsApp via le lien de la section Contact de ce site."
+   "Le responsable du traitement de vos données est Raphael Group. Pour toute question sur vos données, écrivez-nous sur WhatsApp via le lien de la section Contact de ce site."
   ],
   [
    "Ce que nous collectons",
@@ -1512,7 +1512,7 @@ if (location.hash === '#privacy') openPrivacy();
 (function () {
   const l = document.getElementById('logohome');
   if (!l) return;
-  const lbl = { en: 'Raphael Real Estate, home', el: 'Raphael Real Estate, αρχική', fr: 'Raphael Real Estate, accueil' };
+  const lbl = { en: 'Raphael Group, home', el: 'Raphael Group, αρχική', fr: 'Raphael Group, accueil' };
   const orig = render;
   l.addEventListener('click', e => { e.preventDefault(); setView('home'); });
   l.setAttribute('aria-label', lbl[lang] || lbl.en);

@@ -1032,6 +1032,7 @@ function render() {
       const altList = item.alts ? item.alts[lang] : (typeof t(item.altsKey) === 'function' ? item.photos.map((_, i) => t(item.altsKey)(item.altsTitle, i + 1)) : t(item.altsKey));
       altList.forEach((alt, i) => {
         const img = document.createElement('img');
+        img.loading = 'lazy'; img.decoding = 'async';
         img.src = 'photos/' + item.dir + '/' + item.photos[i] + '.jpg';
         img.alt = alt;
         img.addEventListener('click', () => openLightbox(img.src, img.alt));

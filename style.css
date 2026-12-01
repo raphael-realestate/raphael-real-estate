@@ -383,3 +383,14 @@ h3.cat { white-space: pre-line; font-size: 26px; line-height: 1.25; margin: 36px
   .fcard .farrow { display: block; color: #CDE4F8; font-size: 22px; padding-right: 8px; }
   .steps { grid-template-columns: 1fr; }
 }
+
+/* Contact block: centered, three buttons (WhatsApp, Call, Instagram) */
+.contactblock { text-align: center; }
+.contactblock p { text-align: center; }
+.cbtns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 18px; }
+.cbtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 10px; text-decoration: none; font-size: 15px; font-weight: 600; margin: 0; }
+.cbtn.wa { background: var(--sky); color: var(--navy); }
+.cbtn.call, .cbtn.ig { background: transparent; color: #CDE4F8; border: 1px solid #CDE4F8; }
+.cbtn.call::after, .cbtn.ig::after { content: none; }
+.contactblock .phoneline { margin-top: 16px; text-align: center; }
+@media (max-width: 600px) { .cbtns { flex-direction: column; align-items: stretch; } .cbtn { width: 100%; } }

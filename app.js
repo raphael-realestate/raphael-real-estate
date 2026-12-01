@@ -641,6 +641,16 @@ const T = {
     ],
     navManage: 'Property management',
     navInvest: 'Investor guidance',
+    navContact: 'Contact',
+    cpHeading: 'Contact',
+    cpSub: 'Tell us what you are looking for. We reply fast.',
+    cpAdi: 'Adi, Greece',
+    cpGuy: 'Guy, Greece',
+    cpGuyWa: 'Guy, WhatsApp (Israel)',
+    cpEmail: 'Email',
+    cpEmailNote: 'Company address',
+    cpFollow: 'Follow us',
+    cpPhone: 'Phone',
     atmosAlt: 'A bright, warmly styled Athens apartment designed by our team',
     manageHeading: 'Property management',
     manageIntro: 'We look after your Athens property so you can own it from anywhere. From finding the right tenant to handling everyday issues, one local team stays in touch with everyone involved.',
@@ -813,6 +823,16 @@ const T = {
     ],
     navManage: 'Διαχείριση ακινήτων',
     navInvest: 'Καθοδήγηση επενδυτών',
+    navContact: 'Επικοινωνία',
+    cpHeading: 'Επικοινωνία',
+    cpSub: 'Πείτε μας τι ψάχνετε. Απαντάμε γρήγορα.',
+    cpAdi: 'Adi, Ελλάδα',
+    cpGuy: 'Guy, Ελλάδα',
+    cpGuyWa: 'Guy, WhatsApp (Ισραήλ)',
+    cpEmail: 'Email',
+    cpEmailNote: 'Διεύθυνση της εταιρείας',
+    cpFollow: 'Ακολουθήστε μας',
+    cpPhone: 'Τηλέφωνο',
     atmosAlt: 'Φωτεινό διαμέρισμα στην Αθήνα με ζεστό styling, σχεδιασμένο από την ομάδα μας',
     manageHeading: 'Διαχείριση ακινήτων',
     manageIntro: 'Φροντίζουμε το ακίνητό σας στην Αθήνα ώστε να το κατέχετε από οπουδήποτε. Από την εύρεση του κατάλληλου ενοικιαστή έως τα καθημερινά ζητήματα, μία τοπική ομάδα επικοινωνεί με όλους τους εμπλεκόμενους.',
@@ -985,6 +1005,16 @@ const T = {
     ],
     navManage: 'Gestion immobilière',
     navInvest: 'Accompagnement des investisseurs',
+    navContact: 'Contact',
+    cpHeading: 'Contact',
+    cpSub: 'Dites-nous ce que vous cherchez. Nous répondons vite.',
+    cpAdi: 'Adi, Grèce',
+    cpGuy: 'Guy, Grèce',
+    cpGuyWa: 'Guy, WhatsApp (Israël)',
+    cpEmail: 'E-mail',
+    cpEmailNote: 'Adresse de la société',
+    cpFollow: 'Suivez-nous',
+    cpPhone: 'Téléphone',
     atmosAlt: 'Un appartement lumineux d’Athènes, décoré avec chaleur par notre équipe',
     manageHeading: 'Gestion immobilière',
     manageIntro: 'Nous prenons soin de votre bien à Athènes pour que vous puissiez le posséder de n’importe où. De la recherche du bon locataire aux imprévus du quotidien, une équipe locale reste en contact avec tous les intervenants.',
@@ -1374,7 +1404,7 @@ function setView(v, fromHistory) {
 }
 
 // Browser Back/Forward move between site pages (each page is pushed onto the history).
-const SITE_VIEWS = ['home', 'sale', 'done', 'designs', 'dev', 'manage', 'invest'];
+const SITE_VIEWS = ['home', 'sale', 'done', 'designs', 'dev', 'manage', 'invest', 'contact'];
 window.addEventListener('popstate', () => {
   if (location.hash === '#privacy') return;
   const h = location.hash.slice(1);

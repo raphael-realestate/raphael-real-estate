@@ -401,3 +401,18 @@ h3.cat { white-space: pre-line; font-size: 26px; line-height: 1.25; margin: 36px
 
 /* Desktop: smaller opening image */
 @media (min-width: 768px) { .intro .atmos { max-width: 100%; aspect-ratio: 21 / 9; } }
+
+/* Contact page */
+.contactpage { text-align: center; }
+.cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; text-align: start; }
+.ccard { background: rgba(10,17,36,.7); border: 1px solid rgba(88,118,200,.3); border-radius: 16px; padding: 18px 20px; }
+.ccard small { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #CDE4F8; margin-bottom: 6px; }
+.ccard > a:not(.cbtn) { display: block; font-family: Georgia, serif; font-size: 20px; color: #fff; text-decoration: none; overflow-wrap: anywhere; }
+.ccard > a:not(.cbtn)::after { content: none; }
+.ccard > span { display: block; color: #9db0d0; font-size: 13px; margin-top: 2px; }
+.ccard.full { grid-column: 1 / -1; }
+.csoc { display: flex; gap: 12px; margin-top: 12px; }
+.csoc a { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; border: 1px solid #CDE4F8; color: #CDE4F8; border-radius: 12px; padding: 12px 6px; text-decoration: none; font-weight: 700; font-size: 15px; }
+.csoc a::after { content: none; }
+.cpwa { margin-top: 14px; display: flex; width: 100%; }
+@media (max-width: 700px) { .cgrid { grid-template-columns: 1fr; } .csoc { gap: 8px; } .csoc a { font-size: 14px; } }

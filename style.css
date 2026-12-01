@@ -349,3 +349,5 @@ h3.cat { white-space: pre-line; font-size: 26px; line-height: 1.25; margin: 36px
 .locgo { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 8px; border: none; cursor: pointer; background: #CDE4F8; color: #0A1C5C; }
 .locgo:active { opacity: .8; }
 .social:has(#igLink) { margin-top: 48px; }
+.phoneline { margin: 12px 0 0; font-size: 15px; color: var(--ink2); }
+.phoneline a { color: var(--ink); text-decoration: underline; }

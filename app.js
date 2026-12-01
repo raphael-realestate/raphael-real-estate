@@ -1132,6 +1132,25 @@ function render() {
     return card;
   }
 
+  const WA_NUMBER = '972507555439';
+  const INTEREST = {
+    en: { btn: "I'm interested", apt: (h, p) => 'Hi! I saw the listing for the apartment in ' + h + ' at the price ' + p + ", I'd love to hear more details.", bldg: (h, p) => 'Hi! I saw the listing for the building in ' + h + ' at the price ' + p + ", I'd love to hear more details." },
+    el: { btn: 'Ενδιαφέρομαι', apt: (h, p) => 'Γεια σας! Είδα την αγγελία για το διαμέρισμα στην περιοχή ' + h + ' με τιμή ' + p + ', θα ήθελα να μάθω περισσότερες λεπτομέρειες.', bldg: (h, p) => 'Γεια σας! Είδα την αγγελία για το κτίριο στην περιοχή ' + h + ' με τιμή ' + p + ', θα ήθελα να μάθω περισσότερες λεπτομέρειες.' },
+    fr: { btn: 'Ça m\u2019intéresse', apt: (h, p) => 'Bonjour ! J\u2019ai vu l\u2019annonce de l\u2019appartement à ' + h + ' au prix de ' + p + ', j\u2019aimerais en savoir plus.', bldg: (h, p) => 'Bonjour ! J\u2019ai vu l\u2019annonce de l\u2019immeuble à ' + h + ' au prix de ' + p + ', j\u2019aimerais en savoir plus.' },
+  };
+  function addInterest(card, item, kind) {
+    const rows = item.facts(T[lang]);
+    const hood = rows[0][1];
+    const price = rows[rows.length - 1][1];
+    const L = INTEREST[lang];
+    const a = document.createElement('a');
+    a.className = 'interest';
+    a.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(L[kind](hood, price));
+    a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = L.btn;
+    card.appendChild(a);
+  }
+
   SECTIONS.forEach(sec => {
     const wrap = document.getElementById(sec.target);
     wrap.innerHTML = '';
@@ -1151,7 +1170,7 @@ function render() {
       scroller.className = 'lscroll';
       const ltrack = document.createElement('div');
       ltrack.className = 'ltrack';
-      grp.items.forEach((item, idx) => { ltrack.appendChild(buildCard(item, idx)); });
+      grp.items.forEach((item, idx) => { const c = buildCard(item, idx); addInterest(c, item, grp.titleKey === 'catC' ? 'bldg' : 'apt'); ltrack.appendChild(c); });
       const lprev = document.createElement('button');
       lprev.type = 'button'; lprev.className = 'carbtn prev'; lprev.setAttribute('aria-label', 'Previous listing');
       lprev.innerHTML = '&#8249;';

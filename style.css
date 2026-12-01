@@ -394,3 +394,7 @@ h3.cat { white-space: pre-line; font-size: 26px; line-height: 1.25; margin: 36px
 .cbtn.call::after, .cbtn.ig::after { content: none; }
 .contactblock .phoneline { margin-top: 16px; text-align: center; }
 @media (max-width: 600px) { .cbtns { flex-direction: column; align-items: stretch; } .cbtn { width: 100%; } }
+
+/* "I'm interested" button on sale and rent listing cards */
+.interest { display: block; text-align: center; margin-top: 16px; padding: 12px 18px; border-radius: 10px; background: var(--sky); color: var(--navy); font-weight: 700; font-size: 15px; text-decoration: none; }
+@media (max-width: 600px) { .interest { margin-top: 12px; padding: 10px 14px; font-size: 14px; } }

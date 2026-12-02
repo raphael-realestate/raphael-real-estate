@@ -1095,7 +1095,7 @@ function render() {
     b.classList.toggle('active', b.dataset.lang === lang);
   });
 
-  function buildCard(item, idx) {
+  function buildCard(item, idx, linkable) {
     const card = document.createElement('article');
     card.className = 'card';
 
@@ -1108,7 +1108,16 @@ function render() {
 
     const title = document.createElement('h3');
     title.className = 'cardtitle';
-    title.textContent = item.title;
+    if (linkable) {
+      const ta = document.createElement('a');
+      ta.href = propUrl(item.dir); ta.target = '_blank'; ta.rel = 'noopener'; ta.textContent = item.title;
+      title.appendChild(ta);
+      card.classList.add('linkable');
+      card.addEventListener('click', e => {
+        if (e.target.closest('img, button, a')) return;
+        window.open(propUrl(item.dir), '_blank', 'noopener');
+      });
+    } else title.textContent = item.title;
     card.appendChild(title);
 
     if (item.photos.length) {
@@ -1202,7 +1211,18 @@ function render() {
       scroller.className = 'lscroll';
       const ltrack = document.createElement('div');
       ltrack.className = 'ltrack';
-      grp.items.forEach((item, idx) => { const c = buildCard(item, idx); addInterest(c, item, grp.titleKey === 'catC' ? 'bldg' : 'apt'); ltrack.appendChild(c); });
+      grp.items.forEach((item, idx) => {
+        const kind = grp.titleKey === 'catC' ? 'bldg' : 'apt';
+        const c = buildCard(item, idx, true); addInterest(c, item, kind); ltrack.appendChild(c);
+        if (PROP_ID && item.dir === PROP_ID) {
+          const pb = document.getElementById('prop-body');
+          const pc = buildCard(item, 0, false); addInterest(pc, item, kind);
+          pb.innerHTML = ''; pb.appendChild(pc);
+          document.title = item.title + ' | Raphael Group';
+          const back = document.getElementById('prop-back');
+          if (back) back.href = location.pathname + (lang !== 'en' ? '?lang=' + lang : '') + '#sale';
+        }
+      });
       const lprev = document.createElement('button');
       lprev.type = 'button'; lprev.className = 'carbtn prev'; lprev.setAttribute('aria-label', 'Previous listing');
       lprev.innerHTML = '&#8249;';
@@ -1291,12 +1311,25 @@ function updateAllCarButtons() {
   document.querySelectorAll('.track, .ltrack').forEach(updateCarButtons);
 }
 
-function openLightbox(src, alt) {
+function openLightbox(src, alt, link) {
   const lb = document.getElementById('lightbox');
   const img = document.getElementById('lbimg');
   img.src = src; img.alt = alt;
+  const cap = document.getElementById('lbcap');
+  if (cap) {
+    if (link) { cap.href = link; cap.textContent = alt + ' \u2197'; cap.hidden = false; }
+    else { cap.hidden = true; cap.removeAttribute('href'); }
+  }
   lb.hidden = false;
 }
+function propUrl(slug) {
+  return location.pathname + '?p=' + encodeURIComponent(slug) + (lang !== 'en' ? '&lang=' + lang : '');
+}
+function cleanSearch() {
+  const q = new URLSearchParams(location.search); q.delete('p');
+  const s = q.toString(); return s ? '?' + s : '';
+}
+const PROP_ID = new URLSearchParams(location.search).get('p');
 function closeLightbox() { document.getElementById('lightbox').hidden = true; }
 
 
@@ -1391,7 +1424,7 @@ initLocMap();
 function setView(v, fromHistory) {
   if (!fromHistory) {
     const cur = (history.state && history.state.view) || 'home';
-    if (cur !== v) history.pushState({ view: v }, '', location.pathname + location.search + (v === 'home' ? '' : '#' + v));
+    if (cur !== v) history.pushState({ view: v }, '', location.pathname + cleanSearch() + (v === 'home' ? '' : '#' + v));
   }
   document.querySelectorAll('[data-view-section]').forEach(m => { m.hidden = m.dataset.viewSection !== v; });
   const dev = document.getElementById('devarticle');
@@ -1415,7 +1448,8 @@ window.addEventListener('popstate', () => {
 });
 (function () {
   const h = location.hash.slice(1);
-  const v = SITE_VIEWS.includes(h) ? h : 'home';
+  const hasProp = PROP_ID && document.getElementById('prop-body').firstElementChild;
+  const v = hasProp ? 'prop' : (SITE_VIEWS.includes(h) ? h : 'home');
   history.replaceState({ view: v }, '', location.href);
   if (v !== 'home') setView(v, true);
 })();
@@ -1442,6 +1476,7 @@ window.addEventListener('load', updateAllCarButtons);
 window.addEventListener('resize', updateAllCarButtons);
 
 render();
+if (PROP_ID && document.getElementById('prop-body').firstElementChild) { history.replaceState({ view: 'prop' }, '', location.href); setView('prop', true); }
 
 if (!SHOW_DESIGNS) { document.querySelectorAll('[data-view="designs"], #view-designs').forEach(e => e.remove()); }
 

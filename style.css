@@ -416,3 +416,10 @@ h3.cat { white-space: pre-line; font-size: 26px; line-height: 1.25; margin: 36px
 .csoc a::after { content: none; }
 .cpwa { margin-top: 14px; display: flex; width: 100%; }
 @media (max-width: 700px) { .cgrid { grid-template-columns: 1fr; } .csoc { gap: 8px; } .csoc a { font-size: 14px; } }
+
+.propback { margin: 18px 0 8px; }
+.propback a { color: #9db8e8; text-decoration: none; }
+#prop-body .card { max-width: 560px; }
+
+.card.linkable { cursor: pointer; }
+.card.linkable .cardtitle a { color: inherit; text-decoration: none; }

@@ -75,7 +75,7 @@ const RENT_SHEET = [
   { hood: 'Koukaki', rent: 500, size: 35, beds: '1', floor: '3', furnished: 'half', outdoor: 'balcony' },
   { hood: 'Ambelokipi', rent: 750, size: 60, beds: '1', floor: 'G', furnished: 'no' },
   { hood: 'Ambelokipi', rent: 1000, size: 60, beds: '1', floor: 'G', furnished: 'no', outdoor: 'yard' },
-  { hood: 'Ambelokipi', rent: 1350, size: 86, beds: '2', floor: '2', furnished: 'no', outdoor: 'balcony' },
+  { hood: 'Ambelokipi', rent: 1350, slug: 'rent06', size: 86, beds: '2', floor: '2', furnished: 'no', outdoor: 'balcony' },
 ];
 
 const BUILD_SHEET = [
@@ -169,6 +169,7 @@ const SHEET_PHOTOS = {
   sale13: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9'],
   rent02: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'],
   rent03: ['1-p1', '2-p2', '3-p3', '4-p4', '5-p5', '6-p6', '7-p7', '8-p8', '9-p9', '10-p10', '11-p11', '12-p12', '13-p13', '14-p14', '15-p15', '16-p16'],
+  rent06: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10', 'p11', 'p12', 'p13', 'p14', 'p15', 'p16', 'p17', 'p18'],
   bldg01: ['p1', 'p2', 'p3', 'p4'],
   bldg02: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'],
 };
@@ -188,7 +189,7 @@ const PHOTO_ALTS = {
 };
 
 const GENERIC_ALT = { en: 'Apartment photo', el: 'Φωτογραφία διαμερίσματος', fr: 'Photo de l’appartement' };
-['sale10', 'sale11', 'sale12', 'sale13'].forEach(k => {
+['sale10', 'sale11', 'sale12', 'sale13', 'rent06'].forEach(k => {
   PHOTO_ALTS[k] = {};
   Object.keys(GENERIC_ALT).forEach(lg => { PHOTO_ALTS[k][lg] = SHEET_PHOTOS[k].map((_, i) => GENERIC_ALT[lg] + ' ' + (i + 1)); });
 });

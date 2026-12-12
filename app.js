@@ -156,7 +156,7 @@ function sheetFacts(e, kind) {
 
 const SHEET_PHOTOS = {
   sale02: ['p1', 'p2', 'p3', 'p4'],
-  sale03: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'],
+  sale03: ['3-gallery-20261212-01', '4-gallery-20261212-02', '5-gallery-20261212-03', '6-gallery-20261212-04', '7-gallery-20261212-05', '8-gallery-20261212-06', '9-gallery-20261212-07', '10-gallery-20261212-08', '11-gallery-20261212-09', '12-gallery-20261212-10'],
   sale04: ['p1', 'p2', 'p3', 'p4'],
   sale01: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7'],
   sale05: ['p1', 'p2', 'p3'],
@@ -175,7 +175,7 @@ const SHEET_PHOTOS = {
 };
 const PHOTO_ALTS = {
   sale02: {"en": ["Living room", "Kitchen", "Bathroom", "Hallway"], "el": ["Σαλόνι", "Κουζίνα", "Μπάνιο", "Διάδρομος"], "fr": ["Salon", "Cuisine", "Salle de bain", "Couloir"]},
-  sale03: {"en": ["Living room", "Bedroom", "TV and storage wall", "Kitchen", "View from the balcony", "Balcony at dusk"], "el": ["Σαλόνι", "Υπνοδωμάτιο", "Τοίχος τηλεόρασης και αποθήκευσης", "Κουζίνα", "Θέα από το μπαλκόνι", "Το μπαλκόνι το σούρουπο"], "fr": ["Salon", "Chambre", "Meuble TV et rangements", "Cuisine", "Vue depuis le balcon", "Le balcon au crépuscule"]},
+  sale03: {"en": ["Terrace under the awning", "Living room with blue shelving and terrace doors", "Living room with sofa and coffee table", "Living room facing the entrance", "Kitchen with a window and dark cabinets", "Bedroom with access to the terrace", "Bathroom with shower and washing machine", "Bedroom with built-in wardrobes", "Terrace with table and chairs", "Open terrace and rooftop view"], "el": ["Βεράντα κάτω από την τέντα", "Σαλόνι με μπλε ράφια και μπαλκονόπορτες", "Σαλόνι με καναπέ και τραπεζάκι", "Σαλόνι με θέα προς την είσοδο", "Κουζίνα με παράθυρο και σκούρα ντουλάπια", "Υπνοδωμάτιο με πρόσβαση στη βεράντα", "Μπάνιο με ντους και πλυντήριο", "Υπνοδωμάτιο με εντοιχισμένες ντουλάπες", "Βεράντα με τραπέζι και καρέκλες", "Ανοιχτή βεράντα με θέα στις στέγες"], "fr": ["Terrasse sous le store", "Séjour avec étagères bleues et portes donnant sur la terrasse", "Séjour avec canapé et table basse", "Séjour vu vers l’entrée", "Cuisine avec fenêtre et placards foncés", "Chambre avec accès à la terrasse", "Salle de bain avec douche et lave-linge", "Chambre avec placards intégrés", "Terrasse avec table et chaises", "Terrasse ouverte avec vue sur les toits"]},
   sale04: {"en": ["Living room with the balcony", "Entrance hall", "Room with balcony", "Bathroom"], "el": ["Σαλόνι με το μπαλκόνι", "Χολ εισόδου", "Δωμάτιο με μπαλκόνι", "Μπάνιο"], "fr": ["Salon avec le balcon", "Hall d’entrée", "Chambre avec balcon", "Salle de bain"]},
   sale01: {"en": ["Living room with open kitchen", "Living room", "Kitchen", "Room", "Bathroom", "Balcony", "Building entrance lobby"], "el": ["Σαλόνι με ανοιχτή κουζίνα", "Σαλόνι", "Κουζίνα", "Δωμάτιο", "Μπάνιο", "Μπαλκόνι", "Είσοδος πολυκατοικίας"], "fr": ["Séjour avec cuisine ouverte", "Séjour", "Cuisine", "Pièce", "Salle de bain", "Balcon", "Hall d’entrée de l’immeuble"]},
   sale05: {"en": ["Kitchen", "Bathroom", "Residents gym"], "el": ["Κουζίνα", "Μπάνιο", "Γυμναστήριο κατοίκων"], "fr": ["Cuisine", "Salle de bain", "Salle de sport des résidents"]},

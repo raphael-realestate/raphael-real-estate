@@ -290,7 +290,7 @@ const SECTIONS = [
     headingKey: 'listingsHeading',
     target: 'listings-sale',
     groups: [
-      { titleKey: 'catA', items: byPrice([Object.assign(LISTINGS[1], { price: 150000 })].concat(SALE_ITEMS.filter(x => x.price <= 150000))) },
+      { titleKey: 'catA', items: byPrice([Object.assign(LISTINGS[1], { price: 140000 })].concat(SALE_ITEMS.filter(x => x.price <= 150000))) },
       { titleKey: 'catB', items: byPrice([Object.assign(LISTINGS[2], { price: 190000 }), Object.assign(LISTINGS[0], { price: 220000 })].concat(SALE_ITEMS.filter(x => x.price > 150000 && x.price <= 250000))) },
       {
         titleKey: 'catC',
@@ -577,7 +577,7 @@ const T = {
       'Private backyard with a rattan bench',
       'Backyard seating corner with two rattan chairs',
     ],
-    l2floor: 'Ground', l2size: '55 m²', l2price: '€150,000',
+    l2floor: 'Ground', l2size: '55 m²', l2price: '€140,000',
     l2note: 'Very close to the metro. The whole building has been renovated, inside and out. Fully furnished, with a fully private backyard, storage inside the apartment and 2 air conditioners. Currently rented at €600 per month.',
     l3eyebrow: 'Apartment in Kallithea',
     l3alts: [
@@ -759,7 +759,7 @@ const T = {
       'Ιδιωτική πίσω αυλή με παγκάκι rattan',
       'Γωνιά καθιστικού στην αυλή με δύο πολυθρόνες',
     ],
-    l2floor: 'Ισόγειο', l2size: '55 τ.μ.', l2price: '150.000 €',
+    l2floor: 'Ισόγειο', l2size: '55 τ.μ.', l2price: '140.000 €',
     l2note: 'Πολύ κοντά στο μετρό. Ολόκληρο το κτίριο έχει ανακαινιστεί, εσωτερικά και εξωτερικά. Πλήρως επιπλωμένο, με πλήρως ιδιωτική πίσω αυλή, αποθήκη μέσα στο διαμέρισμα και 2 κλιματιστικά. Ενοικιάζεται ήδη έναντι 600 € τον μήνα.',
     l3eyebrow: 'Διαμέρισμα στην Καλλιθέα',
     l3alts: [
@@ -941,7 +941,7 @@ const T = {
       'Cour arrière privative avec banc en rotin',
       'Coin salon de la cour avec deux fauteuils en rotin',
     ],
-    l2floor: 'Rez-de-chaussée', l2size: '55 m²', l2price: '150 000 €',
+    l2floor: 'Rez-de-chaussée', l2size: '55 m²', l2price: '140 000 €',
     l2note: 'Très proche du métro. L’immeuble entier a été rénové, intérieur et extérieur. Entièrement meublé, avec une cour arrière entièrement privative, un rangement dans l’appartement et 2 climatiseurs. Actuellement loué 600 € par mois.',
     l3eyebrow: 'Appartement à Kallithea',
     l3alts: [

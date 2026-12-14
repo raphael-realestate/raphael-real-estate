@@ -81,7 +81,7 @@ const RENT_SHEET = [
 const BUILD_SHEET = [
   { hood: 'Pagrati', price: 450000, slug: 'bldg01', size: 200, floors: 'G+1' },
   { hood: 'Exarchia', price: 4000000, slug: 'bldg02', size: 815, floors: '4' },
-  { hood: 'Sepolia', price: 500000, size: 450 },
+  { hood: 'Sepolia', price: 500000, slug: 'bldg03', size: 450 },
 ];
 
 const FLOOR_LABELS = {
@@ -172,8 +172,10 @@ const SHEET_PHOTOS = {
   rent06: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10', 'p11', 'p12', 'p13', 'p14', 'p15', 'p16', 'p17', 'p18'],
   bldg01: ['p1', 'p2', 'p3', 'p4'],
   bldg02: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'],
+  bldg03: ['1-sepolia-facade-redacted'],
 };
 const PHOTO_ALTS = {
+  bldg03: { en: ['Facade of the building in Sepolia'], el: ['Πρόσοψη του κτιρίου στα Σεπόλια'], fr: ['Façade de l’immeuble à Sepolia'] },
   sale02: {"en": ["Living room", "Kitchen", "Bathroom", "Hallway"], "el": ["Σαλόνι", "Κουζίνα", "Μπάνιο", "Διάδρομος"], "fr": ["Salon", "Cuisine", "Salle de bain", "Couloir"]},
   sale03: {"en": ["Terrace under the awning", "Living room with blue shelving and terrace doors", "Living room with sofa and coffee table", "Living room facing the entrance", "Kitchen with a window and dark cabinets", "Bedroom with access to the terrace", "Bathroom with shower and washing machine", "Bedroom with built-in wardrobes", "Terrace with table and chairs", "Open terrace and rooftop view"], "el": ["Βεράντα κάτω από την τέντα", "Σαλόνι με μπλε ράφια και μπαλκονόπορτες", "Σαλόνι με καναπέ και τραπεζάκι", "Σαλόνι με θέα προς την είσοδο", "Κουζίνα με παράθυρο και σκούρα ντουλάπια", "Υπνοδωμάτιο με πρόσβαση στη βεράντα", "Μπάνιο με ντους και πλυντήριο", "Υπνοδωμάτιο με εντοιχισμένες ντουλάπες", "Βεράντα με τραπέζι και καρέκλες", "Ανοιχτή βεράντα με θέα στις στέγες"], "fr": ["Terrasse sous le store", "Séjour avec étagères bleues et portes donnant sur la terrasse", "Séjour avec canapé et table basse", "Séjour vu vers l’entrée", "Cuisine avec fenêtre et placards foncés", "Chambre avec accès à la terrasse", "Salle de bain avec douche et lave-linge", "Chambre avec placards intégrés", "Terrasse avec table et chaises", "Terrasse ouverte avec vue sur les toits"]},
   sale04: {"en": ["Living room with the balcony", "Entrance hall", "Room with balcony", "Bathroom"], "el": ["Σαλόνι με το μπαλκόνι", "Χολ εισόδου", "Δωμάτιο με μπαλκόνι", "Μπάνιο"], "fr": ["Salon avec le balcon", "Hall d’entrée", "Chambre avec balcon", "Salle de bain"]},
@@ -295,7 +297,7 @@ const SECTIONS = [
       {
         titleKey: 'catC',
         items: BUILD_SHEET.slice().sort((a, b) => a.price - b.price).map(e => ({
-          title: e.hood, dir: e.slug, photos: SHEET_PHOTOS[e.slug] || [], alts: PHOTO_ALTS[e.slug], eyebrowKey: 'buildEyebrow', noteKey: null, facts: sheetFacts(e, 'build'),
+          title: e.hood, dir: e.slug, photoDir: e.slug === 'bldg03' ? '' : undefined, photos: SHEET_PHOTOS[e.slug] || [], alts: PHOTO_ALTS[e.slug], eyebrowKey: 'buildEyebrow', noteKey: e.slug === 'bldg03' ? 'sepoliaMetro' : null, facts: sheetFacts(e, 'build'),
         })),
       },
     ],
@@ -548,6 +550,7 @@ const T = {
     catC: 'Buildings and premium apartments\nover €250,000',
     rentHeading: 'Apartments for rent',
     buildingsHeading: 'Buildings for sale',
+    sepoliaMetro: 'A short walk from Sepolia Metro station.',
     saleEyebrow: 'Apartment for sale',
     rentEyebrow: 'Apartment for rent',
     buildEyebrow: 'Building for sale',
@@ -730,6 +733,7 @@ const T = {
     catC: 'Κτίρια και διαμερίσματα premium\nάνω των €250.000',
     rentHeading: 'Διαμερίσματα προς ενοικίαση',
     buildingsHeading: 'Κτίρια προς πώληση',
+    sepoliaMetro: 'Σε μικρή απόσταση με τα πόδια από τον σταθμό του μετρό Σεπόλια.',
     saleEyebrow: 'Διαμέρισμα προς πώληση',
     rentEyebrow: 'Διαμέρισμα προς ενοικίαση',
     buildEyebrow: 'Κτίριο προς πώληση',
@@ -912,6 +916,7 @@ const T = {
     catC: 'Immeubles et appartements premium\nà plus de 250 000 €',
     rentHeading: 'Appartements à louer',
     buildingsHeading: 'Immeubles à vendre',
+    sepoliaMetro: 'À quelques minutes à pied de la station de métro Sepolia.',
     saleEyebrow: 'Appartement à vendre',
     rentEyebrow: 'Appartement à louer',
     buildEyebrow: 'Immeuble à vendre',
@@ -1130,7 +1135,8 @@ function render() {
       altList.forEach((alt, i) => {
         const img = document.createElement('img');
         img.loading = 'lazy'; img.decoding = 'async';
-        img.src = 'photos/' + item.dir + '/' + item.photos[i] + '.jpg';
+        const photoDir = item.photoDir ?? item.dir;
+        img.src = 'photos/' + (photoDir ? photoDir + '/' : '') + item.photos[i] + '.jpg';
         img.alt = alt;
         img.addEventListener('click', () => openLightbox(img.src, img.alt));
         const markLand = () => { if (img.naturalWidth > img.naturalHeight) img.classList.add('land'); updateCarButtons(track); };

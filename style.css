@@ -251,7 +251,16 @@ html[lang="en"] #services5 .svcname { text-transform: uppercase; letter-spacing:
 .consent .linkbtn { font-size: 13px; }
 .consentbtn { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 16px; border-radius: 8px; border: none; cursor: pointer; background: #CDE4F8; color: #0A1C5C; }
 .linkbtn { font: inherit; font-size: 14px; background: none; border: none; padding: 0; color: var(--ink2); text-decoration: underline; cursor: pointer; }
-@media (max-width: 600px) { .consent .consentbtn { flex: 1; } }
+@media (max-width: 600px) {
+  .consent .consentbtn { flex: 1; }
+  /* Keep the accessibility icon above the consent copy as translations wrap. */
+  #consent:not([hidden]) { anchor-name: --rr-consent-banner; }
+  body:has(#consent[hidden]) .asw-menu-btn { bottom: 20px; }
+  body:has(#consent:not([hidden])) .asw-menu-btn {
+    bottom: 205px;
+    bottom: calc(anchor(--rr-consent-banner top) + 12px);
+  }
+}
 #locmapConsent .consentbtn { flex: none; }
 
 /* Map click-to-load placeholder */

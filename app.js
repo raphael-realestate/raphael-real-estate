@@ -702,8 +702,11 @@ const T = {
     contactButton: 'Chat on WhatsApp',
     phoneLabel: 'Phone',
     callButton: 'Call us',
-    consentText: "We love cookies, how about you?",
+    consentText: "We use optional analytics cookies to understand how the site is used. You can accept or reject them; the site works the same either way.",
     consentAccept: "Accept",
+    consentReject: "Reject",
+    mapConsentText: "The map loads tiles from OpenStreetMap only if you choose to see it.",
+    mapLoad: "Load map",
     consentOn: "Analytics cookies are on.",
     consentOff: "Turn off",
     consentSettings: 'Cookie settings',
@@ -885,8 +888,11 @@ const T = {
     contactButton: 'Συνομιλία στο WhatsApp',
     phoneLabel: 'Τηλέφωνο',
     callButton: 'Καλέστε μας',
-    consentText: "Αγαπάμε τα cookies, εσύ;",
+    consentText: "Χρησιμοποιούμε προαιρετικά cookies ανάλυσης για να κατανοούμε πώς χρησιμοποιείται ο ιστότοπος. Μπορείτε να τα αποδεχτείτε ή να τα απορρίψετε. Ο ιστότοπος λειτουργεί το ίδιο και στις δύο περιπτώσεις.",
     consentAccept: "Αποδοχή",
+    consentReject: "Απόρριψη",
+    mapConsentText: "Ο χάρτης φορτώνει πλακίδια από το OpenStreetMap μόνο αν επιλέξετε να τον δείτε.",
+    mapLoad: "Φόρτωση χάρτη",
     consentOn: "Τα cookies analytics είναι ενεργά.",
     consentOff: "Απενεργοποίηση",
     consentSettings: 'Ρυθμίσεις cookies',
@@ -1068,8 +1074,11 @@ const T = {
     contactButton: 'Discuter sur WhatsApp',
     phoneLabel: 'Téléphone',
     callButton: 'Appelez-nous',
-    consentText: "On adore les cookies, et vous ?",
+    consentText: "Nous utilisons des cookies d’analyse facultatifs pour comprendre comment le site est utilisé. Vous pouvez les accepter ou les refuser. Le site fonctionne de la même façon dans les deux cas.",
     consentAccept: "Accepter",
+    consentReject: "Refuser",
+    mapConsentText: "La carte charge des tuiles OpenStreetMap uniquement si vous choisissez de l’afficher.",
+    mapLoad: "Charger la carte",
     consentOn: "Les cookies d’analyse sont activés.",
     consentOff: "Désactiver",
     consentSettings: 'Paramètres des cookies',
@@ -1426,7 +1435,11 @@ function initLocMap() {
   window.addEventListener('resize', fitLoc);
   setTimeout(fitLoc, 600);
 }
-initLocMap();
+const locmapLoadBtn = document.getElementById('locmapLoad');
+if (locmapLoadBtn) locmapLoadBtn.addEventListener('click', () => {
+  document.getElementById('locmapConsent').hidden = true;
+  initLocMap();
+});
 
 function setView(v, fromHistory) {
   if (!fromHistory) {
@@ -1507,26 +1520,32 @@ function loadAnalytics() {
   document.head.appendChild(s);
 }
 function showBanner(show) { document.getElementById('consent').hidden = !show; }
+function clearGaCookies() {
+  document.cookie.split(';').forEach(c => { const n = c.split('=')[0].trim(); if (n === '_ga' || n.indexOf('_ga_') === 0) { document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'; document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=.' + location.hostname.replace(/^www\./, ''); } });
+}
 function setBannerMode() {
   const on = getConsent() === 'granted';
   document.getElementById('consentMsg').dataset.i18n = on ? 'consentOn' : 'consentText';
-  document.getElementById('consentAccept').dataset.i18n = on ? 'consentOff' : 'consentAccept';
   document.getElementById('consentMsg').textContent = t(on ? 'consentOn' : 'consentText');
-  document.getElementById('consentAccept').textContent = t(on ? 'consentOff' : 'consentAccept');
 }
 document.getElementById('consentAccept').addEventListener('click', () => {
-  if (getConsent() === 'granted') {
-    // Turn off: remember the choice, remove Google Analytics cookies, reload so nothing keeps running.
-    setConsent('denied');
-    document.cookie.split(';').forEach(c => { const n = c.split('=')[0].trim(); if (n === '_ga' || n.indexOf('_ga_') === 0) { document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'; document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=.' + location.hostname.replace(/^www\./, ''); } });
-    location.reload();
-    return;
-  }
   setConsent('granted'); showBanner(false); loadAnalytics();
+});
+document.getElementById('consentReject').addEventListener('click', () => {
+  // Reject (or withdraw): remember the choice, remove Google Analytics cookies.
+  // Reload only if analytics was already running in this page, so nothing keeps tracking.
+  const hadGa = !!window.__gaLoaded;
+  setConsent('denied'); clearGaCookies();
+  if (hadGa) { location.reload(); return; }
+  showBanner(false);
 });
 document.getElementById('consentSettings').addEventListener('click', () => { setBannerMode(); showBanner(true); });
 if (getConsent() === 'granted') loadAnalytics();
-else if (getConsent() !== 'denied') showBanner(true);
+else {
+  // Not granted: make sure no analytics cookie survives from an earlier session or a withdraw race.
+  clearGaCookies();
+  if (getConsent() !== 'denied') showBanner(true);
+}
 
 window.PRIV = {
  "en": [
@@ -1552,7 +1571,7 @@ window.PRIV = {
   ],
   [
    "Map on the home page",
-   "The map on the home page shows map tiles from OpenStreetMap (OpenStreetMap Foundation). When the map loads, your browser contacts their servers and sends your IP address and browser details, so they can deliver the tiles. This happens even if you decline analytics cookies. We do not receive this data. Their policy: https://osmfoundation.org/wiki/Privacy_Policy"
+   "The map on the home page is not loaded automatically. If you choose \"Load map\", it shows map tiles from OpenStreetMap (OpenStreetMap Foundation). When the map loads, your browser contacts their servers and sends your IP address and browser details, so they can deliver the tiles. We do not receive this data. Their policy: https://osmfoundation.org/wiki/Privacy_Policy"
   ],
   [
    "Your rights",
@@ -1590,7 +1609,7 @@ window.PRIV = {
   ],
   [
    "Χάρτης στην αρχική σελίδα",
-   "Ο χάρτης στην αρχική σελίδα εμφανίζει πλακίδια χάρτη από το OpenStreetMap (OpenStreetMap Foundation). Όταν φορτώνει ο χάρτης, ο browser σας επικοινωνεί με τους διακομιστές τους και στέλνει τη διεύθυνση IP και στοιχεία του browser σας, ώστε να παραδοθούν τα πλακίδια. Αυτό γίνεται ακόμη κι αν απορρίψετε τα cookies analytics. Εμείς δεν λαμβάνουμε αυτά τα δεδομένα. Η πολιτική τους: https://osmfoundation.org/wiki/Privacy_Policy"
+   "Ο χάρτης στην αρχική σελίδα δεν φορτώνει αυτόματα. Αν επιλέξετε «Φόρτωση χάρτη», εμφανίζονται πλακίδια χάρτη από το OpenStreetMap (OpenStreetMap Foundation). Όταν φορτώνει ο χάρτης, ο browser σας επικοινωνεί με τους διακομιστές τους και στέλνει τη διεύθυνση IP και στοιχεία του browser σας, ώστε να παραδοθούν τα πλακίδια. Εμείς δεν λαμβάνουμε αυτά τα δεδομένα. Η πολιτική τους: https://osmfoundation.org/wiki/Privacy_Policy"
   ],
   [
    "Τα δικαιώματά σας",
@@ -1628,7 +1647,7 @@ window.PRIV = {
   ],
   [
    "Carte de la page d’accueil",
-   "La carte de la page d’accueil affiche des tuiles OpenStreetMap (OpenStreetMap Foundation). Au chargement de la carte, votre navigateur contacte leurs serveurs et envoie votre adresse IP et des informations sur le navigateur, afin de recevoir les tuiles. Cela se produit même si vous refusez les cookies d’analyse. Nous ne recevons pas ces données. Leur politique : https://osmfoundation.org/wiki/Privacy_Policy"
+   "La carte de la page d’accueil n’est pas chargée automatiquement. Si vous choisissez « Charger la carte », elle affiche des tuiles OpenStreetMap (OpenStreetMap Foundation). Au chargement, votre navigateur contacte leurs serveurs et envoie votre adresse IP et des informations sur le navigateur, afin de recevoir les tuiles. Nous ne recevons pas ces données. Leur politique : https://osmfoundation.org/wiki/Privacy_Policy"
   ],
   [
    "Vos droits",

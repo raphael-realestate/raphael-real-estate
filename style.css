@@ -251,7 +251,13 @@ html[lang="en"] #services5 .svcname { text-transform: uppercase; letter-spacing:
 .consent .linkbtn { font-size: 13px; }
 .consentbtn { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 16px; border-radius: 8px; border: none; cursor: pointer; background: #CDE4F8; color: #0A1C5C; }
 .linkbtn { font: inherit; font-size: 14px; background: none; border: none; padding: 0; color: var(--ink2); text-decoration: underline; cursor: pointer; }
-@media (max-width: 600px) { .consentbtn { flex: 1; } }
+@media (max-width: 600px) { .consent .consentbtn { flex: 1; } }
+#locmapConsent .consentbtn { flex: none; }
+
+/* Map click-to-load placeholder */
+#locmapWrap { position: relative; }
+#locmapConsent { position: absolute; inset: 0; z-index: 500; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: rgba(10, 17, 36, 0.92); color: var(--ink2); font-size: 14px; text-align: center; padding: 0 24px; border-radius: 14px; margin-top: 12px; }
+#locmapConsent[hidden] { display: none; }
 
 /* Privacy and cookies overlay */
 .privacy[hidden] { display: none; }

@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="photos/logo.png?v=20261204-93">
 <link rel="stylesheet" href="vendor/leaflet.css">
-<link rel="stylesheet" href="style.css?v=20261204-93">
+<link rel="stylesheet" href="style.css?v=20261218-cookie-map">
 </head>
 <body>
 <div class="page">
@@ -86,7 +86,13 @@
 
   <section id="locations">
     <h2 data-i18n="locHeading"></h2>
-    <div id="locmap" role="img" aria-label="Map of Athens"></div>
+    <div id="locmapWrap">
+      <div id="locmap" role="img" aria-label="Map of Athens"></div>
+      <div id="locmapConsent">
+        <span data-i18n="mapConsentText"></span>
+        <button type="button" id="locmapLoad" class="consentbtn" data-i18n="mapLoad"></button>
+      </div>
+    </div>
     <div class="loclegend">
       <span><i class="ld design"></i><span data-i18n="navDesigns"></span></span>
       <span><i class="ld done"></i><span data-i18n="navDone"></span></span>
@@ -218,7 +224,8 @@
 
 <div class="consent" id="consent" role="dialog" aria-live="polite" hidden>
   <span><span id="consentMsg" data-i18n="consentText"></span> <button type="button" class="linkbtn privopen" data-i18n="privLink"></button></span>
-  <button type="button" id="consentAccept" class="consentbtn primary" data-i18n="consentAccept"></button>
+  <button type="button" id="consentReject" class="consentbtn" data-i18n="consentReject"></button>
+  <button type="button" id="consentAccept" class="consentbtn" data-i18n="consentAccept"></button>
 </div>
 
 <div class="privacy" id="privacy" role="dialog" aria-modal="true" hidden>
@@ -234,7 +241,7 @@
 </div>
 
 <script src="vendor/leaflet.js"></script>
-<script src="app.js?v=20261214-sepolia-photo"></script>
+<script src="app.js?v=20261218-cookie-map"></script>
 <script src="vendor/sienna/sienna.min.js"></script>
 <script src="vendor/sienna/glue.js"></script>
 </body>

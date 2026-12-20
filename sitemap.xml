@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://raphael-realestate.com/</loc></url>
+  <url><loc>https://raphael-realestate.com/?p=l2</loc></url>
+  <url><loc>https://raphael-realestate.com/?p=l2&amp;lang=el</loc></url>
+  <url><loc>https://raphael-realestate.com/?p=l2&amp;lang=fr</loc></url>
+  <url><loc>https://raphael-realestate.com/?p=bldg03</loc></url>
+  <url><loc>https://raphael-realestate.com/?p=bldg03&amp;lang=el</loc></url>
+  <url><loc>https://raphael-realestate.com/?p=bldg03&amp;lang=fr</loc></url>
 </urlset>

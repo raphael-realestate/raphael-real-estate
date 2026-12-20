@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Raphael Group | Homes and investments in central Athens</title>
 <meta name="description" content="Raphael Group is a real estate development company in Greece, focusing on Athens and the surrounding area.">
-<link rel="canonical" href="https://raphael-realestate.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Raphael Group">
 <meta property="og:title" content="Raphael Group | Homes and investments in central Athens">
@@ -244,5 +243,23 @@
 <script src="app.js?v=20261218-cookie-map"></script>
 <script src="vendor/sienna/sienna.min.js"></script>
 <script src="vendor/sienna/glue.js"></script>
+<script>
+// GitHub Pages serves this HTML for every query string. Set one canonical after rendering.
+(() => {
+  const canonical = new URL('https://raphael-realestate.com/');
+  const query = new URLSearchParams(location.search);
+  const property = query.get('p');
+  if (['l2', 'bldg03'].includes(property) &&
+      history.state?.view === 'prop' && document.getElementById('prop-body')?.firstElementChild) {
+    canonical.searchParams.set('p', property);
+    const locale = document.documentElement.lang;
+    if (locale === 'el' || locale === 'fr') canonical.searchParams.set('lang', locale);
+  }
+  const link = document.createElement('link');
+  link.rel = 'canonical';
+  link.href = canonical.href;
+  document.head.append(link);
+})();
+</script>
 </body>
 </html>

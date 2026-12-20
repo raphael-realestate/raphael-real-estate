@@ -54,7 +54,7 @@ const LISTINGS = [
 // Entries from Guy's sheet. Only neighborhood-level location, never street/owner data.
 const SALE_SHEET = [
   { hood: 'Kallithea', price: 75000, slug: 'sale01', size: 28, floor: '2', beds: 'studio', outdoor: 'balcony', renovated: 1, estRent: 400 },
-  { hood: 'Gizi', price: 78000, slug: 'sale02', size: 54, floor: 'G', beds: '1', estRent: 450 },
+  { hood: 'Gizi', price: 74000, slug: 'sale02', size: 54, floor: 'G', beds: '1', estRent: 450 },
   { hood: 'Exarchia', price: 105000, slug: 'sale10', size: 40, floor: 'SB', beds: '1', outdoor: 'yard', renovated: 1 },
   { hood: 'Metaxourgeio', price: 109000, slug: 'sale03', size: 45, floor: '5', beds: '1', outdoor: 'balcony', estRent: 650, renovated: 1 },
   { hood: 'Kypseli', price: 128500, size: 42, floor: '2', beds: '1', renovated: 1 },

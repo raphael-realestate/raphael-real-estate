@@ -249,7 +249,11 @@
   const canonical = new URL('https://raphael-realestate.com/');
   const query = new URLSearchParams(location.search);
   const property = query.get('p');
-  if (['l2', 'bldg03'].includes(property) &&
+  if ([
+    'l2', 'bldg03', 'sale01', 'sale02', 'sale10', 'sale03', 'sale04',
+    'sale11', 'sale05', 'sale12', 'sale06', 'sale07', 'sale13', 'l3',
+    'l1', 'sale09', 'bldg01', 'bldg02', 'rent02', 'rent03', 'rent06'
+  ].includes(property) &&
       history.state?.view === 'prop' && document.getElementById('prop-body')?.firstElementChild) {
     canonical.searchParams.set('p', property);
     const locale = document.documentElement.lang;

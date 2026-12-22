@@ -81,7 +81,7 @@ const RENT_SHEET = [
 const BUILD_SHEET = [
   { hood: 'Pagrati', price: 450000, slug: 'bldg01', size: 200, floors: 'G+1' },
   { hood: 'Exarchia', price: 4000000, slug: 'bldg02', size: 815, floors: '4' },
-  { hood: 'Sepolia', price: 500000, slug: 'bldg03', size: 450, titles: 13, units: '11+2', elevatorShaft: 1 },
+  { hood: 'Sepolia', price: 500000, slug: 'bldg03', size: 450, permit: 1 },
 ];
 
 const FLOOR_LABELS = {
@@ -149,13 +149,11 @@ function sheetFacts(e, kind) {
     if (e.furnished) rows.push([l.fFurnished, FURNISHED_LABELS[lg][e.furnished]]);
     if (e.renovated != null) rows.push([l.fCondition, CONDITION_LABELS[lg][e.renovated]]);
     const X = {
-      en: { perM2: 'Price per m\u00b2', estRent: 'Est. rent (estimate)', yield: 'Gross yield (est., before costs/tax)', titles: 'Separate titles', units: 'Units', unitsVal: '11 apartments + 2 studios', lift: 'Elevator', liftVal: 'Elevator shaft in place' },
-      el: { perM2: '\u03a4\u03b9\u03bc\u03ae \u03b1\u03bd\u03ac \u03c4.\u03bc.', estRent: '\u0395\u03ba\u03c4. \u03b5\u03bd\u03bf\u03af\u03ba\u03b9\u03bf (\u03b5\u03ba\u03c4\u03af\u03bc\u03b7\u03c3\u03b7)', yield: '\u039c\u03b5\u03b9\u03ba\u03c4\u03ae \u03b1\u03c0\u03cc\u03b4\u03bf\u03c3\u03b7 (\u03b5\u03ba\u03c4., \u03c0\u03c1\u03b9\u03bd \u03b1\u03c0\u03cc \u03ad\u03be\u03bf\u03b4\u03b1/\u03c6\u03cc\u03c1\u03bf)', titles: '\u039e\u03b5\u03c7\u03c9\u03c1\u03b9\u03c3\u03c4\u03bf\u03af \u03c4\u03af\u03c4\u03bb\u03bf\u03b9', units: '\u039c\u03bf\u03bd\u03ac\u03b4\u03b5\u03c2', unitsVal: '11 \u03b4\u03b9\u03b1\u03bc\u03b5\u03c1\u03af\u03c3\u03bc\u03b1\u03c4\u03b1 + 2 \u03c3\u03c4\u03bf\u03cd\u03bd\u03c4\u03b9\u03bf', lift: '\u0391\u03c3\u03b1\u03bd\u03c3\u03ad\u03c1', liftVal: '\u03a6\u03c1\u03b5\u03ac\u03c4\u03b9\u03bf \u03b1\u03c3\u03b1\u03bd\u03c3\u03ad\u03c1 \u03c5\u03c0\u03ac\u03c1\u03c7\u03b5\u03b9' },
-      fr: { perM2: 'Prix au m\u00b2', estRent: 'Loyer estim\u00e9 (estimation)', yield: 'Rendement brut (est., avant frais/imp\u00f4ts)', titles: 'Titres distincts', units: 'Unit\u00e9s', unitsVal: '11 appartements + 2 studios', lift: 'Ascenseur', liftVal: 'Cage d\u2019ascenseur en place' },
+      en: { perM2: 'Price per m\u00b2', estRent: 'Est. rent (estimate)', yield: 'Gross yield (est., before costs/tax)', permit: 'Permit', permitVal: 'Permit for elevator and 13 titles \u2014 layout can follow the permit or be adapted' },
+      el: { perM2: '\u03a4\u03b9\u03bc\u03ae \u03b1\u03bd\u03ac \u03c4.\u03bc.', estRent: '\u0395\u03ba\u03c4. \u03b5\u03bd\u03bf\u03af\u03ba\u03b9\u03bf (\u03b5\u03ba\u03c4\u03af\u03bc\u03b7\u03c3\u03b7)', yield: '\u039c\u03b5\u03b9\u03ba\u03c4\u03ae \u03b1\u03c0\u03cc\u03b4\u03bf\u03c3\u03b7 (\u03b5\u03ba\u03c4., \u03c0\u03c1\u03b9\u03bd \u03b1\u03c0\u03cc \u03ad\u03be\u03bf\u03b4\u03b1/\u03c6\u03cc\u03c1\u03bf)', permit: '\u0386\u03b4\u03b5\u03b9\u03b1', permitVal: '\u0386\u03b4\u03b5\u03b9\u03b1 \u03b3\u03b9\u03b1 \u03b1\u03c3\u03b1\u03bd\u03c3\u03ad\u03c1 \u03ba\u03b1\u03b9 13 \u03c4\u03af\u03c4\u03bb\u03bf\u03c5\u03c2 \u2014 \u03b7 \u03b4\u03b9\u03b1\u03c1\u03c1\u03cd\u03b8\u03bc\u03b9\u03c3\u03b7 \u03bc\u03c0\u03bf\u03c1\u03b5\u03af \u03bd\u03b1 \u03b1\u03ba\u03bf\u03bb\u03bf\u03c5\u03b8\u03ae\u03c3\u03b5\u03b9 \u03c4\u03b7\u03bd \u03ac\u03b4\u03b5\u03b9\u03b1 \u03ae \u03bd\u03b1 \u03c0\u03c1\u03bf\u03c3\u03b1\u03c1\u03bc\u03bf\u03c3\u03c4\u03b5\u03af' },
+      fr: { perM2: 'Prix au m\u00b2', estRent: 'Loyer estim\u00e9 (estimation)', yield: 'Rendement brut (est., avant frais/imp\u00f4ts)', permit: 'Permis', permitVal: 'Permis pour ascenseur et 13 titres \u2014 la disposition peut suivre le permis ou \u00eatre adapt\u00e9e' },
     }[lg];
-    if (e.titles) rows.push([X.titles, String(e.titles)]);
-    if (e.units) rows.push([X.units, X.unitsVal]);
-    if (e.elevatorShaft) rows.push([X.lift, X.liftVal]);
+    if (e.permit) rows.push([X.permit, X.permitVal]);
     if (kind !== 'rent' && e.price && e.size) rows.push([X.perM2, fmtPrice(lg, Math.round(e.price / e.size)) + ' / m\u00b2']);
     if (kind !== 'rent' && e.estRent) {
       rows.push([X.estRent, fmtRent(lg, e.estRent)]);

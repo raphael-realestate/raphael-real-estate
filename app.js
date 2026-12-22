@@ -81,7 +81,7 @@ const RENT_SHEET = [
 const BUILD_SHEET = [
   { hood: 'Pagrati', price: 450000, slug: 'bldg01', size: 200, floors: 'G+1' },
   { hood: 'Exarchia', price: 4000000, slug: 'bldg02', size: 815, floors: '4' },
-  { hood: 'Sepolia', price: 500000, slug: 'bldg03', size: 450 },
+  { hood: 'Sepolia', price: 500000, slug: 'bldg03', size: 450, titles: 13, units: '11+2', elevatorShaft: 1 },
 ];
 
 const FLOOR_LABELS = {
@@ -148,6 +148,19 @@ function sheetFacts(e, kind) {
     if (e.outdoor) rows.push([l.fOutdoor, OUTDOOR_LABELS[lg][e.outdoor]]);
     if (e.furnished) rows.push([l.fFurnished, FURNISHED_LABELS[lg][e.furnished]]);
     if (e.renovated != null) rows.push([l.fCondition, CONDITION_LABELS[lg][e.renovated]]);
+    const X = {
+      en: { perM2: 'Price per m\u00b2', estRent: 'Est. rent (estimate)', yield: 'Gross yield (est., before costs/tax)', titles: 'Separate titles', units: 'Units', unitsVal: '11 apartments + 2 studios', lift: 'Elevator', liftVal: 'Elevator shaft in place' },
+      el: { perM2: '\u03a4\u03b9\u03bc\u03ae \u03b1\u03bd\u03ac \u03c4.\u03bc.', estRent: '\u0395\u03ba\u03c4. \u03b5\u03bd\u03bf\u03af\u03ba\u03b9\u03bf (\u03b5\u03ba\u03c4\u03af\u03bc\u03b7\u03c3\u03b7)', yield: '\u039c\u03b5\u03b9\u03ba\u03c4\u03ae \u03b1\u03c0\u03cc\u03b4\u03bf\u03c3\u03b7 (\u03b5\u03ba\u03c4., \u03c0\u03c1\u03b9\u03bd \u03b1\u03c0\u03cc \u03ad\u03be\u03bf\u03b4\u03b1/\u03c6\u03cc\u03c1\u03bf)', titles: '\u039e\u03b5\u03c7\u03c9\u03c1\u03b9\u03c3\u03c4\u03bf\u03af \u03c4\u03af\u03c4\u03bb\u03bf\u03b9', units: '\u039c\u03bf\u03bd\u03ac\u03b4\u03b5\u03c2', unitsVal: '11 \u03b4\u03b9\u03b1\u03bc\u03b5\u03c1\u03af\u03c3\u03bc\u03b1\u03c4\u03b1 + 2 \u03c3\u03c4\u03bf\u03cd\u03bd\u03c4\u03b9\u03bf', lift: '\u0391\u03c3\u03b1\u03bd\u03c3\u03ad\u03c1', liftVal: '\u03a6\u03c1\u03b5\u03ac\u03c4\u03b9\u03bf \u03b1\u03c3\u03b1\u03bd\u03c3\u03ad\u03c1 \u03c5\u03c0\u03ac\u03c1\u03c7\u03b5\u03b9' },
+      fr: { perM2: 'Prix au m\u00b2', estRent: 'Loyer estim\u00e9 (estimation)', yield: 'Rendement brut (est., avant frais/imp\u00f4ts)', titles: 'Titres distincts', units: 'Unit\u00e9s', unitsVal: '11 appartements + 2 studios', lift: 'Ascenseur', liftVal: 'Cage d\u2019ascenseur en place' },
+    }[lg];
+    if (e.titles) rows.push([X.titles, String(e.titles)]);
+    if (e.units) rows.push([X.units, X.unitsVal]);
+    if (e.elevatorShaft) rows.push([X.lift, X.liftVal]);
+    if (kind !== 'rent' && e.price && e.size) rows.push([X.perM2, fmtPrice(lg, Math.round(e.price / e.size)) + ' / m\u00b2']);
+    if (kind !== 'rent' && e.estRent) {
+      rows.push([X.estRent, fmtRent(lg, e.estRent)]);
+      rows.push([X.yield, (e.estRent * 12 / e.price * 100).toFixed(1) + '%']);
+    }
     if (kind === 'rent') rows.push([l.fRent, fmtRent(lg, e.rent)]);
     else rows.push([l.fPrice, fmtPrice(lg, e.price)]);
     return rows;
@@ -1101,6 +1114,10 @@ function render() {
 
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.alt = t(el.dataset.i18nAlt); });
+  const GENERIC_WA = { en: 'Hi! I\u2019m interested in properties in Athens. Could you send me more details?', el: '\u0393\u03b5\u03b9\u03b1 \u03c3\u03b1\u03c2! \u0395\u03bd\u03b4\u03b9\u03b1\u03c6\u03ad\u03c1\u03bf\u03bc\u03b1\u03b9 \u03b3\u03b9\u03b1 \u03b1\u03ba\u03af\u03bd\u03b7\u03c4\u03b1 \u03c3\u03c4\u03b7\u03bd \u0391\u03b8\u03ae\u03bd\u03b1. \u039c\u03c0\u03bf\u03c1\u03b5\u03af\u03c4\u03b5 \u03bd\u03b1 \u03bc\u03bf\u03c5 \u03c3\u03c4\u03b5\u03af\u03bb\u03b5\u03c4\u03b5 \u03c0\u03b5\u03c1\u03b9\u03c3\u03c3\u03cc\u03c4\u03b5\u03c1\u03b5\u03c2 \u03bb\u03b5\u03c0\u03c4\u03bf\u03bc\u03ad\u03c1\u03b5\u03b9\u03b5\u03c2;', fr: 'Bonjour ! Je suis int\u00e9ress\u00e9 par des biens \u00e0 Ath\u00e8nes. Pourriez-vous m\u2019envoyer plus de d\u00e9tails ?' };
+  document.querySelectorAll('a[href^="https://wa.me/972507555439"]').forEach(a => {
+    if (!a.classList.contains('interest')) a.href = 'https://wa.me/972507555439?text=' + encodeURIComponent(GENERIC_WA[lang] || GENERIC_WA.en);
+  });
   if (window.privRender) window.privRender();
   document.querySelectorAll('#team-collage img').forEach(img => {
     if (!img.dataset.lb) { img.dataset.lb = '1'; img.addEventListener('click', () => openLightbox(img.src, img.alt)); }
@@ -1198,7 +1215,8 @@ function render() {
   function addInterest(card, item, kind) {
     const rows = item.facts(T[lang]);
     const hood = rows[0][1];
-    const price = rows[rows.length - 1][1];
+    const priceRow = rows.find(r => r[0] === T[lang].fPrice || r[0] === T[lang].fRent);
+    const price = priceRow ? priceRow[1] : rows[rows.length - 1][1];
     const L = INTEREST[lang];
     const a = document.createElement('a');
     a.className = 'interest';
@@ -1234,7 +1252,19 @@ function render() {
           const pb = document.getElementById('prop-body');
           const pc = buildCard(item, 0, false); addInterest(pc, item, kind);
           pb.innerHTML = ''; pb.appendChild(pc);
-          document.title = item.title + ' | Raphael Group';
+          const prow = item.facts(T[lang]).find(r => r[0] === T[lang].fPrice || r[0] === T[lang].fRent);
+          const ptxt = prow ? prow[1] : '';
+          document.title = item.title + (ptxt ? ' \u00b7 ' + ptxt : '') + ' | Raphael Group';
+          const ogt = document.querySelector('meta[property="og:title"]');
+          if (ogt) ogt.setAttribute('content', document.title);
+          if (item.photos && item.photos.length) {
+            const ogi = document.querySelector('meta[property="og:image"]');
+            if (ogi) ogi.setAttribute('content', 'https://raphael-realestate.com/photos/' + ((item.photoDir ?? item.dir) ? (item.photoDir ?? item.dir) + '/' : '') + item.photos[0] + '.jpg');
+          }
+          let bar = document.getElementById('sticky-wa');
+          if (!bar) { bar = document.createElement('a'); bar.id = 'sticky-wa'; bar.target = '_blank'; bar.rel = 'noopener'; document.body.appendChild(bar); }
+          bar.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(INTEREST[lang][kind](item.title, ptxt));
+          bar.textContent = (ptxt ? ptxt + ' \u00b7 ' : '') + item.title + ' \u2014 WhatsApp';
           const back = document.getElementById('prop-back');
           if (back) back.href = location.pathname + (lang !== 'en' ? '?lang=' + lang : '') + '#sale';
         }

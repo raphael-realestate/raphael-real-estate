@@ -88,36 +88,49 @@ const FLOOR_LABELS = {
   en: { G: 'Ground', SB: 'Semi-basement', RG: 'Raised ground floor' },
   el: { G: 'Ισόγειο', SB: 'Ημιυπόγειο', RG: 'Υπερυψωμένο ισόγειο' },
   fr: { G: 'Rez-de-chaussée', SB: 'Semi-sous-sol', RG: 'Rez-de-chaussée surélevé' },
+  de: { G: 'Erdgeschoss', SB: 'Souterrain', RG: 'Hochparterre' },
+  ru: { G: '1-й этаж', SB: 'Цокольный этаж', RG: 'Высокий 1-й этаж' },
 };
 const BED_LABELS = {
   en: { studio: 'Studio', '1': '1 bedroom', '2': '2 bedrooms', '3': '3 bedrooms' },
   el: { studio: 'Γκαρσονιέρα', '1': '1 υπνοδωμάτιο', '2': '2 υπνοδωμάτια', '3': '3 υπνοδωμάτια' },
   fr: { studio: 'Studio', '1': '1 chambre', '2': '2 chambres', '3': '3 chambres' },
+  de: { studio: 'Studio', '1': '1 Schlafzimmer', '2': '2 Schlafzimmer', '3': '3 Schlafzimmer' },
+  ru: { studio: 'Студия', '1': '1 спальня', '2': '2 спальни', '3': '3 спальни' },
 };
 const OUTDOOR_LABELS = {
   en: { balcony: 'Balcony', yard: 'Yard', '2balcony': '2 balconies', roof: 'Roof terrace with balcony' },
   el: { balcony: 'Μπαλκόνι', yard: 'Αυλή', '2balcony': '2 μπαλκόνια', roof: 'Βεράντα οροφής' },
   fr: { balcony: 'Balcon', yard: 'Cour', '2balcony': '2 balcons', roof: 'Toit-terrasse avec balcon' },
+  de: { balcony: 'Balkon', yard: 'Hof', '2balcony': '2 Balkone', roof: 'Dachterrasse mit Balkon' },
+  ru: { balcony: 'Балкон', yard: 'Двор', '2balcony': '2 балкона', roof: 'Терраса на крыше с балконом' },
 };
 const CONDITION_LABELS = {
   en: { 1: 'Renovated', 0: 'Not renovated', 2: 'New built (2024)' },
   el: { 1: 'Ανακαινισμένο', 0: 'Μη ανακαινισμένο', 2: 'Νεόδμητο (2024)' },
   fr: { 1: 'Rénové', 0: 'Non rénové', 2: 'Neuf (2024)' },
+  de: { 1: 'Renoviert', 0: 'Nicht renoviert', 2: 'Neubau (2024)' },
+  ru: { 1: 'После ремонта', 0: 'Без ремонта', 2: 'Новостройка (2024)' },
 };
 const FURNISHED_LABELS = {
   en: { yes: 'Furnished', half: 'Partly furnished', no: 'Unfurnished' },
   el: { yes: 'Επιπλωμένο', half: 'Μερικώς επιπλωμένο', no: 'Μη επιπλωμένο' },
   fr: { yes: 'Meublé', half: 'Partiellement meublé', no: 'Non meublé' },
+  de: { yes: 'Möbliert', half: 'Teilmöbliert', no: 'Unmöbliert' },
+  ru: { yes: 'С мебелью', half: 'Частично с мебелью', no: 'Без мебели' },
 };
 
 function fmtPrice(lg, n) {
   if (lg === 'el') return n.toLocaleString('de-DE') + ' €';
   if (lg === 'fr') return n.toLocaleString('fr-FR').replace(/ /g, ' ') + ' €';
+  if (lg === 'de' || lg === 'ru') return n.toLocaleString(lg === 'de' ? 'de-DE' : 'ru-RU') + ' €';
   return '€' + n.toLocaleString('en-US');
 }
 function fmtRent(lg, n) {
   if (lg === 'el') return n.toLocaleString('de-DE') + ' € / μήνα';
   if (lg === 'fr') return n.toLocaleString('fr-FR').replace(/ /g, ' ') + ' € / mois';
+  if (lg === 'de') return n.toLocaleString('de-DE') + ' € / Monat';
+  if (lg === 'ru') return n.toLocaleString('ru-RU') + ' € / месяц';
   return '€' + n.toLocaleString('en-US') + ' / month';
 }
 function fmtSize(lg, n) {
@@ -131,9 +144,11 @@ function fmtFloor(lg, code, penthouse) {
     const n = parseInt(code, 10);
     if (lg === 'en') base = n + (['th','st','nd','rd'][n] || 'th');
     else if (lg === 'el') base = n + 'ος';
+    else if (lg === 'de') base = n + '. Stock';
+    else if (lg === 'ru') base = n + '-й этаж';
     else base = n === 1 ? '1er' : n + 'e';
   }
-  if (penthouse) base += { en: ' (penthouse)', el: ' (ρετιρέ)', fr: ' (attique)' }[lg];
+  if (penthouse) base += { en: ' (penthouse)', el: ' (ρετιρέ)', fr: ' (attique)', de: ' (Penthouse)', ru: ' (пентхаус)' }[lg];
   return base;
 }
 
@@ -152,6 +167,8 @@ function sheetFacts(e, kind) {
       en: { perM2: 'Price per m\u00b2', estRent: 'Est. rent (estimate)', yield: 'Gross yield (est., before costs/tax)', permit: 'Permit', permitVal: 'Permit for elevator and 13 titles \u2014 layout can follow the permit or be adapted' },
       el: { perM2: '\u03a4\u03b9\u03bc\u03ae \u03b1\u03bd\u03ac \u03c4.\u03bc.', estRent: '\u0395\u03ba\u03c4. \u03b5\u03bd\u03bf\u03af\u03ba\u03b9\u03bf (\u03b5\u03ba\u03c4\u03af\u03bc\u03b7\u03c3\u03b7)', yield: '\u039c\u03b5\u03b9\u03ba\u03c4\u03ae \u03b1\u03c0\u03cc\u03b4\u03bf\u03c3\u03b7 (\u03b5\u03ba\u03c4., \u03c0\u03c1\u03b9\u03bd \u03b1\u03c0\u03cc \u03ad\u03be\u03bf\u03b4\u03b1/\u03c6\u03cc\u03c1\u03bf)', permit: '\u0386\u03b4\u03b5\u03b9\u03b1', permitVal: '\u0386\u03b4\u03b5\u03b9\u03b1 \u03b3\u03b9\u03b1 \u03b1\u03c3\u03b1\u03bd\u03c3\u03ad\u03c1 \u03ba\u03b1\u03b9 13 \u03c4\u03af\u03c4\u03bb\u03bf\u03c5\u03c2 \u2014 \u03b7 \u03b4\u03b9\u03b1\u03c1\u03c1\u03cd\u03b8\u03bc\u03b9\u03c3\u03b7 \u03bc\u03c0\u03bf\u03c1\u03b5\u03af \u03bd\u03b1 \u03b1\u03ba\u03bf\u03bb\u03bf\u03c5\u03b8\u03ae\u03c3\u03b5\u03b9 \u03c4\u03b7\u03bd \u03ac\u03b4\u03b5\u03b9\u03b1 \u03ae \u03bd\u03b1 \u03c0\u03c1\u03bf\u03c3\u03b1\u03c1\u03bc\u03bf\u03c3\u03c4\u03b5\u03af' },
       fr: { perM2: 'Prix au m\u00b2', estRent: 'Loyer estim\u00e9 (estimation)', yield: 'Rendement brut (est., avant frais/imp\u00f4ts)', permit: 'Permis', permitVal: 'Permis pour ascenseur et 13 titres \u2014 la disposition peut suivre le permis ou \u00eatre adapt\u00e9e' },
+      de: { perM2: 'Preis pro m²', estRent: 'Geschätzte Miete (Schätzung)', yield: 'Bruttorendite (geschätzt, vor Kosten/Steuern)', permit: 'Genehmigung', permitVal: 'Genehmigung für Aufzug und 13 Titel — die Aufteilung kann der Genehmigung folgen oder angepasst werden' },
+      ru: { perM2: 'Цена за м²', estRent: 'Оценочная аренда (оценка)', yield: 'Валовая доходность (оценка, до расходов и налогов)', permit: 'Разрешение', permitVal: 'Разрешение на лифт и 13 титулов — планировка может следовать разрешению или быть адаптирована' },
     }[lg];
     if (e.permit) rows.push([X.permit, X.permitVal]);
     if (kind !== 'rent' && e.price && e.size) rows.push([X.perM2, fmtPrice(lg, Math.round(e.price / e.size)) + ' / m\u00b2']);
@@ -201,7 +218,7 @@ const PHOTO_ALTS = {
   bldg02: {"en": ["Studio with sofa and bed", "Studio apartment", "Living area with kitchenette", "Bedroom with mural wall", "Two-bed room", "Bedroom"], "el": ["Στούντιο με καναπέ και κρεβάτι", "Διαμέρισμα στούντιο", "Καθιστικό με κουζινάκι", "Υπνοδωμάτιο με τοιχογραφία", "Δωμάτιο με δύο κρεβάτια", "Υπνοδωμάτιο"], "fr": ["Studio avec canapé et lit", "Appartement studio", "Séjour avec kitchenette", "Chambre avec mur peint", "Chambre avec deux lits", "Chambre"]},
 };
 
-const GENERIC_ALT = { en: 'Apartment photo', el: 'Φωτογραφία διαμερίσματος', fr: 'Photo de l’appartement' };
+const GENERIC_ALT = { en: 'Apartment photo', el: 'Φωτογραφία διαμερίσματος', fr: 'Photo de l’appartement', de: 'Wohnungsfoto', ru: 'Фото квартиры' };
 ['sale10', 'sale11', 'sale12', 'sale13', 'rent06'].forEach(k => {
   PHOTO_ALTS[k] = {};
   Object.keys(GENERIC_ALT).forEach(lg => { PHOTO_ALTS[k][lg] = SHEET_PHOTOS[k].map((_, i) => GENERIC_ALT[lg] + ' ' + (i + 1)); });
@@ -1100,6 +1117,169 @@ const T = {
   },
 };
 
+// German and Russian UI (added 2026-12-22). Keys not listed fall back to English
+// (mainly photo alt texts); all visible UI, cards and WhatsApp text are translated.
+T.de = Object.assign({}, T.en, {
+  _lang: 'de', brandTag: 'Immobilien in Athen', langLabel: 'Sprache', navMenu: 'Menü',
+  navAbout: 'Über uns', navSale: 'Wohnungen zum Verkauf und zur Miete', navRent: 'Wohnungen zur Miete',
+  navDone: 'Renovierungsportfolio', navDesigns: 'Designportfolio', navDev: 'Projekte in Entwicklung',
+  headerTitle: 'Wohnen und Investieren im Zentrum Athens', headerFact: 'Athen, Griechenland',
+  headerIntro: 'Raphael Group ist ein Immobilienentwicklungsunternehmen in Griechenland mit Schwerpunkt Athen und Umgebung. Bei uns ist alles einfach und persönlich: Sagen Sie uns, was Sie suchen, und wir begleiten Sie auf dem Weg.',
+  heroAlt: 'Die Akropolis von Athen vom Philopappos-Hügel aus gesehen',
+  credit: 'Akropolis vom Philopappos-Hügel. Foto: A.Savin, CC BY-SA 3.0, via Wikimedia Commons.',
+  listingsHeading: 'Zum Verkauf', catA: 'Wohnungen\nbis 150.000 €', catB: 'Wohnungen\n150.000–250.000 €',
+  catC: 'Gebäude und Premiumwohnungen\nüber 250.000 €', rentHeading: 'Wohnungen zur Miete',
+  buildingsHeading: 'Gebäude zum Verkauf', sepoliaMetro: 'Wenige Gehminuten von der Metrostation Sepolia.',
+  saleEyebrow: 'Wohnung zum Verkauf', rentEyebrow: 'Wohnung zur Miete', buildEyebrow: 'Gebäude zum Verkauf',
+  fBeds: 'Schlafzimmer', fOutdoor: 'Außenbereich', fCondition: 'Zustand', fEstRent: 'Geschätzte Miete',
+  fRent: 'Miete', fFurnished: 'Möblierung', fFloors: 'Etagen', fNeigh: 'Stadtteil', fFloor: 'Etage',
+  fSize: 'Größe', fLayout: 'Grundriss', fAspect: 'Ausrichtung', fPrice: 'Preis',
+  layoutShared: '1 Schlafzimmer + Wohnzimmer', l1floor: '1. Stock', l1aspect: 'Zum Hof',
+  l1eyebrow: 'Wohnung in Ambelokipi', l1note: 'Gesamtes Gebäude innen und außen renoviert, alle Installationen neu',
+  l2eyebrow: 'Wohnung in Petralona', l2floor: 'Erdgeschoss',
+  l2note: 'Sehr nah an der Metro. Das gesamte Gebäude wurde innen und außen renoviert. Voll möbliert, mit privatem Hof, Abstellraum in der Wohnung und 2 Klimaanlagen. Derzeit für 600 € pro Monat vermietet.',
+  l3eyebrow: 'Wohnung in Kallithea', l3note: 'Wohnzimmer zur Straße, Schlafzimmer zum Hof. 2 Balkone.',
+  aboutHeading: 'Über uns', locHeading: 'Unsere Standorte', locGo: 'Zum Projekt',
+  aboutBody: 'Unser Team hat 5 Jahre Erfahrung auf dem griechischen Immobilienmarkt. Wir finden Deals für Investoren und haben ein eigenes Renovierungsteam. Zu unserem Team gehören ein Anwalt, ein Notar, ein Ingenieur, ein Architekt und ein Designer, sodass jede Phase des Kaufs von einem Profi begleitet wird.',
+  teamAlt: 'Unser Renovierungsteam vor Ort', doneHeading: 'Renovierungsportfolio', designsHeading: 'Designportfolio',
+  designsSoon: 'Designprojekte werden hier bald hinzugefügt.', designEyebrow: 'Designprojekt',
+  designAlt: (n, i) => `${n}, Foto ${i}`, devHeading: 'Projekte in Entwicklung', devEyebrow: 'Entwicklungsprojekt',
+  fBuilding: 'Gebäude', fType: 'Typ', done1eyebrow: 'Abgeschlossenes Projekt', done1type: 'Penthouse',
+  done2type: 'Mini-Penthouse', done2layout: 'Studio', done3type: 'Wohnung', done3layout: '2 Schlafzimmer',
+  done3body: 'Eine 70 m² Wohnung in Psyri mit zwei Schlafzimmern und moderner Küche und Bad.',
+  done4body: 'Renovierung einer 55 m² Wohnung.', done5type: 'Ferienwohnung (Airbnb)', done5body: 'Nahe der Akropolis.',
+  done6body: 'Renovierung einer 50 m² Wohnung. Wir haben die Küche in ein Schlafzimmer verwandelt und zwei Schlafzimmer statt einem geschaffen.',
+  done1body: 'Ein 60 m² Penthouse in Kallithea. Es war eine Ein-Schlafzimmer-Wohnung, und wir haben zwei Schlafzimmer geschaffen.',
+  fApartments: 'Wohnungen',
+  devBody: 'Ein 350 m² Gebäude in Petralona, das in 8 Wohnungen mit hochwertiger Ausführung aufgeteilt wird. Auf dem Dach wird es gemeinsame Sitzbereiche, Fitnessgeräte und einen Whirlpool geben. Das Gebäude wird auch eine Golden-Visa-Wohnung zum Verkauf enthalten.',
+  devAlt: 'Das Entwicklungsprojekt in Petralona', devAltRender: 'Designvisualisierung des fertigen Gebäudes',
+  devAltToday: 'Das Gebäude in Petralona heute', devAltComposite: 'Vorher-Nachher-Designvisualisierung',
+  devCapViz: 'Designvisualisierung', devCapToday: 'Das Gebäude heute', comingSoon: 'Details folgen bald.',
+  servicesHeading: 'Was wir tun',
+  introPhone: 'Raphael Group ist ein Immobilienentwicklungsunternehmen in Griechenland mit Schwerpunkt Athen und Umgebung. Bei uns ist alles einfach und persönlich: Sagen Sie uns, was Sie suchen, und wir begleiten Sie auf dem Weg.',
+  services5: [
+    { name: 'Hospitality- und Wohnentwicklung', view: 'dev' }, { name: 'Deal-Sourcing für Investoren', view: 'sale' },
+    { name: 'Renovierungen', view: 'done' }, { name: 'Interior Design und Styling', view: 'designs' },
+    { name: 'Langfristige Immobilienverwaltung', view: 'manage' }, { name: 'Investorenbetreuung', view: 'invest' }],
+  navManage: 'Immobilienverwaltung', navInvest: 'Investorenbetreuung', navContact: 'Kontakt',
+  cpHeading: 'Kontakt', cpSub: 'Sagen Sie uns, was Sie suchen. Wir antworten schnell.',
+  cpAdi: 'Adi, Griechenland', cpGuy: 'Guy, Griechenland', cpGuyWa: 'Guy, WhatsApp (Israel)',
+  cpEmail: 'E-Mail', cpEmailNote: 'Firmenadresse', cpFollow: 'Folgen Sie uns', cpPhone: 'Telefon',
+  atmosAlt: 'Eine helle, warm gestaltete Athener Wohnung unseres Teams',
+  manageHeading: 'Immobilienverwaltung',
+  manageIntro: 'Wir kümmern uns um Ihre Immobilie in Athen, damit Sie sie von überall besitzen können. Von der Suche nach dem richtigen Mieter bis zu Alltagsfragen bleibt ein lokales Team mit allen Beteiligten in Kontakt.',
+  investHeading: 'Investorenbetreuung',
+  investIntro: 'Investieren in Athen aus dem Ausland? Wir begleiten Sie von der ersten Suche bis zur Unterschrift beim Notar.',
+  manageItems: [
+    { t: 'Den richtigen Mieter finden', d: 'Wir suchen einen zuverlässigen Mieter für einen langfristigen Vertrag und stellen Ihnen geeignete Kandidaten vor.' },
+    { t: 'Mietvertrag', d: 'Wir verbinden Sie mit einem vertrauenswürdigen lokalen Anwalt für einen Mietvertrag nach griechischer Praxis.' },
+    { t: 'Laufende Kommunikation', d: 'Wir bleiben in regelmäßigem Kontakt mit Ihrem Mieter und der Hausverwaltung, damit Sie es nicht müssen.' },
+    { t: 'Wartung und Reparaturen', d: 'Wenn etwas repariert werden muss, kümmern sich unsere lokalen Profis schnell darum, Kosten wie mit Ihnen vereinbart.' },
+    { t: 'Wenn ein Mieter auszieht', d: 'Wir helfen, einen Ersatzmieter zu finden, damit Ihre Immobilie weiter für Sie arbeitet.' }],
+  investItems: [
+    { t: 'Den richtigen Deal finden', d: 'Wir finden und analysieren Chancen in guten Athener Stadtteilen, vergleichen Preise mit dem Markt und prüfen, ob jede zu Ihrem Investorenprofil passt.' },
+    { t: 'Klare Daten für Ihre Entscheidung', d: 'Wir präsentieren die wichtigsten Fakten und Zahlen jeder Immobilie, damit Sie sicher entscheiden können.' },
+    { t: 'Ihr lokales Profi-Team', d: 'Wir koordinieren Ingenieur, Anwalt, Notar und Übersetzer: Besichtigung, Gebäudeprüfung, Steuernummer, Bankkonto, Vollmacht und Due Diligence.' },
+    { t: 'Begleitung bis zur Unterschrift', d: 'Wir bleiben an Ihrer Seite, bis der Kaufvertrag beim Notar unterschrieben ist.' }],
+  services: [{ name: 'Investorenbetreuung' }, { name: 'Deal-Sourcing und Immobilienverkauf' }, { name: 'Renovierung und Interior Design' }],
+  featHeading: 'Ausgewählte Projekte', featSub: 'Eine Auswahl unserer aktuellen Arbeit',
+  featDev: 'In Entwicklung', featDone: 'Renovierung', featDesign: 'Interior Design', featView: 'Projekt ansehen →',
+  howHeading: 'So arbeiten wir', howSub: 'Ein Team, vier Schritte',
+  how1t: 'Finden', how1b: 'Wir finden und analysieren Chancen in guten Athener Stadtteilen.',
+  how2t: 'Prüfen', how2b: 'Unser Anwalt, Notar und Ingenieur prüfen Immobilie und Unterlagen.',
+  how3t: 'Renovieren und gestalten', how3b: 'Unser eigenes Renovierungsteam und unser Designer liefern die fertige Wohnung.',
+  how4t: 'Verwalten', how4b: 'Langfristige Immobilienverwaltung, damit Sie von überall besitzen können.',
+  contactHeading: 'Sprechen Sie mit uns',
+  contactBody: 'Sagen Sie uns, was Sie suchen, oder fragen Sie zu einem Angebot — wir antworten auf WhatsApp.',
+  contactButton: 'Auf WhatsApp chatten', phoneLabel: 'Telefon', callButton: 'Rufen Sie uns an',
+  consentText: 'Wir verwenden optionale Analyse-Cookies, um zu verstehen, wie die Website genutzt wird. Sie können sie akzeptieren oder ablehnen; die Website funktioniert in beiden Fällen gleich.',
+  consentAccept: 'Akzeptieren', consentReject: 'Ablehnen',
+  mapConsentText: 'Die Karte lädt Kartenkacheln von OpenStreetMap nur, wenn Sie sie ansehen möchten.',
+  mapLoad: 'Karte laden', consentOn: 'Analyse-Cookies sind aktiv.', consentOff: 'Ausschalten',
+  consentSettings: 'Cookie-Einstellungen', privLink: 'Datenschutz und Cookies',
+  privTitle: 'Datenschutz und Cookies', privClose: 'Schließen',
+});
+T.ru = Object.assign({}, T.en, {
+  _lang: 'ru', brandTag: 'Недвижимость в Афинах', langLabel: 'Язык', navMenu: 'Меню',
+  navAbout: 'О нас', navSale: 'Квартиры на продажу и в аренду', navRent: 'Квартиры в аренду',
+  navDone: 'Портфолио ремонтов', navDesigns: 'Портфолио дизайна', navDev: 'Проекты в разработке',
+  headerTitle: 'Жильё и инвестиции в центре Афин', headerFact: 'Афины, Греция',
+  headerIntro: 'Raphael Group — компания по развитию недвижимости в Греции с фокусом на Афины и окрестности. У нас всё просто и лично: расскажите, что вы ищете, и мы проведём вас по всему пути.',
+  heroAlt: 'Акрополь Афин с холма Филопаппу',
+  credit: 'Акрополь с холма Филопаппу. Фото: A.Savin, CC BY-SA 3.0, Wikimedia Commons.',
+  listingsHeading: 'На продажу', catA: 'Квартиры\nдо 150 000 €', catB: 'Квартиры\n150 000–250 000 €',
+  catC: 'Здания и премиальные квартиры\nсвыше 250 000 €', rentHeading: 'Квартиры в аренду',
+  buildingsHeading: 'Здания на продажу', sepoliaMetro: 'Несколько минут пешком от станции метро Sepolia.',
+  saleEyebrow: 'Квартира на продажу', rentEyebrow: 'Квартира в аренду', buildEyebrow: 'Здание на продажу',
+  fBeds: 'Спальни', fOutdoor: 'Открытое пространство', fCondition: 'Состояние', fEstRent: 'Оценочная аренда',
+  fRent: 'Аренда', fFurnished: 'Мебель', fFloors: 'Этажи', fNeigh: 'Район', fFloor: 'Этаж',
+  fSize: 'Площадь', fLayout: 'Планировка', fAspect: 'Ориентация', fPrice: 'Цена',
+  layoutShared: '1 спальня + гостиная', l1floor: '2-й этаж', l1aspect: 'Во двор',
+  l1eyebrow: 'Квартира в Амбелокипи', l1note: 'Всё здание отремонтировано внутри и снаружи, все коммуникации новые',
+  l2eyebrow: 'Квартира в Петралона', l2floor: '1-й этаж',
+  l2note: 'Очень близко к метро. Всё здание отремонтировано внутри и снаружи. Полностью меблирована, частный двор, кладовая в квартире и 2 кондиционера. Сейчас сдаётся за 600 € в месяц.',
+  l3eyebrow: 'Квартира в Каллифее', l3note: 'Гостиная на улицу, спальня во двор. 2 балкона.',
+  aboutHeading: 'О нас', locHeading: 'Наши объекты', locGo: 'К проекту',
+  aboutBody: 'У нашей команды 5 лет опыта на греческом рынке недвижимости. Мы находим сделки для инвесторов и у нас своя ремонтная команда. В команде юрист, нотариус, инженер, архитектор и дизайнер, поэтому каждый этап покупки ведёт профессионал.',
+  teamAlt: 'Наша ремонтная команда на объекте', doneHeading: 'Портфолио ремонтов', designsHeading: 'Портфолио дизайна',
+  designsSoon: 'Дизайн-проекты скоро появятся здесь.', designEyebrow: 'Дизайн-проект',
+  designAlt: (n, i) => `${n}, фото ${i}`, devHeading: 'Проекты в разработке', devEyebrow: 'Проект развития',
+  fBuilding: 'Здание', fType: 'Тип', done1eyebrow: 'Завершённый проект', done1type: 'Пентхаус',
+  done2type: 'Мини-пентхаус', done2layout: 'Студия', done3type: 'Квартира', done3layout: '2 спальни',
+  done3body: 'Квартира 70 м² в Псири с двумя спальнями, современной кухней и ванной.',
+  done4body: 'Ремонт квартиры 55 м².', done5type: 'Квартира для гостей (Airbnb)', done5body: 'Рядом с Акрополем.',
+  done6body: 'Ремонт квартиры 50 м². Мы превратили кухню в спальню и сделали две спальни вместо одной.',
+  done1body: 'Пентхаус 60 м² в Каллифее. Была квартира с одной спальней, мы сделали две.',
+  fApartments: 'Квартиры',
+  devBody: 'Здание 350 м² в Петралона, которое будет разделено на 8 квартир с качественной отделкой. На крыше будут общие зоны отдыха, тренажёры и джакузи. В здании также будет одна квартира Golden Visa на продажу.',
+  devAlt: 'Проект развития в Петралона', devAltRender: 'Визуализация готового здания',
+  devAltToday: 'Здание в Петралона сегодня', devAltComposite: 'Визуализация до и после',
+  devCapViz: 'Визуализация дизайна', devCapToday: 'Здание сегодня', comingSoon: 'Подробности скоро.',
+  servicesHeading: 'Чем мы занимаемся',
+  introPhone: 'Raphael Group — компания по развитию недвижимости в Греции с фокусом на Афины и окрестности. У нас всё просто и лично: расскажите, что вы ищете, и мы проведём вас по всему пути.',
+  services5: [
+    { name: 'Гостиничное и жилое развитие', view: 'dev' }, { name: 'Поиск сделок для инвесторов', view: 'sale' },
+    { name: 'Ремонты', view: 'done' }, { name: 'Дизайн интерьера', view: 'designs' },
+    { name: 'Долгосрочное управление недвижимостью', view: 'manage' }, { name: 'Сопровождение инвесторов', view: 'invest' }],
+  navManage: 'Управление недвижимостью', navInvest: 'Сопровождение инвесторов', navContact: 'Контакты',
+  cpHeading: 'Контакты', cpSub: 'Расскажите, что вы ищете. Отвечаем быстро.',
+  cpAdi: 'Ади, Греция', cpGuy: 'Гай, Греция', cpGuyWa: 'Гай, WhatsApp (Израиль)',
+  cpEmail: 'Эл. почта', cpEmailNote: 'Адрес компании', cpFollow: 'Мы в соцсетях', cpPhone: 'Телефон',
+  atmosAlt: 'Светлая, тёпло оформленная афинская квартира нашей команды',
+  manageHeading: 'Управление недвижимостью',
+  manageIntro: 'Мы заботимся о вашей недвижимости в Афинах, чтобы вы могли владеть ею из любой точки мира. От поиска арендатора до повседневных вопросов одна местная команда на связи со всеми.',
+  investHeading: 'Сопровождение инвесторов',
+  investIntro: 'Инвестируете в Афины из-за рубежа? Мы ведём вас от первого поиска до подписания у нотариуса.',
+  manageItems: [
+    { t: 'Поиск арендатора', d: 'Ищем надёжного арендатора на долгосрочный договор и предлагаем подходящих кандидатов.' },
+    { t: 'Договор аренды', d: 'Связываем вас с проверенным местным юристом для договора по греческой практике.' },
+    { t: 'Постоянная связь', d: 'Мы регулярно общаемся с арендатором и управляющей компанией здания, чтобы вам не приходилось.' },
+    { t: 'Обслуживание и ремонт', d: 'Если что-то нужно починить, наши местные специалисты быстро всё сделают, расходы — как согласовано с вами.' },
+    { t: 'Если арендатор съезжает', d: 'Помогаем найти нового арендатора, чтобы недвижимость продолжала работать на вас.' }],
+  investItems: [
+    { t: 'Поиск сделки', d: 'Находим и анализируем возможности в хороших районах Афин, сравниваем цены с рынком и проверяем соответствие вашему профилю инвестора.' },
+    { t: 'Прозрачные данные', d: 'Показываем ключевые факты и цифры по каждому объекту, чтобы вы принимали решение уверенно.' },
+    { t: 'Ваша местная команда', d: 'Координируем инженера, юриста, нотариуса и переводчика: осмотр, проверка здания, налоговый номер, банковский счёт, доверенность и due diligence.' },
+    { t: 'До подписания', d: 'Мы рядом до подписания договора купли-продажи у нотариуса.' }],
+  services: [{ name: 'Сопровождение инвесторов' }, { name: 'Поиск сделок и продажа недвижимости' }, { name: 'Ремонт и дизайн интерьера' }],
+  featHeading: 'Избранные проекты', featSub: 'Выборка наших недавних работ',
+  featDev: 'В разработке', featDone: 'Ремонт', featDesign: 'Дизайн интерьера', featView: 'Смотреть проект →',
+  howHeading: 'Как мы работаем', howSub: 'Одна команда, четыре шага',
+  how1t: 'Найти', how1b: 'Находим и анализируем возможности в хороших районах Афин.',
+  how2t: 'Проверить', how2b: 'Наши юрист, нотариус и инженер проверяют объект и документы.',
+  how3t: 'Отремонтировать и оформить', how3b: 'Наша ремонтная команда и дизайнер сдают готовую квартиру.',
+  how4t: 'Управлять', how4b: 'Долгосрочное управление, чтобы вы владели из любой точки мира.',
+  contactHeading: 'Поговорим',
+  contactBody: 'Расскажите, что вы ищете, или спросите об объявлении — ответим в WhatsApp.',
+  contactButton: 'Написать в WhatsApp', phoneLabel: 'Телефон', callButton: 'Позвонить нам',
+  consentText: 'Мы используем необязательные аналитические cookies, чтобы понимать, как используется сайт. Вы можете принять или отклонить их; сайт работает одинаково в обоих случаях.',
+  consentAccept: 'Принять', consentReject: 'Отклонить',
+  mapConsentText: 'Карта загружает тайлы OpenStreetMap, только если вы выберете её просмотр.',
+  mapLoad: 'Загрузить карту', consentOn: 'Аналитические cookies включены.', consentOff: 'Выключить',
+  consentSettings: 'Настройки cookies', privLink: 'Конфиденциальность и cookies',
+  privTitle: 'Конфиденциальность и cookies', privClose: 'Закрыть',
+});
+
 let lang = (new URLSearchParams(location.search).get('lang') || 'en');
 if (!T[lang]) lang = 'en';  // unknown or removed languages (e.g. he) fall back to English
 
@@ -1155,7 +1335,7 @@ function render() {
       carousel.className = 'carousel';
       const track = document.createElement('div');
       track.className = 'track';
-      const altList = item.alts ? item.alts[lang] : (typeof t(item.altsKey) === 'function' ? item.photos.map((_, i) => t(item.altsKey)(item.altsTitle, i + 1)) : t(item.altsKey));
+      const altList = item.alts ? (item.alts[lang] || item.alts.en) : (typeof t(item.altsKey) === 'function' ? item.photos.map((_, i) => t(item.altsKey)(item.altsTitle, i + 1)) : t(item.altsKey));
       altList.forEach((alt, i) => {
         const img = document.createElement('img');
         img.loading = 'lazy'; img.decoding = 'async';
@@ -1208,7 +1388,9 @@ function render() {
   const INTEREST = {
     en: { btn: "I'm interested", apt: (h, p) => 'Hi! I saw the listing for the apartment in ' + h + ' at the price ' + p + ", I'd love to hear more details.", bldg: (h, p) => 'Hi! I saw the listing for the building in ' + h + ' at the price ' + p + ", I'd love to hear more details." },
     el: { btn: 'Ενδιαφέρομαι', apt: (h, p) => 'Γεια σας! Είδα την αγγελία για το διαμέρισμα στην περιοχή ' + h + ' με τιμή ' + p + ', θα ήθελα να μάθω περισσότερες λεπτομέρειες.', bldg: (h, p) => 'Γεια σας! Είδα την αγγελία για το κτίριο στην περιοχή ' + h + ' με τιμή ' + p + ', θα ήθελα να μάθω περισσότερες λεπτομέρειες.' },
-    fr: { btn: 'Ça m\u2019intéresse', apt: (h, p) => 'Bonjour ! J\u2019ai vu l\u2019annonce de l\u2019appartement à ' + h + ' au prix de ' + p + ', j\u2019aimerais en savoir plus.', bldg: (h, p) => 'Bonjour ! J\u2019ai vu l\u2019annonce de l\u2019immeuble à ' + h + ' au prix de ' + p + ', j\u2019aimerais en savoir plus.' },
+    fr: { btn: 'Ça m’intéresse', apt: (h, p) => 'Bonjour ! J’ai vu l’annonce de l’appartement à ' + h + ' au prix de ' + p + ', j’aimerais en savoir plus.', bldg: (h, p) => 'Bonjour ! J’ai vu l’annonce du bâtiment à ' + h + ' au prix de ' + p + ', j’aimerais en savoir plus.' },
+    de: { btn: 'Ich bin interessiert', apt: (h, p) => 'Hallo! Ich habe die Anzeige für die Wohnung in ' + h + ' zum Preis von ' + p + ' gesehen und würde gerne mehr erfahren.', bldg: (h, p) => 'Hallo! Ich habe die Anzeige für das Gebäude in ' + h + ' zum Preis von ' + p + ' gesehen und würde gerne mehr erfahren.' },
+    ru: { btn: 'Мне интересно', apt: (h, p) => 'Здравствуйте! Я видел(а) объявление о квартире в районе ' + h + ' по цене ' + p + ', хотел(а) бы узнать подробности.', bldg: (h, p) => 'Здравствуйте! Я видел(а) объявление о здании в районе ' + h + ' по цене ' + p + ', хотел(а) бы узнать подробности.' },
   };
   function addInterest(card, item, kind) {
     const rows = item.facts(T[lang]);
@@ -1695,7 +1877,7 @@ window.privRender = function () {
   const box = document.getElementById('privBody'); if (!box) return;
   box.innerHTML = '';
   const h = document.createElement('h2'); h.textContent = t('privTitle'); box.appendChild(h);
-  window.PRIV[lang].forEach(s => {
+  (window.PRIV[lang] || window.PRIV.en).forEach(s => {
     const h3 = document.createElement('h3'); h3.textContent = s[0]; box.appendChild(h3);
     const p = document.createElement('p'); p.textContent = s[1]; box.appendChild(p);
   });
@@ -1731,7 +1913,7 @@ if (location.hash === '#privacy') openPrivacy();
 (function () {
   const l = document.getElementById('logohome');
   if (!l) return;
-  const lbl = { en: 'Raphael Group, home', el: 'Raphael Group, αρχική', fr: 'Raphael Group, accueil' };
+  const lbl = { en: 'Raphael Group, home', el: 'Raphael Group, αρχική', fr: 'Raphael Group, accueil', de: 'Raphael Group, Startseite', ru: 'Raphael Group, главная' };
   const orig = render;
   l.addEventListener('click', e => { e.preventDefault(); setView('home'); });
   l.setAttribute('aria-label', lbl[lang] || lbl.en);

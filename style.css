@@ -450,3 +450,34 @@ h3.cat { white-space: pre-line; font-size: 26px; line-height: 1.25; margin: 36px
     font-weight: 700; font-size: 16px; text-decoration: none; box-shadow: 0 6px 24px rgba(0,0,0,.35); }
   body { padding-bottom: 76px; }
 }
+
+/* Kallithea results / trust section (2026-12-23, reversible) */
+.respanel{background:rgba(10,17,36,.62);border:1px solid rgba(88,118,200,.22);border-radius:20px;padding:24px 18px 28px;margin:40px 0 0}
+@media(min-width:768px){.respanel{padding:32px}}
+.reseyebrow{color:var(--sky);font-weight:600;font-size:14px;text-align:center;margin:0}
+.resheading{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(24px,5vw,32px);line-height:1.25;text-align:center;margin:10px 0;overflow-wrap:break-word}
+.ressub{text-align:center;color:var(--ink2);max-width:640px;margin:0 auto 26px}
+.resgrid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:start}
+.resnumbers{min-width:0}
+@media(max-width:760px){.resgrid{grid-template-columns:minmax(0,1fr)}.resvideocol{max-width:320px;width:100%;margin:0 auto}}
+.resvideocol{display:flex;flex-direction:column;align-items:center}
+.resvideowrap{border-radius:16px;overflow:hidden;border:1px solid var(--hairline);background:#000;width:fit-content;max-width:100%;margin:0 auto;line-height:0}
+.resvideowrap video{display:block;width:auto;height:auto;max-width:min(320px,100%);max-height:560px;aspect-ratio:9/16;object-fit:contain;background:#000;margin:0 auto}
+@media(max-width:760px){.resvideowrap video{max-height:70vh}}
+.rescap{color:var(--ink2);font-size:12px;text-align:center;margin-top:8px}
+.resnumbers h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:18px;color:var(--sky);text-align:center;margin:0 0 8px}
+.restable{width:100%;border-collapse:collapse;margin-bottom:20px}
+.restable td{padding:10px 4px;overflow-wrap:break-word;border-bottom:1px solid var(--hairline);font-size:15px}
+.restable td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.restable tr.restotal td{border-bottom:none;border-top:2px solid var(--blue);font-size:17px;font-weight:700;padding-top:12px}
+.resprofit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 20px}
+.resstat{background:var(--card);border:1px solid var(--hairline);border-radius:16px;padding:14px 6px;text-align:center;min-width:0}
+.resbig{font-family:Georgia,"Times New Roman",serif;font-size:clamp(18px,4.5vw,26px);font-weight:700;color:var(--sky);white-space:nowrap}
+.reslbl{font-size:11px;color:var(--ink2);line-height:1.35;margin-top:4px;overflow-wrap:break-word}
+.restimeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 4px;text-align:center}
+@media(max-width:520px){.restimeline{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px}}
+.resstep{min-width:0}.resd{overflow-wrap:break-word}
+.resdot{width:34px;height:34px;margin:0 auto 6px;border-radius:50%;border:1px solid var(--blue);background:var(--deep);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--sky)}
+.rest{font-size:13px;font-weight:600}.resd{font-size:12px;color:var(--ink2)}
+.rescta{text-align:center;margin-top:26px}
+.resfine{color:rgba(205,228,248,.65);font-size:12px;text-align:center;max-width:680px;margin:18px auto 0}

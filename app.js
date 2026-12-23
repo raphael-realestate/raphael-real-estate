@@ -741,6 +741,7 @@ const T = {
     privLink: "Privacy and cookies",
     privTitle: "Privacy and Cookies",
     privClose: "Close",
+    navResults: 'Results', resEyebrow: 'Proof, not promises', resHeading: 'A Kallithea renovation, in numbers', resSub: 'One completed project, start to finish: bought, renovated, rented, and sold — with every cost on the table, including the ones usually left out.', resCap: 'Process → result. The same apartment, during renovation and finished.', resInvested: 'Invested', resPurchase: 'Purchase price', resReno: 'Renovation', resCosts: 'Transaction & additional costs', resTotalInv: 'Total invested', resReturned: 'Returned', resRent: 'Rent, €700 a month for 6 months', resSale: 'Sale price', resTotalRet: 'Total returned', resProfit: 'Net profit', resReturn: 'On capital invested', resMonths: '10 mo', resMonthsLbl: 'Start to finish', resBuy: 'Buy', resRenovate: 'Renovate', resRentStep: 'Rent', resSell: 'Sell', resWorks: '€31,000 works', resRentStepD: '€700 × 6 months', resCta: 'Talk to us on WhatsApp', resFine: 'Figures are from this specific completed project, including purchase, renovation and transaction costs. Past results do not guarantee future returns; every property and market moment is different. We are happy to walk you through the full breakdown.', resWa: 'Hi! I saw the Kallithea renovation case on your site. Could we talk about a similar project?',
     instagram: 'Instagram',
   },
   el: {
@@ -927,6 +928,7 @@ const T = {
     privLink: "Απόρρητο και cookies",
     privTitle: "Απόρρητο και Cookies",
     privClose: "Κλείσιμο",
+    navResults: 'Αποτελέσματα', resEyebrow: 'Απόδειξη, όχι υποσχέσεις', resHeading: 'Μια ανακαίνιση στην Καλλιθέα, σε αριθμούς', resSub: 'Ένα ολοκληρωμένο έργο, από την αρχή ως το τέλος: αγορά, ανακαίνιση, ενοικίαση και πώληση — με κάθε κόστος στο τραπέζι, ακόμη και αυτά που συνήθως παραλείπονται.', resCap: 'Διαδικασία → αποτέλεσμα. Το ίδιο διαμέρισμα, κατά την ανακαίνιση και ολοκληρωμένο.', resInvested: 'Επένδυση', resPurchase: 'Τιμή αγοράς', resReno: 'Ανακαίνιση', resCosts: 'Έξοδα συναλλαγής & επιπλέον κόστη', resTotalInv: 'Σύνολο επένδυσης', resReturned: 'Επιστροφή', resRent: 'Ενοίκιο, 700 € τον μήνα για 6 μήνες', resSale: 'Τιμή πώλησης', resTotalRet: 'Σύνολο επιστροφής', resProfit: 'Καθαρό κέρδος', resReturn: 'Επί του επενδυμένου κεφαλαίου', resMonths: '10 μήνες', resMonthsLbl: 'Από την αρχή ως το τέλος', resBuy: 'Αγορά', resRenovate: 'Ανακαίνιση', resRentStep: 'Ενοικίαση', resSell: 'Πώληση', resWorks: 'Εργασίες 31.000 €', resRentStepD: '700 € × 6 μήνες', resCta: 'Μιλήστε μαζί μας στο WhatsApp', resFine: 'Τα στοιχεία αφορούν αυτό το συγκεκριμένο ολοκληρωμένο έργο, συμπεριλαμβανομένων αγοράς, ανακαίνισης και εξόδων συναλλαγής. Τα αποτελέσματα του παρελθόντος δεν εγγυώνται μελλοντικές αποδόσεις· κάθε ακίνητο και κάθε στιγμή της αγοράς είναι διαφορετική. Με χαρά θα σας παρουσιάσουμε την πλήρη ανάλυση.', resWa: 'Γεια σας! Είδα την περίπτωση ανακαίνισης στην Καλλιθέα στον ιστότοπό σας. Θα μπορούσαμε να μιλήσουμε για ένα παρόμοιο έργο;',
     instagram: 'Instagram',
   },
   fr: {
@@ -1113,6 +1115,7 @@ const T = {
     privLink: "Confidentialité et cookies",
     privTitle: "Confidentialité et cookies",
     privClose: "Fermer",
+    navResults: 'Résultats', resEyebrow: 'Des preuves, pas des promesses', resHeading: 'Une rénovation à Kallithea, en chiffres', resSub: 'Un projet terminé, du début à la fin : acheté, rénové, loué et vendu — avec tous les coûts sur la table, y compris ceux que l’on omet habituellement.', resCap: 'Processus → résultat. Le même appartement, pendant la rénovation et terminé.', resInvested: 'Investi', resPurchase: 'Prix d’achat', resReno: 'Rénovation', resCosts: 'Frais de transaction et coûts supplémentaires', resTotalInv: 'Total investi', resReturned: 'Récupéré', resRent: 'Loyer, 700 € par mois pendant 6 mois', resSale: 'Prix de vente', resTotalRet: 'Total récupéré', resProfit: 'Bénéfice net', resReturn: 'Sur le capital investi', resMonths: '10 mois', resMonthsLbl: 'Du début à la fin', resBuy: 'Acheter', resRenovate: 'Rénover', resRentStep: 'Louer', resSell: 'Vendre', resWorks: 'Travaux 31 000 €', resRentStepD: '700 € × 6 mois', resCta: 'Parlez-nous sur WhatsApp', resFine: 'Ces chiffres concernent ce projet terminé précis, achat, rénovation et frais de transaction inclus. Les résultats passés ne garantissent pas les rendements futurs ; chaque bien et chaque moment de marché est différent. Nous vous présenterons volontiers le détail complet.', resWa: 'Bonjour ! J’ai vu le cas de rénovation à Kallithea sur votre site. Pourrions-nous parler d’un projet similaire ?',
     instagram: 'Instagram',
   },
 };
@@ -1280,6 +1283,8 @@ T.ru = Object.assign({}, T.en, {
   privTitle: 'Конфиденциальность и cookies', privClose: 'Закрыть',
 });
 
+Object.assign(T.de, { navResults: 'Ergebnisse', resEyebrow: 'Beweise statt Versprechen', resHeading: 'Eine Renovierung in Kallithea, in Zahlen', resSub: 'Ein abgeschlossenes Projekt von Anfang bis Ende: gekauft, renoviert, vermietet und verkauft — mit allen Kosten auf dem Tisch, auch denen, die sonst weggelassen werden.', resCap: 'Prozess → Ergebnis. Dieselbe Wohnung, während der Renovierung und fertig.', resInvested: 'Investiert', resPurchase: 'Kaufpreis', resReno: 'Renovierung', resCosts: 'Transaktions- und Zusatzkosten', resTotalInv: 'Gesamtinvestition', resReturned: 'Zurückgeflossen', resRent: 'Miete, 700 € pro Monat für 6 Monate', resSale: 'Verkaufspreis', resTotalRet: 'Gesamtrückfluss', resProfit: 'Nettogewinn', resReturn: 'Auf das investierte Kapital', resMonths: '10 Mon.', resMonthsLbl: 'Von Anfang bis Ende', resBuy: 'Kaufen', resRenovate: 'Renovieren', resRentStep: 'Vermieten', resSell: 'Verkaufen', resWorks: 'Arbeiten 31.000 €', resRentStepD: '700 € × 6 Monate', resCta: 'Sprechen Sie mit uns auf WhatsApp', resFine: 'Die Zahlen stammen aus diesem konkreten abgeschlossenen Projekt, einschließlich Kauf, Renovierung und Transaktionskosten. Vergangene Ergebnisse garantieren keine künftigen Renditen; jede Immobilie und jeder Marktzeitpunkt ist anders. Gerne gehen wir die vollständige Aufstellung mit Ihnen durch.', resWa: 'Hallo! Ich habe den Renovierungsfall in Kallithea auf Ihrer Website gesehen. Könnten wir über ein ähnliches Projekt sprechen?' });
+Object.assign(T.ru, { navResults: 'Результаты', resEyebrow: 'Доказательства, а не обещания', resHeading: 'Ремонт в Каллифее в цифрах', resSub: 'Один завершённый проект от начала до конца: куплен, отремонтирован, сдан в аренду и продан — со всеми расходами на столе, включая те, о которых обычно умалчивают.', resCap: 'Процесс → результат. Одна и та же квартира во время ремонта и после.', resInvested: 'Вложено', resPurchase: 'Цена покупки', resReno: 'Ремонт', resCosts: 'Расходы по сделке и дополнительные затраты', resTotalInv: 'Всего вложено', resReturned: 'Возвращено', resRent: 'Аренда, 700 € в месяц в течение 6 месяцев', resSale: 'Цена продажи', resTotalRet: 'Всего возвращено', resProfit: 'Чистая прибыль', resReturn: 'На вложенный капитал', resMonths: '10 мес.', resMonthsLbl: 'От начала до конца', resBuy: 'Покупка', resRenovate: 'Ремонт', resRentStep: 'Аренда', resSell: 'Продажа', resWorks: 'Работы 31 000 €', resRentStepD: '700 € × 6 месяцев', resCta: 'Написать нам в WhatsApp', resFine: 'Цифры относятся к этому конкретному завершённому проекту, включая покупку, ремонт и расходы по сделке. Прошлые результаты не гарантируют будущую доходность; каждый объект и момент рынка различны. С радостью покажем вам полную разбивку.', resWa: 'Здравствуйте! Я видел кейс ремонта в Каллифее на вашем сайте. Можем обсудить похожий проект?' });
 let lang = (new URLSearchParams(location.search).get('lang') || 'en');
 if (!T[lang]) lang = 'en';  // unknown or removed languages (e.g. he) fall back to English
 
@@ -1290,6 +1295,7 @@ function render() {
   document.documentElement.lang = lang;
   document.documentElement.dir = dir;
 
+  const _rw=document.getElementById('resWa'); if(_rw) _rw.href='https://wa.me/972507555439?text='+encodeURIComponent(t('resWa')||'');
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.alt = t(el.dataset.i18nAlt); });
   const GENERIC_WA = { en: 'Hi! I\u2019m interested in properties in Athens. Could you send me more details?', el: '\u0393\u03b5\u03b9\u03b1 \u03c3\u03b1\u03c2! \u0395\u03bd\u03b4\u03b9\u03b1\u03c6\u03ad\u03c1\u03bf\u03bc\u03b1\u03b9 \u03b3\u03b9\u03b1 \u03b1\u03ba\u03af\u03bd\u03b7\u03c4\u03b1 \u03c3\u03c4\u03b7\u03bd \u0391\u03b8\u03ae\u03bd\u03b1. \u039c\u03c0\u03bf\u03c1\u03b5\u03af\u03c4\u03b5 \u03bd\u03b1 \u03bc\u03bf\u03c5 \u03c3\u03c4\u03b5\u03af\u03bb\u03b5\u03c4\u03b5 \u03c0\u03b5\u03c1\u03b9\u03c3\u03c3\u03cc\u03c4\u03b5\u03c1\u03b5\u03c2 \u03bb\u03b5\u03c0\u03c4\u03bf\u03bc\u03ad\u03c1\u03b5\u03b9\u03b5\u03c2;', fr: 'Bonjour ! Je suis int\u00e9ress\u00e9 par des biens \u00e0 Ath\u00e8nes. Pourriez-vous m\u2019envoyer plus de d\u00e9tails ?' };
@@ -1651,7 +1657,35 @@ if (locmapLoadBtn) locmapLoadBtn.addEventListener('click', () => {
   initLocMap();
 });
 
+
+// Kallithea results video: original footage, loaded lazily (data file) so the
+// homepage stays light; displayed uncropped at natural 9:16 proportion.
+let _resVideoLoaded = false;
+function loadResVideo() {
+  if (_resVideoLoaded) return; _resVideoLoaded = true;
+  const v = document.getElementById('resVideo'); if (!v) return;
+  const s = document.createElement('script');
+  s.src = 'kallithea-video-data.js?v=20261223-results';
+  s.onload = () => { if (window.KALLITHEA_VIDEO) { v.poster = window.KALLITHEA_POSTER || ''; v.src = window.KALLITHEA_VIDEO; } };
+  document.head.appendChild(s);
+}
+(function(){ const sec=document.getElementById('results'); if(!sec) return;
+  if ('IntersectionObserver' in window) { const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ loadResVideo(); io.disconnect(); } },{rootMargin:'400px'}); io.observe(sec); }
+  else loadResVideo();
+})();
+
 function setView(v, fromHistory) {
+  if (v === 'results') {
+    if (!fromHistory) history.pushState({ view: 'results' }, '', location.pathname + cleanSearch() + '#results');
+    document.querySelectorAll('[data-view-section]').forEach(m => { m.hidden = m.dataset.viewSection !== 'home'; });
+    document.querySelectorAll('#menupanel button').forEach(b => b.classList.toggle('active', b.dataset.view === 'results'));
+    document.getElementById('menupanel').hidden = true;
+    document.getElementById('menubtn').setAttribute('aria-expanded', 'false');
+    const sec = document.getElementById('results');
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    loadResVideo();
+    return;
+  }
   if (!fromHistory) {
     const cur = (history.state && history.state.view) || 'home';
     if (cur !== v) history.pushState({ view: v }, '', location.pathname + cleanSearch() + (v === 'home' ? '' : '#' + v));
@@ -1669,7 +1703,7 @@ function setView(v, fromHistory) {
 }
 
 // Browser Back/Forward move between site pages (each page is pushed onto the history).
-const SITE_VIEWS = ['home', 'sale', 'done', 'designs', 'dev', 'manage', 'invest', 'contact'];
+const SITE_VIEWS = ['home', 'sale', 'done', 'designs', 'dev', 'manage', 'invest', 'contact', 'results'];
 window.addEventListener('popstate', () => {
   if (location.hash === '#privacy') return;
   const h = location.hash.slice(1);

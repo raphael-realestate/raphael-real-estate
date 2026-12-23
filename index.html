@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" href="photos/logo.png?v=20261204-93">
 <!-- Analytics: GA4 is loaded in app.js only after cookie consent. Meta Pixel: add pixel ID here after creation in Meta Events Manager (consent-gated). Search Console: add google-site-verification meta here after creating property. -->
 <link rel="stylesheet" href="vendor/leaflet.css">
-<link rel="stylesheet" href="style.css?v=20261222-de-ru">
+<link rel="stylesheet" href="style.css?v=20261223-results">
 </head>
 <body>
 <div class="page">
@@ -47,6 +47,7 @@
     <button type="button" data-view="dev" data-i18n="navDev"></button>
     <button type="button" data-view="manage" data-i18n="navManage"></button>
     <button type="button" data-view="invest" data-i18n="navInvest"></button>
+    <button type="button" data-view="results" data-i18n="navResults"></button>
     <button type="button" data-view="contact" data-i18n="navContact"></button>
     <div class="menulang" id="menulang" dir="ltr">
       <button type="button" data-lang="en">EN</button>
@@ -119,6 +120,46 @@
       <div class="step"><i>3</i><h3 data-i18n="how3t"></h3><p data-i18n="how3b"></p></div>
       <div class="step"><i>4</i><h3 data-i18n="how4t"></h3><p data-i18n="how4b"></p></div>
     </div>
+  </section>
+
+  <section id="results" class="respanel">
+    <p class="reseyebrow" data-i18n="resEyebrow"></p>
+    <h2 class="resheading" data-i18n="resHeading"></h2>
+    <p class="ressub" data-i18n="resSub"></p>
+    <div class="resgrid">
+      <div class="resvideocol">
+        <div class="resvideowrap"><video id="resVideo" controls playsinline preload="none" width="720" height="1280"></video></div>
+        <p class="rescap" data-i18n="resCap"></p>
+      </div>
+      <div class="resnumbers">
+        <h3 data-i18n="resInvested"></h3>
+        <table class="restable">
+          <tr><td data-i18n="resPurchase"></td><td>€87,000</td></tr>
+          <tr><td data-i18n="resReno"></td><td>€31,000</td></tr>
+          <tr><td data-i18n="resCosts"></td><td>€7,000</td></tr>
+          <tr class="restotal"><td data-i18n="resTotalInv"></td><td>€125,000</td></tr>
+        </table>
+        <h3 data-i18n="resReturned"></h3>
+        <table class="restable">
+          <tr><td data-i18n="resRent"></td><td>€4,200</td></tr>
+          <tr><td data-i18n="resSale"></td><td>€149,000</td></tr>
+          <tr class="restotal"><td data-i18n="resTotalRet"></td><td>€153,200</td></tr>
+        </table>
+        <div class="resprofit">
+          <div class="resstat"><div class="resbig">€28,200</div><div class="reslbl" data-i18n="resProfit"></div></div>
+          <div class="resstat"><div class="resbig">22.6%</div><div class="reslbl" data-i18n="resReturn"></div></div>
+          <div class="resstat"><div class="resbig" data-i18n="resMonths"></div><div class="reslbl" data-i18n="resMonthsLbl"></div></div>
+        </div>
+        <div class="restimeline">
+          <div class="resstep"><div class="resdot">1</div><div class="rest" data-i18n="resBuy"></div><div class="resd">Kallithea, €87,000</div></div>
+          <div class="resstep"><div class="resdot">2</div><div class="rest" data-i18n="resRenovate"></div><div class="resd" data-i18n="resWorks"></div></div>
+          <div class="resstep"><div class="resdot">3</div><div class="rest" data-i18n="resRentStep"></div><div class="resd" data-i18n="resRentStepD"></div></div>
+          <div class="resstep"><div class="resdot">4</div><div class="rest" data-i18n="resSell"></div><div class="resd">€149,000</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="rescta"><a id="resWa" class="wa interest" href="https://wa.me/972507555439" target="_blank" rel="noopener"><span data-i18n="resCta"></span></a></div>
+    <p class="resfine" data-i18n="resFine"></p>
   </section>
 
   <section class="contactblock">
@@ -244,7 +285,7 @@
 </div>
 
 <script src="vendor/leaflet.js"></script>
-<script src="app.js?v=20261222-de-ru"></script>
+<script src="app.js?v=20261223-results"></script>
 <script src="vendor/sienna/sienna.min.js"></script>
 <script src="vendor/sienna/glue.js"></script>
 <script>

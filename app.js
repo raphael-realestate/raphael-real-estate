@@ -81,7 +81,7 @@ const RENT_SHEET = [
 const BUILD_SHEET = [
   { hood: 'Pagrati', price: 450000, slug: 'bldg01', size: 200, floors: 'G+1' },
   { hood: 'Exarchia', price: 4000000, slug: 'bldg02', size: 815, floors: '4' },
-  { hood: 'Sepolia', price: 500000, slug: 'bldg03', size: 450, permit: 1 },
+  { hood: 'Sepolia', price: 490000, slug: 'bldg03', size: 450, permit: 1 },
 ];
 
 const FLOOR_LABELS = {

@@ -69,6 +69,7 @@ const SALE_SHEET = [
 ];
 
 const RENT_SHEET = [
+  { hood: 'Ano Petralona', rent: 630, slug: 'rent07', size: 50, beds: '1', floor: '2', furnished: 'half', outdoor: 'balcony', renovated: 1 },
   { hood: 'Nea Smyrni', rent: 1300, slug: 'rent02', size: 60, beds: '2', floor: '6', penthouse: 1, furnished: 'yes', outdoor: 'roof' },
   { hood: 'Exarchia', rent: 1300, slug: 'rent03', size: 70, beds: '2', floor: '3', furnished: 'yes', outdoor: '2balcony' },
   { hood: 'Exarchia', rent: 1500, size: 80, beds: '3', floor: '3', furnished: 'yes', outdoor: '2balcony' },
@@ -204,6 +205,7 @@ const SHEET_PHOTOS = {
   rent02: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'],
   rent03: ['1-p1', '2-p2', '3-p3', '4-p4', '5-p5', '6-p6', '7-p7', '8-p8', '9-p9', '10-p10', '11-p11', '12-p12', '13-p13', '14-p14', '15-p15', '16-p16'],
   rent06: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10', 'p11', 'p12', 'p13', 'p14', 'p15', 'p16', 'p17', 'p18'],
+  rent07: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10'],
   bldg01: ['p1', 'p2', 'p3', 'p4'],
   bldg02: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'],
   bldg03: ['1-sepolia-facade-redacted'],
@@ -225,7 +227,7 @@ const PHOTO_ALTS = {
 };
 
 const GENERIC_ALT = { en: 'Apartment photo', el: 'Φωτογραφία διαμερίσματος', fr: 'Photo de l’appartement', de: 'Wohnungsfoto', ru: 'Фото квартиры' };
-['sale10', 'sale11', 'sale12', 'sale13', 'rent06'].forEach(k => {
+['sale10', 'sale11', 'sale12', 'sale13', 'rent06', 'rent07'].forEach(k => {
   PHOTO_ALTS[k] = {};
   Object.keys(GENERIC_ALT).forEach(lg => { PHOTO_ALTS[k][lg] = SHEET_PHOTOS[k].map((_, i) => GENERIC_ALT[lg] + ' ' + (i + 1)); });
 });
@@ -343,7 +345,7 @@ const SECTIONS = [
       {
         titleKey: null,
         items: RENT_SHEET.slice().sort((a, b) => a.rent - b.rent).map(e => ({
-          title: e.hood, dir: e.slug, photos: SHEET_PHOTOS[e.slug] || [], alts: PHOTO_ALTS[e.slug], eyebrowKey: 'rentEyebrow', noteKey: null, facts: sheetFacts(e, 'rent'),
+          title: e.hood, dir: e.slug, photos: SHEET_PHOTOS[e.slug] || [], alts: PHOTO_ALTS[e.slug], eyebrowKey: 'rentEyebrow', noteKey: e.slug === 'rent07' ? 'rent07note' : null, facts: sheetFacts(e, 'rent'),
         })),
       },
     ],
@@ -586,7 +588,7 @@ const T = {
     buildingsHeading: 'Buildings for sale',
     sepoliaMetro: 'A short walk from Sepolia Metro station.',
     saleEyebrow: 'Apartment for sale',
-    rentEyebrow: 'Apartment for rent',
+    rentEyebrow: 'Apartment for rent', rent07note: 'Eoleon 3, Ano Petralona — 1 minute walk from the metro. 2nd floor with elevator, renovated 5 years ago, semi-furnished.',
     buildEyebrow: 'Building for sale',
     fBeds: 'Bedrooms', fOutdoor: 'Outdoor space', fCondition: 'Condition', fEstRent: 'Estimated rent', fRent: 'Rent', fFurnished: 'Furnishing', fFloors: 'Floors',
     _lang: 'en',
@@ -773,7 +775,7 @@ const T = {
     buildingsHeading: 'Κτίρια προς πώληση',
     sepoliaMetro: 'Σε μικρή απόσταση με τα πόδια από τον σταθμό του μετρό Σεπόλια.',
     saleEyebrow: 'Διαμέρισμα προς πώληση',
-    rentEyebrow: 'Διαμέρισμα προς ενοικίαση',
+    rentEyebrow: 'Διαμέρισμα προς ενοικίαση', rent07note: 'Εολέων 3, Άνω Πετράλωνα — 1 λεπτό με τα πόδια από το μετρό. 2ος όροφος με ασανσέρ, ανακαινισμένο πριν από 5 χρόνια, μερικώς επιπλωμένο.',
     buildEyebrow: 'Κτίριο προς πώληση',
     fBeds: 'Υπνοδωμάτια', fOutdoor: 'Εξωτερικός χώρος', fCondition: 'Κατάσταση', fEstRent: 'Εκτιμώμενο ενοίκιο', fRent: 'Ενοίκιο', fFurnished: 'Επίπλωση', fFloors: 'Όροφοι',
     _lang: 'el',
@@ -960,7 +962,7 @@ const T = {
     buildingsHeading: 'Immeubles à vendre',
     sepoliaMetro: 'À quelques minutes à pied de la station de métro Sepolia.',
     saleEyebrow: 'Appartement à vendre',
-    rentEyebrow: 'Appartement à louer',
+    rentEyebrow: 'Appartement à louer', rent07note: 'Eoleon 3, Ano Petralona — à 1 minute à pied du métro. 2e étage avec ascenseur, rénové il y a 5 ans, partiellement meublé.',
     buildEyebrow: 'Immeuble à vendre',
     fBeds: 'Chambres', fOutdoor: 'Extérieur', fCondition: 'État', fEstRent: 'Loyer estimé', fRent: 'Loyer', fFurnished: 'Ameublement', fFloors: 'Étages',
     _lang: 'fr',
@@ -1139,7 +1141,7 @@ T.de = Object.assign({}, T.en, {
   listingsHeading: 'Zum Verkauf', catA: 'Wohnungen\nbis 150.000 €', catB: 'Wohnungen\n150.000–250.000 €',
   catC: 'Gebäude und Premiumwohnungen\nüber 250.000 €', rentHeading: 'Wohnungen zur Miete',
   buildingsHeading: 'Gebäude zum Verkauf', sepoliaMetro: 'Wenige Gehminuten von der Metrostation Sepolia.',
-  saleEyebrow: 'Wohnung zum Verkauf', rentEyebrow: 'Wohnung zur Miete', buildEyebrow: 'Gebäude zum Verkauf',
+  saleEyebrow: 'Wohnung zum Verkauf', rentEyebrow: 'Wohnung zur Miete', rent07note: 'Eoleon 3, Ano Petralona — 1 Gehminute zur Metro. 2. Stock mit Aufzug, vor 5 Jahren renoviert, teilmöbliert.', buildEyebrow: 'Gebäude zum Verkauf',
   fBeds: 'Schlafzimmer', fOutdoor: 'Außenbereich', fCondition: 'Zustand', fEstRent: 'Geschätzte Miete',
   fRent: 'Miete', fFurnished: 'Möblierung', fFloors: 'Etagen', fNeigh: 'Stadtteil', fFloor: 'Etage',
   fSize: 'Größe', fLayout: 'Grundriss', fAspect: 'Ausrichtung', fPrice: 'Preis',
@@ -1219,7 +1221,7 @@ T.ru = Object.assign({}, T.en, {
   listingsHeading: 'На продажу', catA: 'Квартиры\nдо 150 000 €', catB: 'Квартиры\n150 000–250 000 €',
   catC: 'Здания и премиальные квартиры\nсвыше 250 000 €', rentHeading: 'Квартиры в аренду',
   buildingsHeading: 'Здания на продажу', sepoliaMetro: 'Несколько минут пешком от станции метро Sepolia.',
-  saleEyebrow: 'Квартира на продажу', rentEyebrow: 'Квартира в аренду', buildEyebrow: 'Здание на продажу',
+  saleEyebrow: 'Квартира на продажу', rentEyebrow: 'Квартира в аренду', rent07note: 'Eoleon 3, Ано-Петралона — 1 минута пешком до метро. 2-й этаж с лифтом, ремонт 5 лет назад, частично с мебелью.', buildEyebrow: 'Здание на продажу',
   fBeds: 'Спальни', fOutdoor: 'Открытое пространство', fCondition: 'Состояние', fEstRent: 'Оценочная аренда',
   fRent: 'Аренда', fFurnished: 'Мебель', fFloors: 'Этажи', fNeigh: 'Район', fFloor: 'Этаж',
   fSize: 'Площадь', fLayout: 'Планировка', fAspect: 'Ориентация', fPrice: 'Цена',
@@ -1352,7 +1354,7 @@ function render() {
         const img = document.createElement('img');
         img.loading = 'lazy'; img.decoding = 'async';
         const photoDir = item.photoDir ?? item.dir;
-        img.src = 'photos/' + (photoDir ? photoDir + '/' : '') + item.photos[i] + '.jpg';
+        img.src = (item.dir === 'rent07' && window.RENT07_PHOTOS && window.RENT07_PHOTOS[i]) ? window.RENT07_PHOTOS[i] : 'photos/' + (photoDir ? photoDir + '/' : '') + item.photos[i] + '.jpg';
         img.alt = alt;
         img.addEventListener('click', () => openLightbox(img.src, img.alt));
         const markLand = () => { if (img.naturalWidth > img.naturalHeight) img.classList.add('land'); updateCarButtons(track); };
@@ -1449,7 +1451,7 @@ function render() {
           document.title = item.title + (ptxt ? ' \u00b7 ' + ptxt : '') + ' | Raphael Group';
           const ogt = document.querySelector('meta[property="og:title"]');
           if (ogt) ogt.setAttribute('content', document.title);
-          if (item.photos && item.photos.length) {
+          if (item.photos && item.photos.length && item.dir !== 'rent07') {
             const ogi = document.querySelector('meta[property="og:image"]');
             if (ogi) ogi.setAttribute('content', 'https://raphael-realestate.com/photos/' + ((item.photoDir ?? item.dir) ? (item.photoDir ?? item.dir) + '/' : '') + item.photos[0] + '.jpg');
           }

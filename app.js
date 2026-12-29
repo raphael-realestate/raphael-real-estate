@@ -55,6 +55,7 @@ const LISTINGS = [
 const SALE_SHEET = [
   { hood: 'Kallithea', price: 75000, slug: 'sale01', size: 28, floor: '2', beds: 'studio', outdoor: 'balcony', renovated: 1, estRent: 400 },
   { hood: 'Gizi', price: 70000, slug: 'sale02', size: 54, floor: 'G', beds: '1', estRent: 475, estRentRange: [470, 480] },
+  { hood: 'Kypseli', price: 72000, slug: 'sale14', size: 32, floor: 'RG' },
   { hood: 'Exarchia', price: 105000, slug: 'sale10', size: 40, floor: 'SB', beds: '1', outdoor: 'yard', renovated: 1 },
   { hood: 'Metaxourgeio', price: 109000, slug: 'sale03', size: 45, floor: '5', beds: '1', outdoor: 'balcony', estRent: 650, renovated: 1 },
   { hood: 'Kypseli', price: 128500, size: 42, floor: '2', beds: '1', renovated: 1 },
@@ -202,6 +203,7 @@ const SHEET_PHOTOS = {
   sale11: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7'],
   sale12: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10', 'p11', 'p12', 'p13'],
   sale13: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9'],
+  sale14: ['p1', 'p2', 'p3', 'p4', 'p5'],
   rent02: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'],
   rent03: ['1-p1', '2-p2', '3-p3', '4-p4', '5-p5', '6-p6', '7-p7', '8-p8', '9-p9', '10-p10', '11-p11', '12-p12', '13-p13', '14-p14', '15-p15', '16-p16'],
   rent06: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10', 'p11', 'p12', 'p13', 'p14', 'p15', 'p16', 'p17', 'p18'],
@@ -227,7 +229,7 @@ const PHOTO_ALTS = {
 };
 
 const GENERIC_ALT = { en: 'Apartment photo', el: 'Φωτογραφία διαμερίσματος', fr: 'Photo de l’appartement', de: 'Wohnungsfoto', ru: 'Фото квартиры' };
-['sale10', 'sale11', 'sale12', 'sale13', 'rent06', 'rent07'].forEach(k => {
+['sale10', 'sale11', 'sale12', 'sale13', 'sale14', 'rent06', 'rent07'].forEach(k => {
   PHOTO_ALTS[k] = {};
   Object.keys(GENERIC_ALT).forEach(lg => { PHOTO_ALTS[k][lg] = SHEET_PHOTOS[k].map((_, i) => GENERIC_ALT[lg] + ' ' + (i + 1)); });
 });
@@ -1354,7 +1356,7 @@ function render() {
         const img = document.createElement('img');
         img.loading = 'lazy'; img.decoding = 'async';
         const photoDir = item.photoDir ?? item.dir;
-        img.src = (item.dir === 'rent07' && window.RENT07_PHOTOS && window.RENT07_PHOTOS[i]) ? window.RENT07_PHOTOS[i] : 'photos/' + (photoDir ? photoDir + '/' : '') + item.photos[i] + '.jpg';
+        img.src = (item.dir === 'rent07' && window.RENT07_PHOTOS && window.RENT07_PHOTOS[i]) ? window.RENT07_PHOTOS[i] : (item.dir === 'sale14' && window.SALE14_PHOTOS && window.SALE14_PHOTOS[i]) ? window.SALE14_PHOTOS[i] : 'photos/' + (photoDir ? photoDir + '/' : '') + item.photos[i] + '.jpg';
         img.alt = alt;
         img.addEventListener('click', () => openLightbox(img.src, img.alt));
         const markLand = () => { if (img.naturalWidth > img.naturalHeight) img.classList.add('land'); updateCarButtons(track); };

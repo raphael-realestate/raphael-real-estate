@@ -1448,7 +1448,7 @@ function render() {
           const pb = document.getElementById('prop-body');
           const pc = buildCard(item, 0, false); addInterest(pc, item, kind);
           pb.innerHTML = '';
-          if (item.dir === 'sale03') {
+          if (item.dir === 'sale03' || item.dir === 'sale01') {
             const DEPOSIT = {
               en: { tag: 'Under deposit', title: 'Metaxourgeio', text: 'This property is currently under deposit and is no longer available. Similar available apartments:', view: 'View apartment', kypseli: '32 sqm · Upper ground floor · Renovated shower', gyzi: '54 sqm · Ground floor · Separate bedroom and kitchen' },
               el: { tag: 'Με προκαταβολή', title: 'Μεταξουργείο', text: 'Αυτό το ακίνητο είναι αυτή τη στιγμή με προκαταβολή και δεν είναι πλέον διαθέσιμο. Παρόμοια διαθέσιμα διαμερίσματα:', view: 'Δείτε το διαμέρισμα', kypseli: '32 τ.μ. · Υπερυψωμένο ισόγειο · Ανακαινισμένο ντους', gyzi: '54 τ.μ. · Ισόγειο · Ξεχωριστό υπνοδωμάτιο και κουζίνα' },
@@ -1456,7 +1456,7 @@ function render() {
               de: { tag: 'Reserviert', title: 'Metaxourgeio', text: 'Diese Immobilie ist derzeit reserviert und nicht mehr verfügbar. Ähnliche verfügbare Wohnungen:', view: 'Wohnung ansehen', kypseli: '32 m² · Hochparterre · Renovierte Dusche', gyzi: '54 m² · Erdgeschoss · Separates Schlafzimmer und Küche' },
               ru: { tag: 'Внесён депозит', title: 'Метаксургио', text: 'Эта недвижимость сейчас с внесённым депозитом и больше недоступна. Похожие доступные квартиры:', view: 'Смотреть квартиру', kypseli: '32 м² · Высокий первый этаж · Отремонтированный душ', gyzi: '54 м² · Первый этаж · Отдельные спальня и кухня' }
             };
-            const D = DEPOSIT[lang] || DEPOSIT.en;
+            const D = Object.assign({}, DEPOSIT[lang] || DEPOSIT.en); if (item.dir === 'sale01') D.title = { en:'Kallithea', el:'Καλλιθέα', fr:'Kallithea', de:'Kallithea', ru:'Каллифея' }[lang] || 'Kallithea';
             const banner = document.createElement('section');
             banner.className = 'deposit-banner';
             banner.innerHTML = '<span class="deposit-tag"></span><h2></h2><p></p><div class="deposit-grid">' +

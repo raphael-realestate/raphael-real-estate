@@ -1356,7 +1356,7 @@ function render() {
         const img = document.createElement('img');
         img.loading = 'lazy'; img.decoding = 'async';
         const photoDir = item.photoDir ?? item.dir;
-        img.src = (item.dir === 'rent07' && window.RENT07_PHOTOS && window.RENT07_PHOTOS[i]) ? window.RENT07_PHOTOS[i] : (item.dir === 'sale14' && window.SALE14_PHOTOS && window.SALE14_PHOTOS[i]) ? window.SALE14_PHOTOS[i] : 'photos/' + (photoDir ? photoDir + '/' : '') + item.photos[i] + '.jpg';
+        img.src = (item.dir === 'rent07' && window.RENT07_PHOTOS && window.RENT07_PHOTOS[i]) ? window.RENT07_PHOTOS[i] : (item.dir === 'sale14' && window.SALE14_PHOTOS && window.SALE14_PHOTOS[i]) ? window.SALE14_PHOTOS[i] : (item.dir === 'sale13' && window.SALE13_PHOTOS && window.SALE13_PHOTOS[i]) ? window.SALE13_PHOTOS[i] : 'photos/' + (photoDir ? photoDir + '/' : '') + item.photos[i] + '.jpg';
         img.alt = alt;
         img.addEventListener('click', () => openLightbox(img.src, img.alt));
         const markLand = () => { if (img.naturalWidth > img.naturalHeight) img.classList.add('land'); updateCarButtons(track); };

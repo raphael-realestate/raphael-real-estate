@@ -1447,7 +1447,30 @@ function render() {
         if (PROP_ID && item.dir === PROP_ID) {
           const pb = document.getElementById('prop-body');
           const pc = buildCard(item, 0, false); addInterest(pc, item, kind);
-          pb.innerHTML = ''; pb.appendChild(pc);
+          pb.innerHTML = '';
+          if (item.dir === 'sale03') {
+            const DEPOSIT = {
+              en: { tag: 'Under deposit', title: 'Metaxourgeio', text: 'This property is currently under deposit and is no longer available. Similar available apartments:', view: 'View apartment', kypseli: '32 sqm · Upper ground floor · Renovated shower', gyzi: '54 sqm · Ground floor · Separate bedroom and kitchen' },
+              el: { tag: 'Με προκαταβολή', title: 'Μεταξουργείο', text: 'Αυτό το ακίνητο είναι αυτή τη στιγμή με προκαταβολή και δεν είναι πλέον διαθέσιμο. Παρόμοια διαθέσιμα διαμερίσματα:', view: 'Δείτε το διαμέρισμα', kypseli: '32 τ.μ. · Υπερυψωμένο ισόγειο · Ανακαινισμένο ντους', gyzi: '54 τ.μ. · Ισόγειο · Ξεχωριστό υπνοδωμάτιο και κουζίνα' },
+              fr: { tag: 'Sous compromis', title: 'Metaxourgeio', text: 'Ce bien est actuellement sous compromis et n’est plus disponible. Appartements similaires disponibles :', view: 'Voir l’appartement', kypseli: '32 m² · Rez-de-chaussée surélevé · Douche rénovée', gyzi: '54 m² · Rez-de-chaussée · Chambre et cuisine séparées' },
+              de: { tag: 'Reserviert', title: 'Metaxourgeio', text: 'Diese Immobilie ist derzeit reserviert und nicht mehr verfügbar. Ähnliche verfügbare Wohnungen:', view: 'Wohnung ansehen', kypseli: '32 m² · Hochparterre · Renovierte Dusche', gyzi: '54 m² · Erdgeschoss · Separates Schlafzimmer und Küche' },
+              ru: { tag: 'Внесён депозит', title: 'Метаксургио', text: 'Эта недвижимость сейчас с внесённым депозитом и больше недоступна. Похожие доступные квартиры:', view: 'Смотреть квартиру', kypseli: '32 м² · Высокий первый этаж · Отремонтированный душ', gyzi: '54 м² · Первый этаж · Отдельные спальня и кухня' }
+            };
+            const D = DEPOSIT[lang] || DEPOSIT.en;
+            const banner = document.createElement('section');
+            banner.className = 'deposit-banner';
+            banner.innerHTML = '<span class="deposit-tag"></span><h2></h2><p></p><div class="deposit-grid">' +
+              '<article class="deposit-card"><h3>Kypseli</h3><div class="deposit-price">€72,000</div><p class="deposit-kypseli"></p><a href="' + propUrl('sale14') + '"></a></article>' +
+              '<article class="deposit-card"><h3>Gyzi</h3><div class="deposit-price">€70,000</div><p class="deposit-gyzi"></p><a href="' + propUrl('sale02') + '"></a></article></div>';
+            banner.querySelector('.deposit-tag').textContent = D.tag;
+            banner.querySelector('h2').textContent = D.title;
+            banner.querySelector('p').textContent = D.text;
+            banner.querySelector('.deposit-kypseli').textContent = D.kypseli;
+            banner.querySelector('.deposit-gyzi').textContent = D.gyzi;
+            banner.querySelectorAll('a').forEach(a => { a.textContent = D.view; });
+            pb.appendChild(banner);
+          }
+          pb.appendChild(pc);
           const prow = item.facts(T[lang]).find(r => r[0] === T[lang].fPrice || r[0] === T[lang].fRent);
           const ptxt = prow ? prow[1] : '';
           document.title = item.title + (ptxt ? ' \u00b7 ' + ptxt : '') + ' | Raphael Group';
